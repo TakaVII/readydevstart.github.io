@@ -5,6 +5,10 @@
  *
  * - `until` (YYYY-MM-DD): the promo disappears after that day ends (EST), even if the site isn't rebuilt.
  * - `match`: path prefixes where the promo is the page's box. Empty = everywhere.
+ * - `slots`: where it may show. Default both. The catch-all email promo is page-end only, so a page
+ *   never asks for the same thing twice (sidebar + end) and the sidebar only carries promos that fit the page.
+ *   Frequency rule (2026-12-11): "free class" was on every page twice and read as nagging; keep the word
+ *   "free" for the page that is about the free class, and vary the ask elsewhere.
  *   The first active promo in `promos` that matches a page wins, so put the most specific ones first.
  *
  * Academy URLs: the old WordPress URLs below work today and redirect on the new site after the DNS switch.
@@ -40,6 +44,7 @@ export interface Promo {
   text: string;
   cta: string;
   href: string;
+  slots?: ("page-end" | "sidebar")[];
 }
 
 export const promos: Promo[] = [
@@ -73,12 +78,13 @@ export const promos: Promo[] = [
     href: iga.level3,
   },
   {
-    id: "free-class",
+    id: "iga-email",
     match: [],
-    eyebrow: "Free, from Indie Game Academy",
-    title: "Learn game dev live, with real professors",
-    text: "Get the next free live class, Pitch Night invites and new cohort dates in one email.",
-    cta: "Get the free class",
+    slots: ["page-end"],
+    eyebrow: "From Indie Game Academy",
+    title: "Learn game dev live, with working developers",
+    text: "One email when something is happening: open classes, Pitch Night and new cohort dates.",
+    cta: "Join the IGA email",
     href: iga.freeClass,
   },
 ];
@@ -96,6 +102,6 @@ const endOf = (d: string) => new Date(`${d}T23:59:59-05:00`).getTime();
 export const isActive = (p: { until?: string }) => !p.until || endOf(p.until) > Date.now();
 
 /** Active promos for a path, most specific first; the page shows the first one still active in the browser. */
-export function promosFor(pathname: string): Promo[] {
-  return promos.filter((p) => isActive(p) && (p.match.length === 0 || p.match.some((m) => (m === "/" ? pathname === "/" : pathname.startsWith(m)))));
+export function promosFor(pathname: string, slot?: "page-end" | "sidebar"): Promo[] {
+  return promos.filter((p) => isActive(p) && (!slot || !p.slots || p.slots.includes(slot)) && (p.match.length === 0 || p.match.some((m) => (m === "/" ? pathname === "/" : pathname.startsWith(m)))));
 }

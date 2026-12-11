@@ -7,7 +7,7 @@ const live = [
   { until: "2026-12-31", eyebrow: "Starts January 19 · $449 until December 31", title: "Level 2: build a 3D platformer in Unreal", text: "Four weeks, two live classes a week, Blueprints and light code.", cta: "See Level 2", href: track(iga.level2, "l2-holiday", "home") },
   { until: "2027-01-18", after: "2026-12-31", eyebrow: "Starts January 19", title: "Level 2: build a 3D platformer in Unreal", text: "Four weeks, two live classes a week, Blueprints and light code.", cta: "See Level 2", href: track(iga.level2, "l2-jan", "home") },
   { eyebrow: "8 weeks with a team", title: "Level 3: launch a game and pitch it", text: "Use these blueprints for real: launch on itch.io and pitch to publishers at Pitch Night.", cta: "See Level 3", href: track(iga.level3, "l3", "home") },
-  { eyebrow: "Free", title: "A free live class", text: "Get the next free class, Pitch Night invites and new cohort dates in one email.", cta: "Get the free class", href: track(iga.freeClass, "free-class", "home") },
+  { eyebrow: "Monthly email", title: "Live events, in your inbox", text: "Open classes, Pitch Night invites and new cohort dates when they are announced.", cta: "Join the email list", href: track(iga.freeClass, "iga-email", "home") },
 ];
 const endOf = (d: string) => new Date(`${d}T23:59:59-05:00`).getTime();
 const liveNow = live.filter((c) => !c.until || endOf(c.until) > Date.now());

@@ -23,6 +23,8 @@ export interface Banner {
   /** Text banners: small line above the title, and the button label. */
   eyebrow?: string;
   cta?: string;
+  /** Text banners: small image on the right (e.g. a Level badge). */
+  badge?: string;
   until?: string;
   /** Shows only after this day ends (EST). */
   after?: string;
@@ -38,6 +40,7 @@ export const defaultBanners: Banner[] = [
     eyebrow: 'Level 2 · starts January 19 · $449 until December 31',
     title: 'Build a 3D platformer in Unreal, live',
     cta: 'See Level 2',
+    badge: '/assets/banners/level-2-badge.webp',
     linkUrl: track(iga.level2, 'l2-holiday', 'header-banner')
   },
   {
@@ -48,6 +51,7 @@ export const defaultBanners: Banner[] = [
     eyebrow: 'Level 2 · starts January 19',
     title: 'Build a 3D platformer in Unreal, live',
     cta: 'See Level 2',
+    badge: '/assets/banners/level-2-badge.webp',
     linkUrl: track(iga.level2, 'l2-jan', 'header-banner')
   },
   {
