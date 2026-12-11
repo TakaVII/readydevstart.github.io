@@ -1,0 +1,25 @@
+<!-- Hides promos whose `data-until` day has ended (EST) and keeps the first remaining promo in each slot.
+     Runs in the browser, so dated promos expire on time even if the site is not rebuilt. -->
+<script is:inline>
+  (function () {
+    var now = Date.now();
+    document.querySelectorAll("[data-until]").forEach(function (el) {
+      var d = el.getAttribute("data-until");
+      if (d && now > new Date(d + "T23:59:59-05:00").getTime()) el.hidden = true;
+    });
+    document.querySelectorAll("[data-after]").forEach(function (el) {
+      var d = el.getAttribute("data-after"), u = el.getAttribute("data-until");
+      var started = now > new Date(d + "T23:59:59-05:00").getTime();
+      var ended = u && now > new Date(u + "T23:59:59-05:00").getTime();
+      el.hidden = !started || !!ended;
+    });
+    document.querySelectorAll(".iga-slot").forEach(function (slot) {
+      var first = slot.querySelector(".iga-promo:not([hidden])");
+      if (first) first.classList.add("is-first"); else slot.hidden = true;
+    });
+    document.addEventListener("click", function (e) {
+      var a = e.target.closest && e.target.closest("a[data-cta]");
+      if (a) (window.dataLayer = window.dataLayer || []).push({ event: "rds_iga_click", cta_id: a.dataset.cta, link_url: a.href, page_path: location.pathname });
+    });
+  })();
+</script>

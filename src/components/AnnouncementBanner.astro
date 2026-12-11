@@ -1,11 +1,11 @@
 ---
-import { defaultBanners } from '../data/banners';
+import { activeBanners } from '../data/banners';
 
 const base = import.meta.env.BASE_URL;
 
 // Format banner image and link URLs with Astro base path if relative
-const banners = defaultBanners.map(b => {
-  let imgUrl = b.imageUrl;
+const banners = activeBanners.map(b => {
+  let imgUrl = b.imageUrl || '';
   if (imgUrl.startsWith('/')) {
     imgUrl = `${base}${imgUrl.slice(1)}`;
   }
@@ -49,7 +49,16 @@ const banners = defaultBanners.map(b => {
     let currentPage = 0;
     let autoPlayTimer = null;
     let isPlaying = true;
-    const intervalMs = 3000;
+    const intervalMs = 6000;
+    // Drop banners whose `until` day has ended (EST), in case the site wasn't rebuilt.
+    for (var bi = bannerItems.length - 1; bi >= 0; bi--) {
+      var bu = bannerItems[bi].until, ba = bannerItems[bi].after;
+      var gone = bu && Date.now() > new Date(bu + 'T23:59:59-05:00').getTime();
+      var early = ba && Date.now() <= new Date(ba + 'T23:59:59-05:00').getTime();
+      if (gone || early) bannerItems.splice(bi, 1);
+    }
+    var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduceMotion) isPlaying = false;
 
     let trackEl, prevBtn, nextBtn, autoPlayBtn, dotsEl;
 
@@ -74,6 +83,7 @@ const banners = defaultBanners.map(b => {
 
       render();
       startAutoPlay();
+      if (!isPlaying && autoPlayBtn) { autoPlayBtn.textContent = '▶'; autoPlayBtn.title = 'Play Slideshow'; }
 
       if (prevBtn) prevBtn.addEventListener('click', prevPage);
       if (nextBtn) nextBtn.addEventListener('click', nextPage);
@@ -127,9 +137,18 @@ const banners = defaultBanners.map(b => {
 
       let html = '';
       visibleBanners.forEach(function(b) {
+        if (b.kind === 'text') {
+          html += `
+          <a href="${escapeHtml(b.linkUrl)}" class="banner-item-card banner-text" title="${escapeHtml(b.title)}" data-cta="${escapeHtml(b.id)}">
+            <span class="banner-text__eyebrow">${escapeHtml(b.eyebrow || '')}</span>
+            <span class="banner-text__title">${escapeHtml(b.title)}</span>
+            <span class="banner-text__cta">${escapeHtml(b.cta || 'Learn more')} →</span>
+          </a>`;
+          return;
+        }
         html += `
-          <a href="${escapeHtml(b.linkUrl)}" target="_blank" rel="noopener noreferrer" class="banner-item-card" title="${escapeHtml(b.title)}">
-            <img src="${escapeHtml(b.imageUrl)}" alt="${escapeHtml(b.altText || b.title)}" loading="lazy" decoding="async" class="banner-img" />
+          <a href="${escapeHtml(b.linkUrl)}" target="_blank" rel="noopener noreferrer" class="banner-item-card" title="${escapeHtml(b.title)}" data-cta="${escapeHtml(b.id)}">
+            <img src="${escapeHtml(b.imageUrl)}" alt="${escapeHtml(b.altText || b.title)}" width="600" height="170" decoding="async" class="banner-img" />
           </a>
         `;
       });
@@ -292,6 +311,19 @@ const banners = defaultBanners.map(b => {
     transform: translateY(-2px);
     box-shadow: 0 6px 20px rgba(0, 0, 0, 0.7), 0 0 15px rgba(243, 215, 62, 0.25);
   }
+
+  :global(.banner-text) {
+    display: flex !important;
+    flex-direction: column;
+    justify-content: center;
+    gap: 0.15rem;
+    padding: 0.5rem 1rem;
+    background: #6657ea !important;
+    color: #fff;
+  }
+  :global(.banner-text__eyebrow) { font-size: 0.75rem; font-weight: 700; color: #fff; opacity: 0.92; }
+  :global(.banner-text__title) { font-family: var(--font-heading, 'Russo One', sans-serif); font-size: clamp(0.95rem, 1.6vw, 1.3rem); line-height: 1.15; color: #fff; }
+  :global(.banner-text__cta) { font-size: 0.8rem; font-weight: 700; color: #1a1840; background: var(--color-gold, #f3d73e); border-radius: 999px; padding: 0.1rem 0.6rem; align-self: flex-start; }
 
   .banner-img {
     width: 100%;

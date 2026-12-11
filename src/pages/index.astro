@@ -1,9 +1,21 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import { iga, track } from "../data/promos";
+const disciplines = ["animation", "art", "audio", "business", "design", "infrastructure", "marketing", "production", "programming", "qa"];
+const label = (d: string) => (d === "qa" ? "QA" : d.charAt(0).toUpperCase() + d.slice(1));
+const live = [
+  { until: "2026-12-31", eyebrow: "Starts January 19 · $449 until December 31", title: "Level 2: build a 3D platformer in Unreal", text: "Four weeks, two live classes a week, Blueprints and light code.", cta: "See Level 2", href: track(iga.level2, "l2-holiday", "home") },
+  { until: "2027-01-18", after: "2026-12-31", eyebrow: "Starts January 19", title: "Level 2: build a 3D platformer in Unreal", text: "Four weeks, two live classes a week, Blueprints and light code.", cta: "See Level 2", href: track(iga.level2, "l2-jan", "home") },
+  { eyebrow: "8 weeks with a team", title: "Level 3: launch a game and pitch it", text: "Use these blueprints for real: launch on itch.io and pitch to publishers at Pitch Night.", cta: "See Level 3", href: track(iga.level3, "l3", "home") },
+  { eyebrow: "Free", title: "A free live class", text: "Get the next free class, Pitch Night invites and new cohort dates in one email.", cta: "Get the free class", href: track(iga.freeClass, "free-class", "home") },
+];
+const endOf = (d: string) => new Date(`${d}T23:59:59-05:00`).getTime();
+const liveNow = live.filter((c) => !c.until || endOf(c.until) > Date.now());
+const waiting = (c: { after?: string }) => !!c.after && endOf(c.after) > Date.now();
 const base = import.meta.env.BASE_URL;
 ---
 
-<BaseLayout title="Ready Dev Start: Free Game Development Wiki for Indie Devs" description="Free game development wiki by Indie Game Academy: beginner guides, game engine comparisons, GDD and pitch deck templates, and a career guide to 60+ game industry roles." activeNav="home">
+<BaseLayout title="Ready Dev Start: Free Game Development Wiki for Indie Devs" description="Free game development wiki by Indie Game Academy: beginner guides, game engine comparisons, GDD and pitch deck templates, and a career guide to 67 game industry roles." activeNav="home">
   <!-- ===== Hero Banner ===== -->
   <section class="hero">
     <h1>Ready. Dev. Start!</h1>
@@ -24,7 +36,7 @@ const base = import.meta.env.BASE_URL;
           <circle cx="11" cy="11" r="8"></circle>
           <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
         </svg>
-        <span>Search 50+ guides, tools, blueprints & career roles...</span>
+        <span>Search guides, tools, blueprints and 67 career roles...</span>
         <kbd style="background: #0c0c12; border: 1px solid #3d3d58; padding: 0.2rem 0.5rem; border-radius: 4px; font-size: 0.75rem; color: #f3d73e; margin-left: auto;">⌘K</kbd>
       </button>
     </div>
@@ -59,6 +71,27 @@ const base = import.meta.env.BASE_URL;
           <p>Explore game development career roles, browse industry job boards, and access resources to help with your professional journey.</p>
         </a>
       </div>
+
+      <h2 style="margin-top:3rem;">Career Guide: 67 game industry roles</h2>
+      <p>How to become each one: the skills, the tools to learn, portfolio tips and where to find jobs. Pick a discipline:</p>
+      <p class="home-chips">
+        {disciplines.map((d) => <a href={`${base}career-guide/roles/${d}/`}>{label(d)}</a>)}
+      </p>
+
+      <section class="home-iga" aria-labelledby="home-iga-title">
+        <h2 id="home-iga-title">Learn it live with Indie Game Academy</h2>
+        <p>Ready Dev Start is made by <a href={track(iga.home, "home", "home-intro")} data-cta="home-iga">Indie Game Academy</a>, the live online game dev school. When you want professors, deadlines and a team, this is where to go next.</p>
+        <div class="card-grid">
+          {liveNow.map((c) => (
+            <a href={c.href} class="card home-iga__card" data-until={c.until} data-after={c.after} hidden={waiting(c)} data-cta={`home-${c.title.slice(0, 7)}`} style="text-decoration:none;">
+              <p class="home-iga__eyebrow">{c.eyebrow}</p>
+              <h3>{c.title}</h3>
+              <p>{c.text}</p>
+              <span class="btn btn-gold">{c.cta}</span>
+            </a>
+          ))}
+        </div>
+      </section>
 
     </main>
   </div>

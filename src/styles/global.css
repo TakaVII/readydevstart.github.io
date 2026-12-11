@@ -789,3 +789,17 @@ tr:hover {
     grid-column: 2 / 3;
   }
 }
+
+/* ----- Indie Game Academy links (promos live in src/data/promos.ts) ----- */
+.site-header nav a.nav-iga { color: var(--color-gold); font-weight: 700; }
+.site-footer .footer-iga a { color: var(--color-gold); }
+.site-footer a { text-underline-offset: 3px; }
+.home-chips { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.home-chips a { border: 1px solid var(--color-border-hover); border-radius: 999px; padding: 0.45rem 0.9rem; text-decoration: none; color: var(--color-text); }
+.home-chips a:hover { border-color: var(--color-gold); color: var(--color-gold); }
+.home-iga { margin-top: 3rem; padding: 1.75rem; border-radius: 14px; background: #1a1840; border: 1px solid #36327a; }
+.home-iga h2 { margin-top: 0; }
+.home-iga__eyebrow { color: var(--color-gold); font-weight: 700; font-size: 0.85rem; margin: 0 0 0.35rem; }
+.home-iga__card .btn { display: inline-block; margin-top: 0.75rem; }
+
+[hidden] { display: none !important; }

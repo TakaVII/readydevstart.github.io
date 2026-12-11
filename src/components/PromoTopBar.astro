@@ -1,0 +1,16 @@
+---
+/** Site-wide Indie Game Academy bar above the header. Edit `topBar` in src/data/promos.ts. */
+import { topBar, isActive, track } from "../data/promos";
+const show = topBar && isActive(topBar);
+---
+{show && topBar && (
+  <div class="iga-topbar" data-until={topBar.until}>
+    <p>{topBar.text} <a href={track(topBar.href, topBar.id, "top-bar")} data-cta={`${topBar.id}-top-bar`}>{topBar.cta} →</a></p>
+  </div>
+)}
+<style>
+  .iga-topbar { background: #6657ea; color: #fff; font-size: 0.88rem; text-align: center; padding: 0.45rem 1rem; }
+  .iga-topbar p { margin: 0; }
+  .iga-topbar a { color: #fff; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
+  .iga-topbar[hidden] { display: none; }
+</style>

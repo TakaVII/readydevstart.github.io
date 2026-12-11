@@ -7,7 +7,8 @@
  *
  * Set the PUBLIC_GTM_ID environment variable to enable Google Tag Manager.
  */
-const gtmId = import.meta.env.PUBLIC_GTM_ID;
+// Ready Dev Start container. A PUBLIC_GTM_ID repository variable overrides it.
+const gtmId = import.meta.env.PUBLIC_GTM_ID || "GTM-KG79LQLV";
 ---
 
 {gtmId && (

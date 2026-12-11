@@ -3,6 +3,9 @@ import HeadScripts from "../components/HeadScripts.astro";
 import BodyScripts from "../components/BodyScripts.astro";
 import AnnouncementBanner from "../components/AnnouncementBanner.astro";
 import SearchBar from "../components/SearchBar.astro";
+import PromoTopBar from "../components/PromoTopBar.astro";
+import DatedContent from "../components/DatedContent.astro";
+import { iga, track } from "../data/promos";
 
 export interface Props {
   title: string;
@@ -118,6 +121,7 @@ const webPageSchema = {
   <body>
     <BodyScripts />
 
+    <PromoTopBar />
     <div class="site-wrapper">
       <!-- Drawer Backdrop Overlay for Mobile -->
       <div class="drawer-backdrop" id="drawerBackdrop"></div>
@@ -135,6 +139,7 @@ const webPageSchema = {
           <a href={`${base}blueprints/`} class:list={[{ active: activeNav === "blueprints" }]}>Blueprints</a>
           <a href={`${base}career-guide/`} class:list={[{ active: activeNav === "career-guide" }]}>Career Guide</a>
           <a href={`${base}about/`} class:list={[{ active: activeNav === "about" }]}>About</a>
+          <a href={track(iga.programs, "nav", "header")} class="nav-iga" data-cta="nav-classes">Live classes ↗</a>
         </nav>
 
         <!-- Search Bar Trigger & Modal -->
@@ -153,8 +158,14 @@ const webPageSchema = {
       <!-- ===== Footer ===== -->
       <footer class="site-footer">
         <p>
-          &copy; {new Date().getFullYear()} <a href={base}>Ready Dev Start</a>.
-          Built with ♥ for aspiring game creators.
+          &copy; {new Date().getFullYear()} <a href={base}>Ready Dev Start</a>, a free wiki by
+          <a href={track(iga.home, "footer", "footer")} data-cta="footer-home">Indie Game Academy</a>, the live online game dev school.
+        </p>
+        <p class="footer-links footer-iga">
+          <a href={track(iga.programs, "footer", "footer")} data-cta="footer-programs">Live classes</a>
+          <a href={track(iga.level2, "footer", "footer")} data-cta="footer-level2">Level 2: 3D platformer in Unreal</a>
+          <a href={track(iga.level3, "footer", "footer")} data-cta="footer-level3">Level 3: launch a game with a team</a>
+          <a href={track(iga.freeClass, "footer", "footer")} data-cta="footer-free-class">Free class</a>
         </p>
         <p class="footer-links">
           <a href="https://discord.gg/9FR7g72bxj" target="_blank" rel="noopener noreferrer">Discord</a>
@@ -228,6 +239,7 @@ const webPageSchema = {
         document.body.classList.add("has-sidebar");
       }
     </script>
+    <DatedContent />
   </body>
 </html>
 

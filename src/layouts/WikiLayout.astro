@@ -1,4 +1,5 @@
 ---
+import IgaPromo from "../components/IgaPromo.astro";
 export interface Props {
   title: string;
   description?: string;
@@ -56,12 +57,15 @@ const base = import.meta.env.BASE_URL;
         <li><a href={`${base}career-guide/job-boards/`} class:list={[{ active: activeSidebar === "job-boards" }]}>Job Boards</a></li>
         <li><a href={`${base}career-guide/resources/`} class:list={[{ active: activeSidebar === "resources" }]}>Resource List</a></li>
       </ul>
+
+      <IgaPromo placement="sidebar" />
     </aside>
 
     <!-- ===== Main Content ===== -->
     <main class="content">
       <h1>{title}</h1>
       <slot />
+      <IgaPromo placement="page-end" />
     </main>
   </div>
 </div>
