@@ -7,17 +7,16 @@
  * - `match`: path prefixes where the promo is the page's box. Empty = everywhere.
  *   The first active promo in `promos` that matches a page wins, so put the most specific ones first.
  *
- * Academy URLs: the old WordPress URLs below work today and redirect on the new site after the DNS switch.
- * After go-live, switch them to the clean paths (/programs/level-2/ ...).
+ * Academy URLs: clean paths on the new indiegameacademy.com (live after the DNS switch).
  */
 
 export const iga = {
   home: "https://indiegameacademy.com/",
-  level1: "https://indiegameacademy.com/level-1-class-schedule/",
-  level2: "https://indiegameacademy.com/level-2-class-schedule/",
-  level3: "https://indiegameacademy.com/class-schedule-level-3/",
-  programs: "https://indiegameacademy.com/class-schedule/",
-  freeClass: "https://mailchi.mp/a607b7639271/iga-email-signup",
+  level1: "https://indiegameacademy.com/programs/level-1/",
+  level2: "https://indiegameacademy.com/programs/level-2/",
+  level3: "https://indiegameacademy.com/programs/level-3/",
+  programs: "https://indiegameacademy.com/programs/",
+  freeClass: "https://indiegameacademy.com/free-class/",
   gddGuide: "https://indiegameacademy.com/free-game-design-document-template-how-to-guide/",
 };
 
