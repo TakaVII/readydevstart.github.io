@@ -19,9 +19,9 @@ export const iga = {
   home: "https://indiegameacademy.com/",
   level1: "https://indiegameacademy.com/level-1-class-schedule/",
   level2: "https://indiegameacademy.com/level-2-class-schedule/",
-  level3: "https://indiegameacademy.com/class-schedule-level-3/",
   programs: "https://indiegameacademy.com/class-schedule/",
-  freeClass: "https://mailchi.mp/a607b7639271/iga-email-signup",
+  /** Hosted signup for the separate Ready Dev Start Mailchimp audience (updates only). */
+  rdsEmail: "https://indiegameacademy.us1.list-manage.com/subscribe?u=2be4dae947a152d6376f7a23d&id=0b109cd9d5",
   gddGuide: "https://indiegameacademy.com/free-game-design-document-template-how-to-guide/",
 };
 
@@ -45,6 +45,8 @@ export interface Promo {
   cta: string;
   href: string;
   slots?: ("page-end" | "sidebar")[];
+  /** "email-form" renders the RDS Mailchimp capture form instead of a link button. */
+  kind?: "link" | "email-form";
 }
 
 export const promos: Promo[] = [
@@ -54,7 +56,7 @@ export const promos: Promo[] = [
     match: ["/equipment/game-engines", "/quest-logs/your-first-game", "/quest-logs/getting-started", "/career-guide", "/"],
     eyebrow: "Level 2 starts January 19",
     title: "Build a 3D platformer in Unreal, live",
-    text: "Four weeks, two live classes a week with an industry veteran, Blueprints and light code. Holiday price $449 until December 31 (then $599).",
+    text: "Four weeks of live classes, Tuesdays and Thursdays 6:30-8:30pm EST. Build a 3D platformer in Unreal with Blueprints and light code. $449 until December 31 (then $599). $99 holds your spot.",
     cta: "See Level 2",
     href: iga.level2,
   },
@@ -64,28 +66,31 @@ export const promos: Promo[] = [
     match: ["/equipment/game-engines", "/quest-logs/your-first-game", "/quest-logs/getting-started", "/career-guide", "/"],
     eyebrow: "Level 2 starts January 19",
     title: "Build a 3D platformer in Unreal, live",
-    text: "Four weeks, two live classes a week with an industry veteran, Blueprints and light code. $599, or $299 with a scholarship.",
+    text: "Four weeks of live classes, Tuesdays and Thursdays 6:30-8:30pm EST. Build a 3D platformer in Unreal with Blueprints and light code. $599, or $299 with a scholarship. $99 holds your spot.",
     cta: "See Level 2",
     href: iga.level2,
   },
   {
-    id: "l3-blueprints",
+    id: "rds-email-templates",
     match: ["/blueprints", "/quest-logs/publishing-guide"],
-    eyebrow: "Level 3: Publish",
-    title: "Use these templates on a real game",
-    text: "In Level 3 your team writes its GDD and pitch deck, launches the game on itch.io in 8 weeks and pitches it to publishers at Pitch Night.",
-    cta: "See Level 3",
-    href: iga.level3,
+    slots: ["sidebar"],
+    kind: "email-form",
+    eyebrow: "Ready Dev Start updates",
+    title: "Get new templates by email",
+    text: "One email a month when we add or update a guide or template.",
+    cta: "Get RDS updates",
+    href: iga.rdsEmail,
   },
   {
-    id: "iga-email",
+    id: "rds-email",
     match: [],
     slots: ["page-end"],
-    eyebrow: "From Indie Game Academy",
-    title: "Learn game dev live, with working developers",
-    text: "One email when something is happening: open classes, Pitch Night and new cohort dates.",
-    cta: "Join the IGA email",
-    href: iga.freeClass,
+    kind: "email-form",
+    eyebrow: "Ready Dev Start updates",
+    title: "New guides, once a month",
+    text: "One email a month with new Ready Dev Start guides, templates and resources. This is the RDS list, separate from Indie Game Academy course emails.",
+    cta: "Get RDS updates",
+    href: iga.rdsEmail,
   },
 ];
 

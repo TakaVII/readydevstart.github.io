@@ -52,7 +52,7 @@ const courses = [
 
 <BaseLayout title="Game Programming Jobs: Engineering Roles & Career Paths" description="Explore game programming careers, including gameplay, engine, graphics, AI, audio, network, physics, tools, UX/UI, and VR programmer roles." activeNav="career-guide">
   <WikiLayout title="Engineering & Programming Roles" activeNav="career-guide" activeSidebar="roles">
-    <p>Engineering and programming careers in the game industry involve the development and implementation of the technical aspects of video games. These professionals work on designing, coding, and optimizing game engines, systems, and mechanics.</p>
+    <p>Programmers build the game itself: gameplay, engines, tools, graphics, audio and online systems. Each role below covers one specialty, the languages and engines to learn, and what to put in a portfolio.</p>
 
     <div class="career-layout">
       <aside class="career-sidebar">
@@ -68,7 +68,7 @@ const courses = [
       </aside>
 
       <div class="career-main">
-        <div class="card-grid" style="grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));">
+        <div class="card-grid">
           {roles.map((role) => (
             <a href={`${base}career-guide/roles/programming/${role.slug}/`} class="card" style="text-decoration:none;">
               <h3>{role.name}</h3>

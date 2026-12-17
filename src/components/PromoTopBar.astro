@@ -5,7 +5,7 @@ const show = topBar && isActive(topBar);
 ---
 {show && topBar && (
   <div class="iga-topbar" data-until={topBar.until}>
-    <p>{topBar.text} <a href={track(topBar.href, topBar.id, "top-bar")} data-cta={`${topBar.id}-top-bar`}>{topBar.cta} →</a></p>
+    <p>{topBar.text} <a href={track(topBar.href, topBar.id, "top-bar")} target="_blank" rel="noopener" data-cta={`${topBar.id}-top-bar`}>{topBar.cta} →</a></p>
   </div>
 )}
 <style>

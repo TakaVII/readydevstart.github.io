@@ -55,13 +55,6 @@ export const defaultBanners: Banner[] = [
     linkUrl: track(iga.level2, 'l2-jan', 'header-banner')
   },
   {
-    id: 'banner-l3',
-    title: 'Level 3 - Indie Game Academy',
-    imageUrl: '/assets/banners/level-3-2026.webp',
-    altText: 'Level 3: Publish. Launch a game with a team at Indie Game Academy',
-    linkUrl: track(iga.level3, 'l3', 'header-banner')
-  },
-  {
     id: 'banner-dotr',
     title: 'Daughter of the Rift - Play it on Steam',
     imageUrl: '/assets/banners/dotr.webp',

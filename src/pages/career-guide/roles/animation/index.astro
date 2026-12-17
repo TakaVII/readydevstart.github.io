@@ -61,7 +61,7 @@ const courses = [
 
 <BaseLayout title="Game Animation Jobs: Animator Roles & Career Paths" description="Explore game animation careers, including character, cinematic, technical, VFX, and UX/UI animators, rigging and mocap artists, plus skills and resources." activeNav="career-guide">
   <WikiLayout title="Animation Roles" activeNav="career-guide" activeSidebar="roles">
-    <p>An Animator in the gaming industry specializes in creating lifelike movements, expressions, and actions for characters, objects, and environments in games. They use various software and tools to bring game characters to life, ensuring believable performances, realistic physics, and captivating storytelling. Animators work closely with other game development professionals, such as concept artists and programmers, to create visually stunning and immersive experiences for players.</p>
+    <p>Animators make characters, objects and interfaces move: walk cycles, attacks, facial expressions, cutscenes and UI motion. Each role below covers one kind of animation work, the skills it needs, and how to build a reel for it.</p>
 
     <div class="career-layout">
       <aside class="career-sidebar">
@@ -77,7 +77,7 @@ const courses = [
       </aside>
 
       <div class="career-main">
-        <div class="card-grid" style="grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));">
+        <div class="card-grid">
           {roles.map((role) => (
             <a href={`${base}career-guide/roles/animation/${role.slug}/`} class="card" style="text-decoration:none;">
               <h3>{role.name}</h3>

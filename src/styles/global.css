@@ -1,5 +1,5 @@
 /* ============================
-   Ready Dev Start — Global Styles
+   Ready Dev Start: Global Styles
    IGA family identity: night navy / gold / raspberry, Russo One + Poppins.
    Fonts load via <link> in BaseLayout (preconnect + display=swap) instead of
    a render-blocking @import chain. Guide readability wins over decoration:
@@ -29,9 +29,9 @@
   --font-heading: "Russo One", "Arial Black", Impact, sans-serif;
   --font-body: Poppins, "Helvetica Neue", Helvetica, Arial, sans-serif;
 
-  --sidebar-width: 270px;
+  --sidebar-width: 260px;
   --header-height: 64px;
-  --max-content: 1140px;
+  --shell: 1600px;                 /* One shell width for header, content and footer */
   --measure: 72ch;                 /* Reading measure for guide prose */
 }
 
@@ -138,10 +138,10 @@ pre code {
 .main-area {
   display: flex;
   flex: 1;
-  max-width: 1440px;
+  max-width: var(--shell);
   width: 100%;
   margin: 0 auto;
-  padding-top: 1.5rem;
+  padding: 1.5rem clamp(1rem, 3vw, 3rem) 0;
 }
 
 /* ----- Header / Nav ----- */
@@ -154,7 +154,7 @@ pre code {
   height: var(--header-height);
   display: flex;
   align-items: center;
-  padding: 0 1.5rem;
+  padding-inline: max(1.5rem, calc((100vw - var(--shell)) / 2 + 3rem));
   position: sticky;
   top: 0;
   z-index: 100;
@@ -250,8 +250,11 @@ pre code {
   padding: 1.5rem 1rem;
   border-right: 1px solid var(--color-border);
   background: var(--color-surface);
-  min-height: calc(100vh - var(--header-height));
   flex-shrink: 0;
+  position: sticky;
+  top: var(--header-height);
+  height: calc(100vh - var(--header-height));
+  overflow-y: auto;
 }
 
 .sidebar h3 {
@@ -306,8 +309,8 @@ pre code {
 /* ----- Main Content ----- */
 .content {
   flex: 1;
-  padding: 1.5rem 2.5rem 3rem;
-  max-width: var(--max-content);
+  padding: 1.5rem 0 3rem 2.5rem;
+  max-width: none;
   min-width: 0;
 }
 
@@ -323,7 +326,7 @@ pre code {
   max-width: var(--measure);
 }
 
-.content h2 { margin-top: 2.5rem; }
+.content h2 { margin-top: 2rem; }
 .content h2:first-child, .content h1 + h2 { margin-top: 0; }
 .content h3 { margin-top: 1.75rem; }
 .content > h1 { max-width: 22ch; }
@@ -389,7 +392,7 @@ pre code {
 
 .hero p {
   font-size: 1.15rem;
-  max-width: 680px;
+  max-width: 760px;
   margin: 0 auto 1.75rem;
   color: var(--color-text-muted);
 }
@@ -399,7 +402,7 @@ pre code {
 .hero-search-wrapper { display: flex; justify-content: center; margin: 0 auto 1.75rem; }
 .hero-search-btn {
   display: flex; align-items: center; gap: 0.75rem;
-  width: 100%; max-width: 640px; min-height: 60px;
+  width: 100%; max-width: 760px; min-height: 60px;
   padding: 0.9rem 1.4rem; border-radius: 999px;
   background: rgba(16, 14, 43, 0.72); color: var(--color-text-muted);
   border: 1px solid rgba(243, 215, 62, 0.55);
@@ -480,15 +483,15 @@ pre code {
 /* ----- Cards Grid ----- */
 .card-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
-  gap: 1.5rem;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.25rem;
   margin: 1.5rem 0;
 }
 
 .card {
   background: var(--color-surface);
   border-radius: 16px;
-  padding: 1.6rem;
+  padding: 1.35rem;
   border: 1px solid var(--color-border);
   border-top: 3px solid var(--color-gold);
   transition: all 0.2s ease;
@@ -528,7 +531,7 @@ pre code {
 /* Engine Grid for Picking an Engine */
 .engine-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
   gap: 1rem;
   margin: 1.5rem 0;
 }
@@ -642,14 +645,22 @@ tr:hover {
   background: var(--color-surface-hover);
 }
 
-/* ----- Career Guide 4-Column Layout ----- */
+/* ----- Career Guide layout: roles rail + main + related rail -----
+   The wiki sidebar already takes 260px, so the career grid must not nest a
+   second fixed frame inside a narrow column. Main gets the leftover width;
+   prose inside it still stops at the 72ch measure. */
 .career-layout {
   display: grid;
-  grid-template-columns: 200px 1fr 1fr 200px;
-  gap: 1.5rem;
-  max-width: 1440px;
-  margin: 0 auto;
-  padding: 1.5rem 1rem;
+  grid-template-columns: 220px minmax(0, 1fr) 220px;
+  gap: 1.25rem;
+  margin: 1.5rem 0;
+  padding: 0;
+}
+
+.career-layout .career-sidebar {
+  position: sticky;
+  top: calc(var(--header-height) + 1rem);
+  align-self: start;
 }
 
 .career-sidebar .card {
@@ -658,8 +669,11 @@ tr:hover {
 }
 
 .career-main {
-  grid-column: 2 / 4;
   min-width: 0;
+}
+
+.career-main .card-grid {
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
 }
 
 /* ----- Footer ----- */
@@ -668,7 +682,7 @@ tr:hover {
   border-top: 1px solid var(--color-border);
   color: var(--color-text-muted);
   text-align: center;
-  padding: 2rem 1.5rem;
+  padding: 2rem max(1.5rem, calc((100vw - var(--shell)) / 2 + 3rem));
   font-size: 0.88rem;
   margin-top: auto;
 }
@@ -789,7 +803,7 @@ tr:hover {
   }
 
   .content {
-    padding: 1.25rem 1rem 2.5rem;
+    padding: 1.25rem 0 2.5rem;
   }
 
   .main-area {
@@ -809,7 +823,11 @@ tr:hover {
   /* Career guide 4-column → stacked on mobile */
   .career-layout {
     grid-template-columns: 1fr;
-    padding: 1rem 0.5rem;
+    padding: 0;
+  }
+
+  .career-layout .career-sidebar {
+    position: static;
   }
 
   .career-layout .career-sidebar {
@@ -838,12 +856,25 @@ tr:hover {
     min-width: 230px;
   }
 
+}
+
+/* Mid desktop: two career columns, related rail drops below the main column
+   as a full-width row instead of squeezing the text. */
+@media (min-width: 861px) and (max-width: 1399px) {
   .career-layout {
-    grid-template-columns: 180px 1fr 180px;
+    grid-template-columns: 200px minmax(0, 1fr);
   }
 
-  .career-layout .career-main {
-    grid-column: 2 / 3;
+  .career-layout > .career-sidebar:last-child {
+    grid-column: 1 / -1;
+    position: static;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 0.75rem;
+  }
+
+  .career-layout > .career-sidebar:last-child h3 {
+    grid-column: 1 / -1;
   }
 }
 
@@ -851,13 +882,71 @@ tr:hover {
 .site-header nav a.nav-iga { color: var(--color-gold); font-weight: 700; }
 .site-footer .footer-iga a { color: var(--color-gold); }
 .site-footer a { text-underline-offset: 3px; }
-.home-chips { display: flex; flex-wrap: wrap; gap: 0.5rem; }
-.home-chips a { border: 1px solid var(--color-border-hover); border-radius: 999px; padding: 0.45rem 0.9rem; text-decoration: none; color: var(--color-text); }
+.home-shell { flex-direction: column; }
+.home-content { padding: 0.5rem 0 3rem; }
+a.card { text-decoration: none; }
+
+/* Discipline pills are navigation, not prose: never inherit the 72ch measure
+   that used to wrap them into two rows with dead space on the right. */
+.home-chips { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0 0 1.5rem; }
+.content .home-chips { max-width: none; }
+.home-chips a { border: 1px solid var(--color-border-hover); border-radius: 999px; padding: 0.45rem 0.9rem; text-decoration: none; color: var(--color-text); text-align: center; }
 .home-chips a:hover { border-color: var(--color-gold); color: var(--color-gold); }
+@media (min-width: 1100px) {
+  .home-content .home-chips { flex-wrap: nowrap; justify-content: space-between; }
+}
+@media (min-width: 700px) and (max-width: 1099px) {
+  .home-content .home-chips { display: grid; grid-template-columns: repeat(5, 1fr); }
+}
+@media (min-width: 700px) {
+  .career-chips { display: grid; grid-template-columns: repeat(5, 1fr); }
+}
+@media (min-width: 1200px) {
+  .home-path-grid { grid-template-columns: repeat(4, 1fr); }
+}
+@media (min-width: 700px) and (max-width: 1199px) {
+  .home-path-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
 .home-iga { margin-top: 3rem; padding: 1.75rem; border-radius: 16px; background: var(--color-surface); border: 1px solid var(--color-border); border-top: 3px solid var(--color-gold); }
 .home-iga h2 { margin-top: 0; }
+.home-iga__grid { display: grid; grid-template-columns: 2fr 1fr; gap: 1.25rem; margin-top: 1.25rem; }
 .home-iga__eyebrow { color: var(--color-gold); font-weight: 700; font-size: 0.85rem; margin: 0 0 0.35rem; }
 .home-iga__card .btn { display: inline-block; margin-top: 0.75rem; }
+.home-iga__card--main h3 { font-size: 1.6rem; }
+@media (max-width: 860px) {
+  .home-iga { padding: 1.25rem; }
+  .home-iga__grid { grid-template-columns: 1fr; }
+}
+
+/* Ready Dev Start email capture (Mailchimp, separate RDS audience) */
+.rds-email-form { position: relative; margin-top: 0.9rem; }
+.rds-email-form__label { display: block; font-size: 0.85rem; font-weight: 600; color: var(--color-text-muted); margin-bottom: 0.4rem; }
+.rds-email-form__row { display: flex; gap: 0.6rem; flex-wrap: wrap; }
+.rds-email-form__row input[type="email"] {
+  flex: 1 1 200px; min-width: 0; padding: 0.7rem 1rem; border-radius: 999px;
+  border: 1px solid var(--color-border-hover); background: var(--color-dark);
+  color: var(--color-text); font-family: var(--font-body); font-size: 0.95rem;
+}
+.rds-email-form__row input[type="email"]:focus { outline: 2px solid var(--color-blue); outline-offset: 2px; }
+.rds-email-form__row .btn { margin-top: 0; }
+.rds-email-form__note { font-size: 0.82rem; color: var(--color-text-muted); margin: 0.6rem 0 0; }
+.iga-slot--sidebar .rds-email-form__row { flex-direction: column; }
+.iga-slot--sidebar .rds-email-form__row .btn { width: 100%; }
+
+/* Career Guide hero: original IGA pixel art. Keep the hard pixel edges when
+   the browser scales it down instead of smoothing them away. */
+.career-hero { margin: 0 0 1.5rem; }
+.career-hero img {
+  display: block; width: 100%; height: auto;
+  border: 1px solid var(--color-border); border-radius: 16px;
+  image-rendering: pixelated;
+}
+
+/* Role guides: skills and portfolio side by side when the main column is wide */
+@media (min-width: 1200px) {
+  .role-guide-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; align-items: start; }
+}
 
 [hidden] { display: none !important; }
 

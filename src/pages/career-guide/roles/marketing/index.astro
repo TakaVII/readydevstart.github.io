@@ -51,7 +51,7 @@ const courses = [
 
 <BaseLayout title="Game Marketing Jobs: Roles & Career Paths" description="Explore game marketing careers, including community manager, social media, PR, influencer, performance, content, and campaign marketing roles." activeNav="career-guide">
   <WikiLayout title="Marketing Roles" activeNav="career-guide" activeSidebar="roles">
-    <p>Marketing roles in the game industry involve promoting and selling video games to the target audience. These professionals use various strategies to create brand awareness, engage with the gaming community, and drive sales through market research, campaign development, social media management, influencer collaboration, and analyzing marketing data. Their goal is to position the game effectively, generate interest, and ensure its success in the market.</p>
+    <p>Marketing roles get a game in front of players: trailers, social media, creators, PR, community and ads. Each role below covers one channel, the skills it needs, and how to show results in a portfolio.</p>
 
     <div class="career-layout">
       <aside class="career-sidebar">
@@ -67,7 +67,7 @@ const courses = [
       </aside>
 
       <div class="career-main">
-        <div class="card-grid" style="grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));">
+        <div class="card-grid">
           {roles.map((role) => (
             <a href={`${base}career-guide/roles/marketing/${role.slug}/`} class="card" style="text-decoration:none;">
               <h3>{role.name}</h3>

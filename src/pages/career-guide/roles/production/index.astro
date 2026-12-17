@@ -44,7 +44,7 @@ const courses = [
 
 <BaseLayout title="Game Production Jobs: Producer Roles & Career Paths" description="Explore game production careers, including game producer, executive producer, project manager, operations manager, and publishing manager roles." activeNav="career-guide">
   <WikiLayout title="Production Roles" activeNav="career-guide" activeSidebar="roles">
-    <p>Production careers in the game industry involve overseeing the development process of video games from concept to completion. Production professionals coordinate and manage various aspects of game development, including scheduling, budgeting, resource allocation, and team coordination. They work closely with designers, artists, programmers, and other team members to ensure that projects are delivered on time and within budget. Production careers require strong organizational and communication skills, as well as the ability to problem-solve and make critical decisions.</p>
+    <p>Producers keep a game on schedule and on budget. They plan milestones, unblock the team, and say no to scope the team cannot ship. Each role below covers one level of that work and how people get into it.</p>
 
     <div class="career-layout">
       <aside class="career-sidebar">
@@ -60,7 +60,7 @@ const courses = [
       </aside>
 
       <div class="career-main">
-        <div class="card-grid" style="grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));">
+        <div class="card-grid">
           {roles.map((role) => (
             <a href={`${base}career-guide/roles/production/${role.slug}/`} class="card" style="text-decoration:none;">
               <h3>{role.name}</h3>

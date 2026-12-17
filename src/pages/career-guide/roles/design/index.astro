@@ -52,7 +52,7 @@ const courses = [
 
 <BaseLayout title="Game Design Jobs: Designer Roles & Career Paths" description="Explore game design careers, including game, level, narrative, gameplay, systems, technical, and UX/UI designer roles, with skills and resources." activeNav="career-guide">
   <WikiLayout title="Game Design Roles" activeNav="career-guide" activeSidebar="roles">
-    <p>Game designers are the masterminds behind captivating video games, crafting rules, systems, mechanics, and narratives that define virtual worlds. Narrative designers weave compelling storylines and memorable characters, immersing players in the game's world. Game designers collaborate with other professionals to bring their visions to life, iterating and refining designs throughout the development process.</p>
+    <p>Game designers decide the rules: mechanics, levels, systems, economy and story. They prototype, watch players, and cut what does not work. Each role below covers one design specialty and the portfolio pieces that prove you can do it.</p>
 
     <div class="career-layout">
       <aside class="career-sidebar">
@@ -68,7 +68,7 @@ const courses = [
       </aside>
 
       <div class="career-main">
-        <div class="card-grid" style="grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));">
+        <div class="card-grid">
           {roles.map((role) => (
             <a href={`${base}career-guide/roles/design/${role.slug}/`} class="card" style="text-decoration:none;">
               <h3>{role.name}</h3>
