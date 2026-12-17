@@ -64,11 +64,11 @@ const sidebarRoles = [
 ];
 ---
 
-<BaseLayout title="How to Become a Business Development Executive in Games: Career Path & Skills" description="How to become a Business Development Executive in the game industry: step-by-step career path, key skills, what to show employers, salary resources, tools to learn, and FAQs." activeNav="career-guide">
+<BaseLayout title="How to Become a Business Development Executive in Games: Career Path & Skills" description="How to become a Business Development Executive in games: career path, key skills, what to show employers, salary resources, tools, and FAQs." activeNav="career-guide">
   <WikiLayout title="Business Development Executive" activeNav="career-guide" activeSidebar="roles">
     <div class="career-layout">
       <aside class="career-sidebar">
-        <h3>Business Roles</h3>
+        <h2 class="card-heading">Business Roles</h2>
         {sidebarRoles.map((r) => (
           r.current ? (
             <div class="card" style="padding: 0.75rem; margin-bottom: 0.5rem; border-left: 3px solid var(--color-pink);">
@@ -147,7 +147,7 @@ const sidebarRoles = [
       </div>
 
       <aside class="career-sidebar">
-        <h3>Quick Links</h3>
+        <h2 class="card-heading">Quick Links</h2>
         <div class="card" style="padding: 1rem; margin-bottom: 0.75rem;">
           <strong>📋 Job Boards</strong>
           <p style="font-size: 0.85rem; margin-top: 0.35rem;">

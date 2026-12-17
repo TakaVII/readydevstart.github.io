@@ -29,8 +29,8 @@ const base = import.meta.env.BASE_URL;
 
   <div class="main-area">
     <!-- ===== Sidebar ===== -->
-    <aside class="sidebar" id="sidebar">
-      <h3>🗺️ Quest Logs</h3>
+    <aside class="sidebar" id="sidebar" aria-label="Wiki sections">
+      <p class="sidebar-heading">🗺️ Quest Logs</p>
       <ul>
         <li><a href={`${base}quest-logs/getting-started/`} class:list={[{ active: activeSidebar === "getting-started" }]}>Getting Started</a></li>
         <li><a href={`${base}quest-logs/game-design-101/`} class:list={[{ active: activeSidebar === "game-design-101" }]}>Game Design 101</a></li>
@@ -38,7 +38,7 @@ const base = import.meta.env.BASE_URL;
         <li><a href={`${base}quest-logs/publishing-guide/`} class:list={[{ active: activeSidebar === "publishing-guide" }]}>Publishing Guide</a></li>
       </ul>
 
-      <h3>⚔️ Equipment</h3>
+      <p class="sidebar-heading">⚔️ Equipment</p>
       <ul>
         <li><a href={`${base}equipment/game-engines/`} class:list={[{ active: activeSidebar === "game-engines" }]}>Game Engines</a></li>
         <li><a href={`${base}equipment/art-tools/`} class:list={[{ active: activeSidebar === "art-tools" }]}>Art &amp; Design Tools</a></li>
@@ -46,7 +46,7 @@ const base = import.meta.env.BASE_URL;
         <li><a href={`${base}equipment/project-management/`} class:list={[{ active: activeSidebar === "project-management" }]}>Project Management</a></li>
       </ul>
 
-      <h3>📐 Blueprints</h3>
+      <p class="sidebar-heading">📐 Blueprints</p>
       <ul>
         <li><a href={`${base}blueprints/studio-template/`} class:list={[{ active: activeSidebar === "studio-template" }]}>Studio Template</a></li>
         <li><a href={`${base}blueprints/game-design-doc/`} class:list={[{ active: activeSidebar === "game-design-doc" }]}>Game Design Doc</a></li>
@@ -55,7 +55,7 @@ const base = import.meta.env.BASE_URL;
         <li><a href={`${base}blueprints/press-kit/`} class:list={[{ active: activeSidebar === "press-kit" }]}>Press Kit</a></li>
       </ul>
 
-      <h3>🎯 Career Guide</h3>
+      <p class="sidebar-heading">🎯 Career Guide</p>
       <ul>
         <li><a href={`${base}career-guide/roles/`} class:list={[{ active: activeSidebar === "roles" }]}>Roles</a></li>
         <li><a href={`${base}career-guide/job-boards/`} class:list={[{ active: activeSidebar === "job-boards" }]}>Job Boards</a></li>

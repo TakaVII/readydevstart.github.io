@@ -36,7 +36,7 @@ const boards = [
 
     <div class="career-layout">
       <aside class="career-sidebar">
-        <h3>Quick Nav</h3>
+        <h2 class="card-heading">Quick Nav</h2>
         <div class="card" style="padding: 1rem; margin-bottom: 0.75rem;">
           <p style="font-size: 0.85rem;">
             <a href={`${base}career-guide/roles/`}>← Browse Roles</a>
@@ -53,9 +53,9 @@ const boards = [
         <div class="card-grid" style="grid-template-columns: 1fr;">
           {boards.map((board) => (
             <div class="card">
-              <h3>
+              <h2 class="card-heading">
                 <a href={board.url} target="_blank" rel="noopener noreferrer">{board.name} ↗</a>
-              </h3>
+              </h2>
               <p>{board.description}</p>
             </div>
           ))}
@@ -69,7 +69,7 @@ const boards = [
       </div>
 
       <aside class="career-sidebar">
-        <h3>Tips</h3>
+        <h2 class="card-heading">Tips</h2>
         <div class="card" style="padding: 1rem;">
           <strong>📝 Portfolio First</strong>
           <p style="font-size: 0.85rem; margin-top: 0.35rem;">

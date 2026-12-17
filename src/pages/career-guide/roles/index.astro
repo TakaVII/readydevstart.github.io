@@ -87,7 +87,7 @@ const description = "Explore every game development job by discipline, from anim
     <!-- 3-column layout: sidebar | main | sidebar -->
     <div class="career-layout">
       <aside class="career-sidebar">
-        <h3>Disciplines</h3>
+        <h2 class="card-heading">Disciplines</h2>
         {roleDisciplines.map((d) => (
           <a href={d.href} class="card" style="text-decoration:none; display:block;">
             <span style="font-size:1.25rem;">{d.icon}</span>
@@ -101,7 +101,7 @@ const description = "Explore every game development job by discipline, from anim
           {roleDisciplines.map((discipline) => (
             <a href={discipline.href} class="card" style="text-decoration:none;">
               <div class="card-icon">{discipline.icon}</div>
-              <h3>{discipline.name}</h3>
+              <h2 class="card-heading">{discipline.name}</h2>
               <p>{discipline.description}</p>
               <ul style="margin-top: 0.5rem; font-size: 0.85rem;">
                 {discipline.roles.map((role) => (
@@ -114,7 +114,7 @@ const description = "Explore every game development job by discipline, from anim
       </div>
 
       <aside class="career-sidebar">
-        <h3>Quick Links</h3>
+        <h2 class="card-heading">Quick Links</h2>
         <div class="card" style="padding: 1rem; margin-bottom: 0.75rem;">
           <strong>🎯 Not sure where to start?</strong>
           <p style="font-size: 0.85rem; margin-top: 0.35rem;">
