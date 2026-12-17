@@ -25,7 +25,7 @@ Here are some GDD examples for you to use as reference:
 [Diablo GDD](https://www.graybeardgames.com/download/diablo_pitch.pdf)  
 [Doom Bible](https://5years.doomworld.com/doombible/doombible.pdf)  
 [Wasteland 2 Vision Document](https://drive.google.com/file/d/0BxMevjNSr2EjbDBpZ2ZMdmNnc28/view?resourcekey=0-2-ybLxFeJk2R5ROLOAB3oQ)  
-[Captain Claw Bible](https://docs.google.com/document/d/17DNXmdLlTjg-wDunCAN1XZMkudvnhn4D/edit?usp=sharing&ouid=106898907094380861892&rtpof=true&sd=true)  
+[Captain Claw Bible](https://docs.google.com/document/d/17DNXmdLlTjg-wDunCAN1XZMkudvnhn4D/edit?usp=sharing&rtpof=true&sd=true)  
 [Saints Row Undercover GDD](https://www.dsvolition.com/wp-content/uploads/2016/01/SR_Undercover_GDD.pdf)
 
 ## Key notes
