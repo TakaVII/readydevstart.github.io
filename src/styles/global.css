@@ -958,3 +958,116 @@ a.card { text-decoration: none; }
   *, *::before, *::after { transition: none !important; }
   .btn:hover, .card:hover, .engine-card:hover, .hero-search-btn:hover { transform: none; }
 }
+
+/* ===== Release polish: desktop proportion (2026-12-17) =====
+   Feedback: margins still read empty, blocks do not line up, the Level 2
+   card had dead space at the bottom, Press Kit text sat narrow with a void
+   on the right. Causes fixed here, in order:
+   1. Prose measure (72ch) leaked into cards, callouts and promo boxes, so
+      wide containers held narrow text with empty space beside it.
+   2. Grid cards stretched to the tallest sibling but their CTA stayed at
+      the top, leaving the hole at the bottom.
+   3. Shell padding stacked: viewport margin + clamp padding + content
+      padding-left. Tightened once, everywhere, from the same tokens. */
+:root {
+  --shell: 1520px;
+  --sidebar-width: 244px;
+  --measure: 76ch;
+}
+.main-area { padding: 1.25rem clamp(1rem, 2.5vw, 2.5rem) 0; }
+.site-header, .site-footer {
+  padding-inline: max(1.25rem, calc((100vw - var(--shell)) / 2 + 2.5rem));
+}
+.content { padding: 1.25rem 0 3rem 2rem; }
+.home-content { padding-left: 0; }
+
+/* Header logo: horizontal Ready Dev Start lockup, readable at 38px.
+   The old IGA shield turned to mush at this size. */
+.site-header .logo-img { height: 38px; width: auto; max-width: 240px; }
+@media (max-width: 860px) {
+  .site-header .logo-img { height: 30px; max-width: 46vw; }
+}
+
+/* Prose measure is for guide paragraphs, not for boxes that already
+   define their own width. */
+.content .card p,
+.content .callout p,
+.content .guide-summary,
+.content .home-iga p,
+.content .iga-promo p,
+.content .rds-email-form__note,
+.content .career-sidebar p,
+.content .guide-card p,
+.content .guide-card li { max-width: none; }
+.callout { max-width: 88ch; }
+.guide-summary { max-width: 82ch; }
+
+/* Guide subsections as a grid (Press Kit "What to Include" and friends):
+   two columns on desktop fill the row instead of stacking narrow lists
+   beside empty space. One column on mobile, unchanged reading order. */
+.guide-grid { display: grid; grid-template-columns: 1fr; gap: 1.25rem; margin: 1.25rem 0 2rem; }
+.guide-card {
+  background: var(--color-surface); border: 1px solid var(--color-border);
+  border-top: 3px solid var(--color-gold); border-radius: 16px; padding: 1.25rem 1.35rem;
+}
+.guide-card:nth-child(3n + 2) { border-top-color: var(--color-pink); }
+.guide-card:nth-child(3n) { border-top-color: var(--color-blue); }
+.guide-card h3 { margin-top: 0; }
+.guide-card ul { margin-bottom: 0; }
+@media (min-width: 1100px) { .guide-grid { grid-template-columns: 1fr 1fr; } }
+
+/* Link lists (About follow links): columns instead of one tall stack. */
+.link-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 0.5rem 1.5rem; list-style: none; padding: 0; max-width: 88ch;
+}
+.content .link-grid li { max-width: none; }
+
+/* Home IGA block: cards share a height, CTA pinned to the bottom,
+   facts list fills the Level 2 card so nothing floats. */
+.home-iga__grid { align-items: stretch; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); }
+.home-iga__card { display: flex; flex-direction: column; height: 100%; }
+.home-iga__card .btn { margin-top: auto; align-self: flex-start; }
+.home-iga__facts {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 0.45rem 1.25rem;
+  list-style: none; padding: 0; margin: 0.25rem 0 1.25rem;
+  font-size: 0.92rem; font-weight: 600; color: var(--color-text);
+}
+.home-iga__facts li { max-width: none; margin: 0; padding-left: 1.1rem; position: relative; }
+.home-iga__facts li::before { content: "▸"; position: absolute; left: 0; color: var(--color-gold); }
+.home-iga__card--email .rds-email-form { margin-top: auto; }
+@media (max-width: 860px) {
+  .home-iga__grid { grid-template-columns: 1fr; }
+  .home-iga__facts { grid-template-columns: 1fr; }
+}
+
+/* Discipline pills fill the row evenly at every desktop width:
+   flex-grow shares leftover space instead of space-between gaps. */
+@media (min-width: 1100px) {
+  .home-content .home-chips { flex-wrap: nowrap; justify-content: flex-start; }
+  .home-content .home-chips a { flex: 1 1 auto; white-space: nowrap; }
+}
+.career-chips a { white-space: nowrap; }
+@media (max-width: 699px) { .career-chips a { white-space: normal; } }
+
+/* Card grids: equal-height rows, text starts at the same line. */
+.card-grid { align-items: stretch; }
+.card-grid > .card { height: 100%; }
+
+/* Sidebar: quieter panel, links align with content headings. */
+.sidebar { padding: 1.25rem 0.85rem; }
+.sidebar h3 { margin-top: 1.25rem; }
+
+/* Career rails a touch narrower so the main column breathes at 1280. */
+@media (min-width: 1400px) {
+  .career-layout { grid-template-columns: 208px minmax(0, 1fr) 208px; }
+}
+
+/* Footer lines share the shell instead of centering in a narrow stack. */
+.site-footer { text-align: left; }
+.footer-links { justify-content: flex-start; }
+@media (max-width: 860px) {
+  .site-footer { text-align: center; padding-inline: 1.25rem; }
+  .footer-links { justify-content: center; }
+  .content { padding: 1.25rem 0 2.5rem; }
+}
