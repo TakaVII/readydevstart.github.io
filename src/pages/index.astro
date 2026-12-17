@@ -8,8 +8,8 @@ const label = (d: string) => (d === "qa" ? "QA" : d.charAt(0).toUpperCase() + d.
    its place so the block never shows a dead date. The RDS email form beside it
    is the capture that survives between cohorts. */
 const live = [
-  { until: "2026-12-31", eyebrow: "Starts January 19, 2027 · $449 until December 31 (then $599)", title: "Level 2: build a 3D platformer in Unreal", text: "Four weeks of live classes, Tuesdays and Thursdays 6:30-8:30pm EST. Build a 3D platformer in Unreal with Blueprints and light code. $99 holds your spot.", cta: "See Level 2", href: track(iga.level2, "l2-holiday", "home") },
-  { until: "2027-01-18", after: "2026-12-31", eyebrow: "Starts January 19, 2027", title: "Level 2: build a 3D platformer in Unreal", text: "Four weeks of live classes, Tuesdays and Thursdays 6:30-8:30pm EST. Build a 3D platformer in Unreal with Blueprints and light code. $99 holds your spot.", cta: "See Level 2", href: track(iga.level2, "l2-jan", "home") },
+  { until: "2026-12-31", eyebrow: "Starts January 19, 2027 · $449 until December 31 (then $599)", title: "Level 2: build a 3D platformer in Unreal", text: "Build a 3D platformer in Unreal with Blueprints and light code, live with professors and a cohort.", facts: ["Starts January 19, 2027", "Tue + Thu, 6:30-8:30pm EST, 4 weeks", "$449 until December 31, then $599", "$99 holds your spot"], cta: "See Level 2", href: track(iga.level2, "l2-holiday", "home") },
+  { until: "2027-01-18", after: "2026-12-31", eyebrow: "Starts January 19, 2027", title: "Level 2: build a 3D platformer in Unreal", text: "Build a 3D platformer in Unreal with Blueprints and light code, live with professors and a cohort.", facts: ["Starts January 19, 2027", "Tue + Thu, 6:30-8:30pm EST, 4 weeks", "$599", "$99 holds your spot"], cta: "See Level 2", href: track(iga.level2, "l2-jan", "home") },
   { after: "2027-01-18", eyebrow: "Live online classes", title: "Learn it live with Indie Game Academy", text: "When you want professors, deadlines and a team, see what classes are open next.", cta: "See live classes", href: track(iga.programs, "classes-evergreen", "home") },
 ];
 const endOf = (d: string) => new Date(`${d}T23:59:59-05:00`).getTime();
@@ -23,8 +23,7 @@ const base = import.meta.env.BASE_URL;
   <section class="hero">
     <h1>Ready. Dev. <span class="hero-accent">Start!</span></h1>
     <p>
-      Ready Dev Start is your free, open-source wiki for learning game development fundamentals, picking the right tools, and shipping your first title. 
-      Built by Indie Game Academy for aspiring gamedevs.
+      A free wiki for learning how games get made: guides, tools, templates and career paths, built by Indie Game Academy for people starting out.
     </p>
     <!-- Search first: the wiki's primary action, opens the search modal -->
     <div class="hero-search-wrapper">
@@ -59,13 +58,13 @@ const base = import.meta.env.BASE_URL;
         <a href={`${base}equipment/`} class="card">
           <div class="card-icon">⚔️</div>
           <h3>Equipment</h3>
-          <p>Tools and software for every stage of development: engines, art suites, audio workstations, and project management.</p>
+          <p>Engines, art tools, audio software and project management, compared side by side.</p>
         </a>
 
         <a href={`${base}blueprints/`} class="card">
           <div class="card-icon">📐</div>
           <h3>Blueprints</h3>
-          <p>Templates for studio setup, game design documents, pitch decks, and more; ready to just fill them out.</p>
+          <p>Fill-in templates: game design doc, one-pager, pitch deck, press kit and studio setup.</p>
         </a>
 
         <a href={`${base}career-guide/`} class="card">
@@ -76,27 +75,28 @@ const base = import.meta.env.BASE_URL;
       </div>
 
       <h2 style="margin-top:3rem;">Career Guide: 67 game industry roles</h2>
-      <p>How to become each one: the skills, the tools to learn, portfolio tips and where to find jobs. Pick a discipline:</p>
+      <p>Pick a discipline to see what each role does, what to learn, and what to put in a portfolio:</p>
       <nav class="home-chips" aria-label="Career disciplines">
         {disciplines.map((d) => <a href={`${base}career-guide/roles/${d}/`}>{label(d)}</a>)}
       </nav>
 
       <section class="home-iga" aria-labelledby="home-iga-title">
         <h2 id="home-iga-title">Learn it live with Indie Game Academy</h2>
-        <p>Ready Dev Start is made by <a href={track(iga.home, "home", "home-intro")} target="_blank" rel="noopener" data-cta="home-iga">Indie Game Academy</a>, the live online game dev school. When you want professors, deadlines and a team, this is where to go next.</p>
+        <p>This wiki is made by <a href={track(iga.home, "home", "home-intro")} target="_blank" rel="noopener" data-cta="home-iga">Indie Game Academy</a>, the live online game dev school. Reading only gets you so far. Live classes add professors, deadlines and a team.</p>
         <div class="home-iga__grid">
           {liveNow.map((c) => (
             <a href={c.href} class="card home-iga__card home-iga__card--main" data-until={c.until} data-after={c.after} hidden={waiting(c)} target="_blank" rel="noopener" data-cta={`home-${c.title.slice(0, 7)}`}>
               <p class="home-iga__eyebrow">{c.eyebrow}</p>
               <h3>{c.title}</h3>
               <p>{c.text}</p>
+              {c.facts && <ul class="home-iga__facts">{c.facts.map((f) => <li>{f}</li>)}</ul>}
               <span class="btn btn-gold">{c.cta}</span>
             </a>
           ))}
           <div class="card home-iga__card home-iga__card--email">
             <p class="home-iga__eyebrow">Monthly email</p>
             <h3>Ready Dev Start updates</h3>
-            <p>New guides and templates, once a month. This list is only for Ready Dev Start, separate from Indie Game Academy course emails.</p>
+            <p>One email a month when a guide or template lands. Ready Dev Start only, separate from course emails.</p>
             <RdsEmailForm id="rds-email-home" />
           </div>
         </div>

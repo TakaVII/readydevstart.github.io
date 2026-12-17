@@ -61,7 +61,7 @@ export const searchItems: SearchItem[] = [
     id: 'equipment',
     title: 'Equipment Hub',
     category: 'Equipment',
-    description: 'Curated software and tool recommendations for game engines, art, audio, and management.',
+    description: 'Tool recommendations for game engines, art, audio, and management.',
     url: 'equipment/',
     icon: '⚔️',
     tags: ['tools', 'software', 'engines', 'workstation', 'equipment']
@@ -173,7 +173,7 @@ export const searchItems: SearchItem[] = [
     id: 'job-boards',
     title: 'Game Industry Job Boards',
     category: 'Job Boards',
-    description: 'Curated list of game dev job boards: Hitmarker, Work With Indies, GamesIndustry.biz, etc.',
+    description: 'Game dev job boards: Hitmarker, Work With Indies, GamesIndustry.biz, etc.',
     url: 'career-guide/job-boards/',
     icon: '💼',
     tags: ['job boards', 'hitmarker', 'work with indies', 'remote jobs', 'careers', 'hiring']

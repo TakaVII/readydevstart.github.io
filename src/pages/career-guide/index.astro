@@ -20,23 +20,29 @@ const label = (d: string) => (d === "qa" ? "QA" : d.charAt(0).toUpperCase() + d.
       {disciplines.map((d) => <a href={`${base}career-guide/roles/${d}/`}>{label(d)}</a>)}
     </nav>
 
+    <p>
+      Not sure which discipline fits? Start from what you like making. Drawing and worlds point to Art,
+      rules and levels to Design, code to Programming, sound to Audio. Every role page lists the skills
+      to learn first and what a portfolio for that job should show.
+    </p>
+
     <div class="card-grid">
       <a href={`${base}career-guide/roles/`} class="card">
         <div class="card-icon">🎭</div>
         <h3>Roles</h3>
-        <p>Discover game development roles across Animation, Art, Audio, Design, Production, Programming, QA, and more.</p>
+        <p>All 67 roles by discipline: what each one does, what to learn, and portfolio tips.</p>
       </a>
 
       <a href={`${base}career-guide/job-boards/`} class="card">
         <div class="card-icon">📋</div>
         <h3>Job Boards</h3>
-        <p>Job boards and career platforms that list game industry positions.</p>
+        <p>The boards that actually list game jobs, from AAA studios to indie teams.</p>
       </a>
 
       <a href={`${base}career-guide/resources/`} class="card">
         <div class="card-icon">📚</div>
         <h3>Resource List</h3>
-        <p>Books, courses, communities, and tools to help you prepare for and advance your gamedev career.</p>
+        <p>Books, courses, communities and tools to prepare with, picked by discipline.</p>
       </a>
     </div>
   </WikiLayout>

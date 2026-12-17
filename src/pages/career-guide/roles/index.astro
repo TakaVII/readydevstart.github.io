@@ -8,35 +8,35 @@ const roleDisciplines = [
     name: "Animation",
     icon: "🎬",
     href: `${base}career-guide/roles/animation/`,
-    description: "Bring characters and worlds to life through motion.",
+    description: "Make characters and creatures move: keyframes, mocap, rigs and effects.",
     roles: ["Character Animator", "Cinematic Animator", "Motion Capture Artist", "Technical Animator", "UX/UI Animator", "VFX Animator", "Rigging Artist"],
   },
   {
     name: "Art",
     icon: "🎨",
     href: `${base}career-guide/roles/art/`,
-    description: "Create the visual identity of games, from concept to final asset.",
+    description: "Make what the player sees: concept, characters, environments, light and UI.",
     roles: ["3D Modeling Artist", "Concept Artist", "Character Artist", "Environment Artist", "Lighting Artist", "Storyboard Artist", "Texture Artist", "Technical Artist", "VFX Artist", "UX/UI Artist"],
   },
   {
     name: "Audio & Music",
     icon: "🎵",
     href: `${base}career-guide/roles/audio/`,
-    description: "Design the sonic landscape that immerses players.",
+    description: "Music, sound effects, voices, and the code that plays them.",
     roles: ["Audio Programmer", "Audio Producer", "Composer", "Foley Artist", "Sound Designer", "Voiceover Artist"],
   },
   {
     name: "Business",
     icon: "💼",
     href: `${base}career-guide/roles/business/`,
-    description: "Handle strategic, operational, and financial aspects of game development.",
+    description: "Money, hiring, contracts, partnerships and keeping the studio running.",
     roles: ["Product Manager", "Business Development Executive", "User Acquisition Specialist", "Specialist Lawyer", "Human Resources Specialist", "Financial Specialist", "Office/Studio Manager"],
   },
   {
     name: "Game Design",
     icon: "🧩",
     href: `${base}career-guide/roles/design/`,
-    description: "Shape the rules, systems, and experiences players interact with.",
+    description: "Rules, systems, levels and stories: decide what the player does and why.",
     roles: ["Game Designer", "Level Designer", "Narrative Designer/Writer", "Gameplay Designer", "System Designer", "UX/UI Designer", "Technical Designer"],
   },
   {
@@ -50,28 +50,28 @@ const roleDisciplines = [
     name: "Infrastructure & Live Ops",
     icon: "🖧",
     href: `${base}career-guide/roles/infrastructure/`,
-    description: "Manage live games, data, and backend infrastructure post-launch.",
+    description: "Live games after launch: servers, data, events and player support.",
     roles: ["LiveOps Engineer", "Data Analyst", "Customer Support Specialist", "Data Scientist"],
   },
   {
     name: "Marketing",
     icon: "📣",
     href: `${base}career-guide/roles/marketing/`,
-    description: "Promote games, build communities, and drive player engagement.",
+    description: "Get players to find, buy and stay with a game.",
     roles: ["Social Media Specialist", "Community Manager", "Influencer Marketer", "Content Marketer", "Campaign Specialist", "PR Specialist", "Performance Marketer"],
   },
   {
     name: "Production",
     icon: "📊",
     href: `${base}career-guide/roles/production/`,
-    description: "Keep teams on track and projects moving forward.",
+    description: "Schedules, budgets and teams: get the game shipped.",
     roles: ["Game Producer", "Executive Producer", "Publishing Manager/Producer", "Project Manager", "Operations Manager"],
   },
   {
     name: "Quality Assurance",
     icon: "🔍",
     href: `${base}career-guide/roles/qa/`,
-    description: "Ensure quality and catch issues before players do.",
+    description: "Find what breaks before players do, and prove it with clear reports.",
     roles: ["Playtester", "QA Analyst", "QA Engineer", "Localization Tester"],
   },
 ];
@@ -81,8 +81,7 @@ const description = "Explore every game development job by discipline, from anim
 <BaseLayout title="Game Development Jobs & Roles: Every Discipline Explained" description={description} activeNav="career-guide">
   <WikiLayout title="Gamedev Career Roles" activeNav="career-guide" activeSidebar="roles" summary={description}>
     <p>
-      The game industry spans many disciplines. Explore each category below
-      to learn about specific roles, what they do, and how to break in.
+      67 roles, 10 disciplines. Pick one below to see what each job does day to day, what to learn first, and how people get their first role.
     </p>
 
     <!-- 3-column layout: sidebar | main | sidebar -->
@@ -98,7 +97,7 @@ const description = "Explore every game development job by discipline, from anim
       </aside>
 
       <div class="career-main">
-        <div class="card-grid" style="grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));">
+        <div class="card-grid">
           {roleDisciplines.map((discipline) => (
             <a href={discipline.href} class="card" style="text-decoration:none;">
               <div class="card-icon">{discipline.icon}</div>
