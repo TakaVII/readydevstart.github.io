@@ -1,0 +1,22 @@
+# Ready Dev Start
+
+> Ready Dev Start is a free game development wiki for indie devs, made by Indie Game Academy, the live online game dev school. It covers beginner guides, game engine and tool comparisons, studio templates (game design document, one-pager, pitch deck, press kit), and a career guide to 67 game industry roles.
+
+## Start here
+
+- [Quest Logs: beginner's guide to game development](https://readydevstart.indiegameacademy.com/quest-logs/): A free, step-by-step beginner's guide to game development: understand the industry, learn game design fundamentals, build your first game, and publish it.
+- [Getting Started in Game Development](https://readydevstart.indiegameacademy.com/quest-logs/getting-started/): New to game development? Learn the core gamedev roles, realistic indie success metrics, how to pick a game engine, and how to finish your first tiny project.
+- [Game Engines Compared: Unity vs Godot vs Unreal & More](https://readydevstart.indiegameacademy.com/equipment/game-engines/): Compare game engines for indie developers, including Unity, Godot, Unreal, and GameMaker, with pros, cons, costs, and which engine fits 2D, 3D, or no-code projects.
+
+## Sections
+
+- [Equipment](https://readydevstart.indiegameacademy.com/equipment/): Curated game development tools for indie devs: game engines, art and pixel-art software, audio tools, and project management and version control.
+- [Blueprints](https://readydevstart.indiegameacademy.com/blueprints/): Free templates for indie game developers: game design document, one-pager, pitch deck, press kit, and an indie studio setup blueprint.
+- [Career Guide](https://readydevstart.indiegameacademy.com/career-guide/): How to get a job in the game industry: explore 67 game development roles across every discipline, curated game job boards, and free career resources.
+- [Game Development Jobs & Roles](https://readydevstart.indiegameacademy.com/career-guide/roles/): Explore every game development job by discipline, from animation, art, and audio to design, programming, production, QA, marketing, and business.
+- [About Ready Dev Start](https://readydevstart.indiegameacademy.com/about/): Ready Dev Start is Indie Game Academy's free, community-driven knowledge base helping aspiring game developers go from zero to shipping their first indie game.
+
+## Publisher
+
+- [Indie Game Academy](https://indiegameacademy.com/): the live online game dev school behind Ready Dev Start.
+- [Sitemap](https://readydevstart.indiegameacademy.com/sitemap.xml): every page on the wiki.

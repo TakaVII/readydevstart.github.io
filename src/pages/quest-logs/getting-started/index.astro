@@ -26,10 +26,11 @@ const engines = [
   { name: "Solar2D", desc: "A free, Lua-based cross-platform engine optimized for mobile and desktop 2D applications.", url: "https://solar2d.com/" },
   { name: "Babylon.js", desc: "A complete JavaScript framework built to render interactive 3D graphics directly inside web browsers.", url: "https://www.babylonjs.com/" },
 ];
+const description = "New to game development? Learn the core gamedev roles, realistic indie success metrics, how to pick a game engine, and how to finish your first tiny project.";
 ---
 
-<BaseLayout title="Getting Started in Game Development: Roles, Engines & Reality" description="New to game development? Learn the core gamedev roles, realistic indie success metrics, how to pick a game engine, and how to finish your first tiny project." activeNav="quest-logs">
-  <WikiLayout title="Getting Started: Understanding the Landscape" activeNav="quest-logs" activeSidebar="getting-started">
+<BaseLayout title="Getting Started in Game Development: Roles, Engines & Reality" description={description} activeNav="quest-logs">
+  <WikiLayout title="Getting Started: Understanding the Landscape" activeNav="quest-logs" activeSidebar="getting-started" summary={description}>
     <div class="callout callout-info">
       <strong>⏱️ Step 1 of 4:</strong> Before diving into game engines and code, it helps to see how the video game industry works, what roles exist, and what commercial reality looks like for indie developers.
     </div>

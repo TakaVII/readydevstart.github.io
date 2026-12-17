@@ -16,7 +16,7 @@ const external = (u: string) => /^https?:/.test(u) && !u.includes('readydevstart
   <section class="rds-banners" aria-roledescription="carousel" aria-label="Featured">
     <div class="rds-banners__inner">
       <div class="rds-banners__track" tabindex="0">
-        {banners.map((b) => (
+        {banners.map((b, i) => (
           <a
             class:list={['rds-slide', { 'rds-slide--text': b.kind === 'text' }]}
             href={b.linkUrl}
@@ -35,10 +35,10 @@ const external = (u: string) => /^https?:/.test(u) && !u.includes('readydevstart
                   <span class="rds-slide__title">{b.title}</span>
                   <span class="rds-slide__cta">{b.cta || 'Learn more'} →</span>
                 </span>
-                {b.badge && <img class="rds-slide__badge" src={b.badge} alt="" width="138" height="120" decoding="async" />}
+                {b.badge && <img class="rds-slide__badge" src={b.badge} alt="" width="138" height="120" decoding="async" loading={i < 2 ? "eager" : "lazy"} />}
               </>
             ) : (
-              <img src={b.imageUrl} alt={b.altText || b.title} width="1200" height="340" decoding="async" />
+              <img src={b.imageUrl} alt={b.altText || b.title} width="1200" height="340" decoding="async" loading={i < 2 ? "eager" : "lazy"} fetchpriority={i === 0 ? "high" : undefined} />
             )}
           </a>
         ))}

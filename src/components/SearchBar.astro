@@ -290,9 +290,9 @@ const items = searchItems.map(item => ({
     display: flex;
     align-items: center;
     gap: 0.6rem;
-    background: #181822;
-    border: 1px solid #333348;
-    color: #a1a1b5;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    color: var(--color-text-muted);
     padding: 0.45rem 0.85rem;
     border-radius: 8px;
     font-size: 0.88rem;
@@ -302,7 +302,7 @@ const items = searchItems.map(item => ({
   }
 
   .search-trigger-btn:hover {
-    background: #222230;
+    background: var(--color-surface-hover);
     border-color: var(--color-gold, #f3d73e);
     color: #ffffff;
     box-shadow: 0 0 12px rgba(243, 215, 62, 0.15);
@@ -318,8 +318,8 @@ const items = searchItems.map(item => ({
   }
 
   .search-kbd {
-    background: #0d0d14;
-    border: 1px solid #3f3f56;
+    background: var(--color-dark);
+    border: 1px solid var(--color-border);
     border-radius: 4px;
     padding: 0.15rem 0.4rem;
     font-size: 0.72rem;
@@ -365,8 +365,8 @@ const items = searchItems.map(item => ({
     width: 90%;
     max-width: 680px;
     max-height: 85vh;
-    background: #0e0e14;
-    border: 1px solid #2d2d3f;
+    background: var(--color-dark);
+    border: 1px solid var(--color-border);
     box-shadow: 0 20px 50px rgba(0, 0, 0, 0.9), 0 0 30px rgba(243, 215, 62, 0.1);
     border-radius: 14px;
     display: flex;
@@ -385,8 +385,8 @@ const items = searchItems.map(item => ({
     display: flex;
     align-items: center;
     padding: 1rem 1.25rem;
-    border-bottom: 1px solid #222232;
-    background: #13131c;
+    border-bottom: 1px solid var(--color-border);
+    background: var(--color-surface);
     gap: 0.75rem;
   }
 
@@ -406,13 +406,13 @@ const items = searchItems.map(item => ({
   }
 
   .search-input::placeholder {
-    color: #6c6c84;
+    color: var(--color-text-muted);
   }
 
   .search-clear-btn {
     background: none;
     border: none;
-    color: #8a8a9e;
+    color: var(--color-text-muted);
     font-size: 1.3rem;
     cursor: pointer;
     padding: 0 0.3rem;
@@ -424,9 +424,9 @@ const items = searchItems.map(item => ({
   }
 
   .search-close-btn {
-    background: #1e1e2c;
-    border: 1px solid #36364d;
-    color: #a0a0b8;
+    background: var(--color-surface-elevated);
+    border: 1px solid var(--color-border);
+    color: var(--color-text-muted);
     padding: 0.2rem 0.55rem;
     border-radius: 6px;
     font-size: 0.75rem;
@@ -445,8 +445,8 @@ const items = searchItems.map(item => ({
     display: flex;
     gap: 0.5rem;
     padding: 0.75rem 1.25rem;
-    background: #0a0a0f;
-    border-bottom: 1px solid #1a1a26;
+    background: var(--color-dark);
+    border-bottom: 1px solid var(--color-border);
     overflow-x: auto;
     scrollbar-width: none;
   }
@@ -456,9 +456,9 @@ const items = searchItems.map(item => ({
   }
 
   .cat-pill {
-    background: #161622;
-    border: 1px solid #2a2a3c;
-    color: #9292a8;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    color: var(--color-text-muted);
     padding: 0.3rem 0.75rem;
     border-radius: 20px;
     font-size: 0.8rem;
@@ -474,7 +474,7 @@ const items = searchItems.map(item => ({
 
   .cat-pill.active {
     background: var(--color-gold, #f3d73e);
-    color: #0d0d12;
+    color: #1a1840;
     border-color: var(--color-gold, #f3d73e);
     font-weight: 700;
   }
@@ -496,8 +496,8 @@ const items = searchItems.map(item => ({
     align-items: center;
     gap: 1rem;
     padding: 0.85rem 1rem;
-    background: #12121b;
-    border: 1px solid #20202d;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
     border-radius: 10px;
     text-decoration: none;
     color: inherit;
@@ -506,7 +506,7 @@ const items = searchItems.map(item => ({
 
   .search-item-card:hover,
   .search-item-card.selected {
-    background: #1d1d2b;
+    background: var(--color-surface-hover);
     border-color: var(--color-gold, #f3d73e);
     transform: translateX(3px);
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
@@ -516,7 +516,7 @@ const items = searchItems.map(item => ({
     font-size: 1.5rem;
     width: 38px;
     height: 38px;
-    background: #1a1a28;
+    background: var(--color-surface);
     border-radius: 8px;
     display: flex;
     align-items: center;
@@ -560,7 +560,7 @@ const items = searchItems.map(item => ({
   }
 
   .search-item-desc {
-    color: #9292a8;
+    color: var(--color-text-muted);
     font-size: 0.83rem;
     margin: 0;
     line-height: 1.35;
@@ -623,15 +623,15 @@ const items = searchItems.map(item => ({
     gap: 1.25rem;
     padding: 0.65rem 1.25rem;
     background: #08080c;
-    border-top: 1px solid #1a1a26;
+    border-top: 1px solid var(--color-border);
     font-size: 0.75rem;
     color: #66667e;
   }
 
   .search-modal-footer kbd {
-    background: #161622;
+    background: var(--color-surface);
     border: 1px solid #2d2d3e;
-    color: #a0a0b8;
+    color: var(--color-text-muted);
     padding: 0.1rem 0.35rem;
     border-radius: 3px;
     font-family: monospace;
