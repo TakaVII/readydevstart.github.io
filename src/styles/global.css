@@ -1071,3 +1071,102 @@ a.card { text-decoration: none; }
   .footer-links { justify-content: center; }
   .content { padding: 1.25rem 0 2.5rem; }
 }
+
+/* ===== Logo + guide measure fix (2026-12-17, after PR #16) =====
+   Logo: the pixel-hat horizontal lockup changed the identity too much.
+   The wordmark is now text only, in the site's own heading face, with
+   the crest's colours doing the work: white READY DEV, gold START
+   (the crest border), and a blue-to-raspberry rule under the words
+   (the crest's two diagonal fields). The original IGA crest image
+   accompanies it where it stays legible: 40px in the desktop header,
+   64px in the footer, and not at all under 480px, where it turned
+   to mush and crowded out search and the menu toggles.
+   Measure: guide prose stopped at 76ch (about 60% of the content
+   column) while tables ran the full column, leaving a void on the
+   right of every paragraph. Prose, lists, summaries and callouts now
+   share one 60rem edge, close to the table edge, and the shell
+   tightens a little so the column itself is not wider than the text
+   needs. Tables keep the full column: they are data, and squeezing
+   them to the prose edge would hurt the comparison pages. */
+:root {
+  --shell: 1460px;
+  --measure: 60rem;
+}
+
+.site-header .logo { gap: 0.55rem; }
+.logo-crest {
+  height: 40px;
+  width: auto;
+  filter: drop-shadow(0 0 8px rgba(243, 215, 62, 0.25));
+}
+.logo-wordmark {
+  font-family: var(--font-heading);
+  font-size: 1.12rem;
+  letter-spacing: 0.04em;
+  line-height: 1;
+  white-space: nowrap;
+  padding-bottom: 0.22em;
+  background: linear-gradient(90deg, var(--color-blue) 0 58%, var(--color-pink) 58% 100%) left bottom / 100% 3px no-repeat;
+  transition: background-size 0.2s ease;
+}
+.logo-wordmark__ready { color: #ffffff; text-shadow: 0 2px 0 rgba(16, 14, 43, 0.9); }
+.logo-wordmark__start { color: var(--color-gold); text-shadow: 0 0 14px rgba(243, 215, 62, 0.35), 0 2px 0 rgba(16, 14, 43, 0.9); }
+.site-header .logo:hover .logo-wordmark,
+.footer-brand:hover .logo-wordmark { background-size: 100% 5px; }
+@media (max-width: 860px) {
+  .logo-crest { height: 32px; }
+  .logo-wordmark { font-size: 0.98rem; }
+}
+@media (max-width: 480px) {
+  .logo-crest { display: none; }
+  .logo-wordmark { font-size: 0.95rem; }
+}
+
+/* Footer brand: the crest at a size where its banners read, with the
+   same text wordmark as the header. */
+.footer-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  width: fit-content;
+  margin-bottom: 1rem;
+  text-decoration: none;
+}
+.footer-brand__crest {
+  height: 64px;
+  width: auto;
+  filter: drop-shadow(0 0 10px rgba(243, 215, 62, 0.2));
+}
+.logo-wordmark--footer { font-size: 1.3rem; }
+@media (max-width: 860px) {
+  .footer-brand { margin-inline: auto; }
+  .footer-brand__crest { height: 56px; }
+  .logo-wordmark--footer { font-size: 1.1rem; }
+}
+
+/* One shared edge for prose and the boxes that sit in the prose flow.
+   Cards, grids and promo boxes keep their own widths (rules above). */
+.guide-summary,
+.callout,
+.link-grid { max-width: var(--measure); }
+.content > h2,
+.content > h3,
+.content > h4 { max-width: var(--measure); }
+
+/* Desktop guide reading: slightly larger type and looser leading carry
+   the wider measure, so lines stay scannable next to full-width
+   tables. Direct children only, so cards and rails keep their sizes.
+   Mobile is untouched: the measure is wider than the screen there,
+   so text already runs the full column. */
+@media (min-width: 1100px) {
+  .content > p {
+    font-size: 1.125rem;
+    line-height: 1.8;
+  }
+  .content > ul > li,
+  .content > ol > li {
+    font-size: 1.0625rem;
+    line-height: 1.75;
+  }
+  .guide-summary { font-size: 1.1875rem; }
+}
