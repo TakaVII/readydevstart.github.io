@@ -25,7 +25,7 @@ const {
   activeNav = "",
   canonicalPath,
   image = "/og-image.png",
-  imageAlt = "Ready Dev Start — free game development wiki for indie devs",
+  imageAlt = "Ready Dev Start: free game development wiki for indie devs",
 } = Astro.props;
 const base = import.meta.env.BASE_URL;
 const canonicalURL = new URL(canonicalPath ?? Astro.url.pathname, Astro.site);
@@ -176,7 +176,7 @@ const webPageSchema = {
           <a href={`${base}blueprints/`} class:list={[{ active: activeNav === "blueprints" }]}>Blueprints</a>
           <a href={`${base}career-guide/`} class:list={[{ active: activeNav === "career-guide" }]}>Career Guide</a>
           <a href={`${base}about/`} class:list={[{ active: activeNav === "about" }]}>About</a>
-          <a href={track(iga.programs, "nav", "header")} class="nav-iga" data-cta="nav-classes">Live classes ↗</a>
+          <a href={track(iga.programs, "nav", "header")} class="nav-iga" target="_blank" rel="noopener" data-cta="nav-classes">Live classes ↗</a>
         </nav>
 
         <!-- Search Bar Trigger & Modal -->
@@ -196,13 +196,12 @@ const webPageSchema = {
       <footer class="site-footer">
         <p>
           &copy; {new Date().getFullYear()} <a href={base}>Ready Dev Start</a>, a free wiki by
-          <a href={track(iga.home, "footer", "footer")} data-cta="footer-home">Indie Game Academy</a>, the live online game dev school.
+          <a href={track(iga.home, "footer", "footer")} target="_blank" rel="noopener" data-cta="footer-home">Indie Game Academy</a>, the live online game dev school.
         </p>
         <p class="footer-links footer-iga">
-          <a href={track(iga.programs, "footer", "footer")} data-cta="footer-programs">Live classes</a>
-          <a href={track(iga.level2, "footer", "footer")} data-cta="footer-level2">Level 2: 3D platformer in Unreal</a>
-          <a href={track(iga.level3, "footer", "footer")} data-cta="footer-level3">Level 3: launch a game with a team</a>
-          <a href={track(iga.freeClass, "footer", "footer")} data-cta="footer-iga-email">IGA email list</a>
+          <a href={track(iga.programs, "footer", "footer")} target="_blank" rel="noopener" data-cta="footer-programs">Live classes</a>
+          <a href={track(iga.level2, "footer", "footer")} target="_blank" rel="noopener" data-cta="footer-level2">Level 2: 3D platformer in Unreal</a>
+          <a href={iga.rdsEmail} target="_blank" rel="noopener" data-cta="footer-rds-email">Ready Dev Start email list</a>
         </p>
         <p class="footer-links">
           <a href="https://discord.gg/9FR7g72bxj" target="_blank" rel="noopener noreferrer">Discord</a>
@@ -275,6 +274,18 @@ const webPageSchema = {
       if (sidebar) {
         document.body.classList.add("has-sidebar");
       }
+    </script>
+    <script is:inline>
+      // Every external link opens in a new tab (Ulises, 2026-12-17), including
+      // links inside guide content that templates do not render themselves.
+      document.querySelectorAll('a[href^="http"]').forEach(function (a) {
+        try {
+          if (new URL(a.href).hostname !== location.hostname) {
+            a.target = "_blank";
+            a.rel = (a.rel ? a.rel + " " : "") + "noopener";
+          }
+        } catch (e) { /* leave malformed hrefs alone */ }
+      });
     </script>
     <DatedContent />
   </body>

@@ -10,9 +10,9 @@
 
 ## Sections
 
-- [Equipment](https://readydevstart.indiegameacademy.com/equipment/): Curated game development tools for indie devs: game engines, art and pixel-art software, audio tools, and project management and version control.
+- [Equipment](https://readydevstart.indiegameacademy.com/equipment/): Game development tools for indie devs: game engines, art and pixel-art software, audio tools, and project management and version control.
 - [Blueprints](https://readydevstart.indiegameacademy.com/blueprints/): Free templates for indie game developers: game design document, one-pager, pitch deck, press kit, and an indie studio setup blueprint.
-- [Career Guide](https://readydevstart.indiegameacademy.com/career-guide/): How to get a job in the game industry: explore 67 game development roles across every discipline, curated game job boards, and free career resources.
+- [Career Guide](https://readydevstart.indiegameacademy.com/career-guide/): How to get a job in the game industry: 67 game development roles across 10 disciplines, the job boards that post them, and free career resources.
 - [Game Development Jobs & Roles](https://readydevstart.indiegameacademy.com/career-guide/roles/): Explore every game development job by discipline, from animation, art, and audio to design, programming, production, QA, marketing, and business.
 - [About Ready Dev Start](https://readydevstart.indiegameacademy.com/about/): Ready Dev Start is Indie Game Academy's free, community-driven knowledge base helping aspiring game developers go from zero to shipping their first indie game.
 

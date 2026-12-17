@@ -2,31 +2,35 @@
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import WikiLayout from "../../layouts/WikiLayout.astro";
 const base = import.meta.env.BASE_URL;
-const description = "How to get a job in the game industry: explore 67 game development roles across every discipline, curated game job boards, and free career resources.";
+const description = "How to get a job in the game industry: 67 game development roles across 10 disciplines, the job boards that post them, and free career resources.";
+const disciplines = ["animation", "art", "audio", "business", "design", "infrastructure", "marketing", "production", "programming", "qa"];
+const label = (d: string) => (d === "qa" ? "QA" : d.charAt(0).toUpperCase() + d.slice(1));
 ---
 
 <BaseLayout title="Game Industry Career Guide: Roles, Job Boards & Resources" description={description} activeNav="career-guide">
   <WikiLayout title="Career Guide" activeNav="career-guide" summary={description}>
     <p>
-      Your comprehensive guide to building a career in the game industry.
-      Explore roles across every discipline, find job boards, and access
-      curated resources to level up your professional journey.
+      How to get a job in the game industry: 67 roles across 10 disciplines,
+      the job boards worth checking, and resources to prepare with.
     </p>
+    <nav class="home-chips career-chips" aria-label="Career disciplines">
+      {disciplines.map((d) => <a href={`${base}career-guide/roles/${d}/`}>{label(d)}</a>)}
+    </nav>
 
     <div class="card-grid">
-      <a href={`${base}career-guide/roles/`} class="card" style="text-decoration:none;">
+      <a href={`${base}career-guide/roles/`} class="card">
         <div class="card-icon">🎭</div>
         <h3>Roles</h3>
         <p>Discover game development roles across Animation, Art, Audio, Design, Production, Programming, QA, and more.</p>
       </a>
 
-      <a href={`${base}career-guide/job-boards/`} class="card" style="text-decoration:none;">
+      <a href={`${base}career-guide/job-boards/`} class="card">
         <div class="card-icon">📋</div>
         <h3>Job Boards</h3>
-        <p>Curated list of job boards and career platforms specializing in game industry positions.</p>
+        <p>Job boards and career platforms that list game industry positions.</p>
       </a>
 
-      <a href={`${base}career-guide/resources/`} class="card" style="text-decoration:none;">
+      <a href={`${base}career-guide/resources/`} class="card">
         <div class="card-icon">📚</div>
         <h3>Resource List</h3>
         <p>Books, courses, communities, and tools to help you prepare for and advance your gamedev career.</p>

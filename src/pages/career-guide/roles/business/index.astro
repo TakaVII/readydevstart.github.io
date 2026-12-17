@@ -47,7 +47,7 @@ const courses = [
 
 <BaseLayout title="Game Industry Business Jobs & Career Paths" description="Explore business careers in the game industry, including product manager, business development, user acquisition, finance, HR, legal, and studio management." activeNav="career-guide">
   <WikiLayout title="Business Roles" activeNav="career-guide" activeSidebar="roles">
-    <p>Business professionals are essential to the success of video game development and publishing, handling strategic, operational, and financial aspects to bring games to life. Product managers decide what goes into a game and track how it performs, business development executives build partnerships, user acquisition specialists attract players, lawyers ensure legal compliance, studio managers oversee operations, financial specialists manage finances, and HR professionals manage employees. Together, they form the backbone of the video game industry.</p>
+    <p>Business roles keep a studio funded, legal and staffed. Product managers decide what goes into a game and track how it performs, business development builds partnerships, user acquisition finds players, and lawyers, finance, HR and studio managers handle the rest. Each role below explains the job and how people get into it.</p>
 
     <div class="career-layout">
       <aside class="career-sidebar">
@@ -63,7 +63,7 @@ const courses = [
       </aside>
 
       <div class="career-main">
-        <div class="card-grid" style="grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));">
+        <div class="card-grid">
           {roles.map((role) => (
             <a href={`${base}career-guide/roles/business/${role.slug}/`} class="card" style="text-decoration:none;">
               <h3>{role.name}</h3>

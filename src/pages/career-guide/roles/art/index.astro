@@ -4,14 +4,14 @@ import WikiLayout from "../../../../layouts/WikiLayout.astro";
 const base = import.meta.env.BASE_URL;
 
 const roles = [
-  { name: "3D Modeling Artist", slug: "3d-modeling-artist", description: "Games' 3D modeling artists are digital architects, turning conceptual blueprints into living worlds." },
-  { name: "Concept Artist", slug: "concept-artist", description: "In the game industry, a concept artist plays a crucial role in establishing the visual identity and style of a game." },
+  { name: "3D Modeling Artist", slug: "3d-modeling-artist", description: "3D modeling artists build the characters, props and environments that go into the game." },
+  { name: "Concept Artist", slug: "concept-artist", description: "Concept artists decide what the game looks like before anyone builds it." },
   { name: "Character Artist", slug: "character-artist", description: "A character artist in the game industry turns character designs into detailed, game-ready 3D models." },
   { name: "Environment Artist", slug: "environment-artist", description: "An Environment Artist in the game industry is responsible for designing and creating the worlds that players explore." },
-  { name: "Graphics Programmer", slug: "graphics-programmer", description: "Graphics programmers are the magicians behind the stunning visuals in video games." },
+  { name: "Graphics Programmer", slug: "graphics-programmer", description: "Graphics programmers write the rendering code that decides how the game looks and how fast it runs." },
   { name: "Lighting Artist", slug: "lighting-artist", description: "A Lighting Artist sets the mood and atmosphere of a game's world." },
   { name: "Storyboard Artist", slug: "storyboard-artist", description: "A storyboard artist plans a game's cutscenes, trailers, and key moments as a series of quick drawings." },
-  { name: "Texture Artist", slug: "texture-artist", description: "A Texture Artist is the alchemist of digital surfaces, weaving magic with paint and pixels to bring 3D models to life." },
+  { name: "Texture Artist", slug: "texture-artist", description: "Texture artists paint the surfaces that make 3D models read as wood, metal, skin or cloth." },
   { name: "Technical Artist", slug: "technical-artist", description: "Technical artists bridge art and programming, building the shaders, tools, and pipelines that help artists work in the game engine." },
   { name: "VFX Artist", slug: "vfx-artist", description: "A VFX Artist creates real-time effects like fire, explosions, magic spells, and impacts that make a game feel alive." },
   { name: "UX/UI Artist", slug: "ux-ui-artist", description: "UX/UI artists design the menus, HUDs, and icons players use to understand and navigate a game." }
@@ -62,7 +62,7 @@ const courses = [
 
 <BaseLayout title="Game Art Jobs: Artist Roles & Career Paths" description="Explore game art careers, including concept, character, environment, 3D, texture, lighting, technical, and VFX artists, with skills and learning resources." activeNav="career-guide">
   <WikiLayout title="Art Roles" activeNav="career-guide" activeSidebar="roles">
-    <p>Game artists are the creative force behind captivating and immersive video game experiences. They transform conceptual visions into tangible digital assets, encompassing character design, environment creation, user interface development, and technical artistry. Through their diverse specializations, game artists breathe life into the virtual realms of gaming, captivating players and transporting them into the heart of the game's story.</p>
+    <p>Game artists make what the player sees: characters, environments, props, effects and interfaces. Each role below covers one part of that work, the skills it needs, and how to build a portfolio for it.</p>
 
     <div class="career-layout">
       <aside class="career-sidebar">
@@ -78,7 +78,7 @@ const courses = [
       </aside>
 
       <div class="career-main">
-        <div class="card-grid" style="grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));">
+        <div class="card-grid">
           {roles.map((role) => (
             <a href={`${base}career-guide/roles/art/${role.slug}/`} class="card" style="text-decoration:none;">
               <h3>{role.name}</h3>

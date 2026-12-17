@@ -1,0 +1,21 @@
+---
+/**
+ * Ready Dev Start email capture. Posts to the separate "Ready Dev Start"
+ * Mailchimp audience (id 0b109cd9d5), not the Indie Game Academy audience,
+ * so RDS readers only get RDS updates: new guides, templates and resources.
+ * One field, no account. Opens Mailchimp's confirmation in a new tab.
+ */
+interface Props { id?: string; button?: string }
+const { id = "rds-email", button = "Get RDS updates" } = Astro.props;
+const action = "https://indiegameacademy.us1.list-manage.com/subscribe/post?u=2be4dae947a152d6376f7a23d&id=0b109cd9d5";
+---
+<form class="rds-email-form" action={action} method="post" target="_blank" rel="noopener">
+  <label class="rds-email-form__label" for={`${id}-email`}>Email address</label>
+  <div class="rds-email-form__row">
+    <input id={`${id}-email`} type="email" name="EMAIL" placeholder="you@example.com" autocomplete="email" required />
+    <button type="submit" class="btn btn-gold">{button}</button>
+  </div>
+  <!-- Mailchimp honeypot: bots fill it, humans never see it -->
+  <div aria-hidden="true" style="position:absolute;left:-5000px;"><input type="text" name="b_2be4dae947a152d6376f7a23d_0b109cd9d5" tabindex="-1" value="" /></div>
+  <p class="rds-email-form__note">One email a month with new Ready Dev Start guides and templates. Ready Dev Start updates only. Unsubscribe anytime.</p>
+</form>

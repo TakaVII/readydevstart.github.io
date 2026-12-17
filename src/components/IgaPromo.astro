@@ -5,6 +5,7 @@
  * hides expired ones and keeps only the first one left in each slot.
  */
 import { promosFor, track } from "../data/promos";
+import RdsEmailForm from "./RdsEmailForm.astro";
 interface Props { placement: "page-end" | "sidebar" }
 const { placement } = Astro.props;
 const list = promosFor(Astro.url.pathname.replace(import.meta.env.BASE_URL, "/"), placement);
@@ -16,7 +17,11 @@ const list = promosFor(Astro.url.pathname.replace(import.meta.env.BASE_URL, "/")
         <p class="iga-promo__eyebrow">{p.eyebrow}</p>
         <p class="iga-promo__title">{p.title}</p>
         {placement === "page-end" && <p class="iga-promo__text">{p.text}</p>}
-        <a class="btn btn-gold iga-promo__cta" href={track(p.href, p.id, placement)} data-cta={`${p.id}-${placement}`}>{p.cta}</a>
+        {p.kind === "email-form" ? (
+          <RdsEmailForm id={`rds-email-${placement}`} button={p.cta} />
+        ) : (
+          <a class="btn btn-gold iga-promo__cta" href={track(p.href, p.id, placement)} target="_blank" rel="noopener" data-cta={`${p.id}-${placement}`}>{p.cta}</a>
+        )}
       </aside>
     ))}
   </div>

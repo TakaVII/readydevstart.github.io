@@ -45,7 +45,7 @@ const courses = [
 
 <BaseLayout title="Game QA Jobs: Tester Roles & Career Paths" description="Explore quality assurance careers in games, including QA analyst, QA engineer, playtester, and localization tester roles, with skills and resources." activeNav="career-guide">
   <WikiLayout title="Quality Assurance Roles" activeNav="career-guide" activeSidebar="roles">
-    <p>QA professionals play a vital role in testing games for bugs, glitches, and other issues to ensure a smooth and polished gaming experience. They meticulously analyze and report on gameplay mechanics, user interfaces, audiovisual elements, and overall game performance. QA testers collaborate with game developers to identify and resolve issues, verify fixes, and provide valuable feedback for improvements. Their responsibilities also include conducting compatibility testing, multiplayer testing, and ensuring compliance with industry standards.</p>
+    <p>QA finds what breaks before players do. Testers reproduce bugs, write reports developers can act on, and check fixes across builds and platforms. Each role below covers one kind of testing work and how to get hired for it.</p>
 
     <div class="career-layout">
       <aside class="career-sidebar">
@@ -61,7 +61,7 @@ const courses = [
       </aside>
 
       <div class="career-main">
-        <div class="card-grid" style="grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));">
+        <div class="card-grid">
           {roles.map((role) => (
             <a href={`${base}career-guide/roles/qa/${role.slug}/`} class="card" style="text-decoration:none;">
               <h3>{role.name}</h3>
