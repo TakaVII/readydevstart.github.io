@@ -1,4 +1,21 @@
 User-agent: *
 Allow: /
 
+# AI crawlers are welcome: this wiki is meant to be cited.
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
 Sitemap: https://readydevstart.indiegameacademy.com/sitemap.xml
+# llms.txt: https://readydevstart.indiegameacademy.com/llms.txt

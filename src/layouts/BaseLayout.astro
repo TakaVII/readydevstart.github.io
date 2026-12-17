@@ -79,6 +79,23 @@ const websiteSchema = {
   publisher: { "@type": "Organization", name: "Indie Game Academy" },
 };
 
+/* Guide pages (anything below a section hub) are Articles; hubs and About
+   stay WebPage. Only facts already on the page: no invented dates/authors. */
+const isArticle = segments.length >= 2 && segments[0] !== "about";
+const articleSchema = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  headline: title,
+  description,
+  image: ogImageURL,
+  url: canonicalURL.href,
+  inLanguage: "en",
+  mainEntityOfPage: { "@type": "WebPage", "@id": canonicalURL.href },
+  author: { "@type": "Organization", name: "Indie Game Academy", url: "https://indiegameacademy.com" },
+  publisher: { "@type": "Organization", name: "Indie Game Academy", url: "https://indiegameacademy.com" },
+  isPartOf: { "@type": "WebSite", name: "Ready Dev Start", url: "https://readydevstart.indiegameacademy.com" },
+};
+
 const webPageSchema = {
   "@context": "https://schema.org",
   "@type": "WebPage",
@@ -102,6 +119,12 @@ const webPageSchema = {
     <meta name="theme-color" content="#1A1840" />
     <link rel="canonical" href={canonicalURL.href} />
     <link rel="sitemap" href={`${base}sitemap.xml`} />
+    <link rel="alternate" type="text/plain" href={`${base}llms.txt`} title="llms.txt" />
+
+    <!-- Fonts: preconnect + display=swap (was a CSS @import chain) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Russo+One&display=swap" />
 
     <!-- Open Graph -->
     <meta property="og:type" content={isHome ? "website" : "article"} />
@@ -126,6 +149,7 @@ const webPageSchema = {
     <script type="application/ld+json" set:html={JSON.stringify(organizationSchema)} />
     <script type="application/ld+json" set:html={JSON.stringify(websiteSchema)} />
     <script type="application/ld+json" set:html={JSON.stringify(webPageSchema)} />
+    {isArticle && <script type="application/ld+json" set:html={JSON.stringify(articleSchema)} />}
     {!isHome && <script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />}
 
     <HeadScripts />
@@ -142,7 +166,7 @@ const webPageSchema = {
       <!-- ===== Header / Navigation ===== -->
       <header class="site-header">
         <a href={base} class="logo">
-          <img src={`${base}assets/logo-iga-112.webp`} alt="Ready Dev Start logo" class="logo-img" width="103" height="112" decoding="async" />
+          <img src={`${base}assets/logo-iga-112.webp`} alt="Ready Dev Start logo" class="logo-img" width="103" height="112" decoding="async" fetchpriority="high" />
         </a>
 
         <nav id="mainNav">

@@ -75,10 +75,11 @@ const roleDisciplines = [
     roles: ["Playtester", "QA Analyst", "QA Engineer", "Localization Tester"],
   },
 ];
+const description = "Explore every game development job by discipline, from animation, art, and audio to design, programming, production, QA, marketing, and business.";
 ---
 
-<BaseLayout title="Game Development Jobs & Roles: Every Discipline Explained" description="Explore every game development job by discipline, from animation, art, and audio to design, programming, production, QA, marketing, and business." activeNav="career-guide">
-  <WikiLayout title="Gamedev Career Roles" activeNav="career-guide" activeSidebar="roles">
+<BaseLayout title="Game Development Jobs & Roles: Every Discipline Explained" description={description} activeNav="career-guide">
+  <WikiLayout title="Gamedev Career Roles" activeNav="career-guide" activeSidebar="roles" summary={description}>
     <p>
       The game industry spans many disciplines. Explore each category below
       to learn about specific roles, what they do, and how to break in.

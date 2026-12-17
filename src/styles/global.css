@@ -1,36 +1,38 @@
 /* ============================
    Ready Dev Start — Global Styles
-   Black Theme & Modern Dark UI
+   IGA family identity: night navy / gold / raspberry, Russo One + Poppins.
+   Fonts load via <link> in BaseLayout (preconnect + display=swap) instead of
+   a render-blocking @import chain. Guide readability wins over decoration:
+   white headings, gold reserved for CTAs, active states and card accents.
    ============================ */
-
-/* Google Font import */
-@import url("https://fonts.googleapis.com/css2?family=Russo+One&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap");
 
 /* ----- CSS Custom Properties ----- */
 :root {
-  --color-bg: #060608;             /* Pure deep black background */
-  --color-surface: #101017;        /* Surface cards/panels */
-  --color-surface-hover: #181824;  /* Surface hover state */
-  --color-surface-elevated: #1e1e2d; /* Elevated modal/popover */
-  --color-border: #242436;         /* Subtle border line */
-  --color-border-hover: #3f3f5a;   /* Active border line */
+  /* IGA night palette (shared with indiegameacademy.com) */
+  --color-bg: #12102e;             /* Deep navy page background */
+  --color-surface: #1a1840;        /* Night navy cards/panels */
+  --color-surface-hover: #211e4f;  /* Surface hover state */
+  --color-surface-elevated: #25225a; /* Card navy: modal/popover */
+  --color-border: rgba(226, 220, 248, 0.14); /* Lavender hairline */
+  --color-border-hover: rgba(243, 215, 62, 0.55);
 
-  --color-dark: #0c0c12;           /* Header & Footer background */
-  --color-text: #f1f1f8;           /* Crisp primary body text */
-  --color-text-muted: #9e9eb4;     /* Secondary muted silver text */
+  --color-dark: #100e2b;           /* Header & Footer background */
+  --color-text: #f4f2ff;           /* Primary body text */
+  --color-text-muted: #c9c2ec;     /* Lavender mist, AA on navy */
 
-  /* Brand Accents */
-  --color-pink: #f6517c;           /* Vibrant brand pink */
-  --color-gold: #f3d73e;           /* High contrast brand gold/yellow */
-  --color-blue: #6ab4e8;           /* Vibrant brand blue */
+  /* Brand Accents (IGA crest) */
+  --color-pink: #f6517c;           /* Vibrant raspberry */
+  --color-gold: #f3d73e;           /* Golden yellow */
+  --color-blue: #6ab4e8;           /* Light blue links */
   --color-white: #ffffff;
 
-  --font-heading: "Russo One", sans-serif;
-  --font-body: "Plus Jakarta Sans", Helvetica, Arial, sans-serif;
+  --font-heading: "Russo One", "Arial Black", Impact, sans-serif;
+  --font-body: Poppins, "Helvetica Neue", Helvetica, Arial, sans-serif;
 
   --sidebar-width: 270px;
   --header-height: 64px;
   --max-content: 1140px;
+  --measure: 72ch;                 /* Reading measure for guide prose */
 }
 
 /* ----- Reset & Base ----- */
@@ -70,9 +72,9 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 h1 { font-size: 2.25rem; margin-bottom: 1rem; color: #ffffff; }
-h2 { font-size: 1.75rem; margin-bottom: 0.85rem; color: var(--color-gold); }
-h3 { font-size: 1.3rem; margin-bottom: 0.5rem; color: var(--color-pink); }
-h4 { font-size: 1.1rem; margin-bottom: 0.5rem; color: var(--color-blue); }
+h2 { font-size: 1.75rem; margin-bottom: 0.85rem; color: #ffffff; }
+h3 { font-size: 1.3rem; margin-bottom: 0.5rem; color: #ffffff; }
+h4 { font-size: 1.1rem; margin-bottom: 0.5rem; color: var(--color-text-muted); }
 
 p {
   color: var(--color-text);
@@ -85,7 +87,7 @@ a {
 }
 
 a:hover {
-  color: var(--color-pink);
+  color: var(--color-gold);
 }
 
 img {
@@ -100,16 +102,16 @@ ul, ol {
 
 code {
   font-family: "Fira Code", "Courier New", Courier, monospace;
-  background: #181826;
+  background: var(--color-surface-elevated);
   color: var(--color-gold);
   padding: 0.18em 0.4em;
   border-radius: 4px;
   font-size: 0.88em;
-  border: 1px solid #2a2a3e;
+  border: 1px solid var(--color-border);
 }
 
 pre {
-  background: #0d0d14;
+  background: var(--color-dark);
   color: #e2e2f0;
   padding: 1.25rem;
   border-radius: 10px;
@@ -144,7 +146,9 @@ pre code {
 
 /* ----- Header / Nav ----- */
 .site-header {
-  background: var(--color-dark);
+  background: rgba(16, 14, 43, 0.86);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--color-border);
   color: var(--color-text);
   height: var(--header-height);
@@ -313,8 +317,31 @@ pre code {
 
 .content p {
   margin-bottom: 1.1rem;
-  font-size: 1rem;
-  color: #e2e2ee;
+  font-size: 1.0625rem;
+  line-height: 1.75;
+  color: #ece9fb;
+  max-width: var(--measure);
+}
+
+.content h2 { margin-top: 2.5rem; }
+.content h2:first-child, .content h1 + h2 { margin-top: 0; }
+.content h3 { margin-top: 1.75rem; }
+.content > h1 { max-width: 22ch; }
+
+/* Citable summary block: renders the page's existing meta description
+   verbatim (WikiLayout `summary` prop), so guides open with a direct,
+   extractable answer without new copy. */
+.guide-summary {
+  max-width: var(--measure);
+  font-size: 1.125rem;
+  line-height: 1.7;
+  color: var(--color-text);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-left: 4px solid var(--color-gold);
+  border-radius: 0 16px 16px 0;
+  padding: 1.1rem 1.35rem;
+  margin: 0 0 1.75rem;
 }
 
 .content ul,
@@ -323,16 +350,18 @@ pre code {
 }
 
 .content li {
-  margin-bottom: 0.4rem;
-  color: #e2e2ee;
+  margin-bottom: 0.5rem;
+  color: #ece9fb;
+  line-height: 1.7;
+  max-width: var(--measure);
 }
 
 /* ----- Hero Banner ----- */
 .hero {
-  background: radial-gradient(circle at 50% 0%, #1e1e30 0%, #0d0d14 100%);
+  background: radial-gradient(circle at 50% -10%, #6657ea 0%, #25225a 42%, #12102e 100%);
   border-bottom: 1px solid var(--color-border);
   color: var(--color-text);
-  padding: 3.5rem 2rem;
+  padding: 4.5rem 2rem 3.5rem;
   text-align: center;
   position: relative;
   overflow: hidden;
@@ -351,17 +380,40 @@ pre code {
 }
 
 .hero h1 {
-  color: var(--color-gold);
-  font-size: 2.8rem;
+  color: #ffffff;
+  font-size: clamp(2.4rem, 6vw, 3.6rem);
   margin-bottom: 0.85rem;
-  text-shadow: 0 0 20px rgba(243, 215, 62, 0.2);
 }
+
+.hero h1 .hero-accent { color: var(--color-gold); }
 
 .hero p {
   font-size: 1.15rem;
   max-width: 680px;
   margin: 0 auto 1.75rem;
   color: var(--color-text-muted);
+}
+
+/* Search is the hero's primary action: large pill, gold edge, own row
+   above the section CTAs. Opens the existing search modal. */
+.hero-search-wrapper { display: flex; justify-content: center; margin: 0 auto 1.75rem; }
+.hero-search-btn {
+  display: flex; align-items: center; gap: 0.75rem;
+  width: 100%; max-width: 640px; min-height: 60px;
+  padding: 0.9rem 1.4rem; border-radius: 999px;
+  background: rgba(16, 14, 43, 0.72); color: var(--color-text-muted);
+  border: 1px solid rgba(243, 215, 62, 0.55);
+  font-family: var(--font-body); font-size: 1rem; text-align: left;
+  cursor: pointer; box-shadow: 0 12px 36px rgba(0, 0, 0, 0.45);
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+.hero-search-btn:hover, .hero-search-btn:focus-visible { border-color: var(--color-gold); transform: translateY(-1px); }
+.hero-search-btn svg { flex: none; }
+.hero-search-btn kbd {
+  margin-left: auto; flex: none;
+  background: var(--color-dark); border: 1px solid var(--color-border);
+  padding: 0.2rem 0.5rem; border-radius: 6px;
+  font-size: 0.75rem; color: var(--color-gold);
 }
 
 .hero .cta-group {
@@ -378,7 +430,7 @@ pre code {
   justify-content: center;
   gap: 0.5rem;
   padding: 0.75rem 1.6rem;
-  border-radius: 8px;
+  border-radius: 999px;
   font-family: var(--font-heading);
   font-size: 0.95rem;
   cursor: pointer;
@@ -405,7 +457,7 @@ pre code {
 
 .btn-gold {
   background: var(--color-gold);
-  color: #0d0d12;
+  color: #1a1840;
   box-shadow: 0 4px 14px rgba(243, 215, 62, 0.3);
 }
 
@@ -416,7 +468,7 @@ pre code {
 
 .btn-blue {
   background: var(--color-blue);
-  color: #0d0d12;
+  color: #1a1840;
   box-shadow: 0 4px 14px rgba(106, 180, 232, 0.3);
 }
 
@@ -435,23 +487,28 @@ pre code {
 
 .card {
   background: var(--color-surface);
-  border-radius: 12px;
+  border-radius: 16px;
   padding: 1.6rem;
   border: 1px solid var(--color-border);
+  border-top: 3px solid var(--color-gold);
   transition: all 0.2s ease;
   display: flex;
   flex-direction: column;
 }
 
+/* One card language, alternating crest accents (gold / raspberry / blue) */
+.card-grid > .card:nth-child(3n + 2) { border-top-color: var(--color-pink); }
+.card-grid > .card:nth-child(3n) { border-top-color: var(--color-blue); }
+
 .card:hover {
   border-color: var(--color-gold);
   background: var(--color-surface-hover);
   transform: translateY(-3px);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6), 0 0 15px rgba(243, 215, 62, 0.1);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
 }
 
 .card h3 {
-  color: var(--color-gold);
+  color: #ffffff;
   font-size: 1.25rem;
   margin-bottom: 0.5rem;
 }
@@ -496,12 +553,12 @@ pre code {
 .engine-card h4 {
   margin: 0 0 0.4rem 0;
   font-size: 1.05rem;
-  color: var(--color-gold);
+  color: #ffffff;
 }
 
 .engine-card p {
   font-size: 0.88rem;
-  color: #c9c9dc;
+  color: var(--color-text-muted);
   margin-bottom: 0.75rem;
   flex-grow: 1;
 }
@@ -572,8 +629,8 @@ th {
   font-size: 0.82rem;
   text-transform: uppercase;
   letter-spacing: 0.05em;
-  color: var(--color-gold);
-  background: #161622;
+  color: #ffffff;
+  background: var(--color-surface-elevated);
   border-bottom: 2px solid var(--color-border-hover);
 }
 
@@ -635,7 +692,7 @@ tr:hover {
 }
 
 .footer-links a:hover {
-  color: var(--color-pink);
+  color: var(--color-gold);
 }
 
 /* ----- Responsive Rules ----- */
@@ -665,7 +722,7 @@ tr:hover {
     top: var(--header-height);
     left: 0;
     right: 0;
-    background: #0f0f17;
+    background: var(--color-dark);
     border-bottom: 1px solid var(--color-border);
     flex-direction: column;
     padding: 1rem 1.25rem;
@@ -797,9 +854,18 @@ tr:hover {
 .home-chips { display: flex; flex-wrap: wrap; gap: 0.5rem; }
 .home-chips a { border: 1px solid var(--color-border-hover); border-radius: 999px; padding: 0.45rem 0.9rem; text-decoration: none; color: var(--color-text); }
 .home-chips a:hover { border-color: var(--color-gold); color: var(--color-gold); }
-.home-iga { margin-top: 3rem; padding: 1.75rem; border-radius: 14px; background: #1a1840; border: 1px solid #36327a; }
+.home-iga { margin-top: 3rem; padding: 1.75rem; border-radius: 16px; background: var(--color-surface); border: 1px solid var(--color-border); border-top: 3px solid var(--color-gold); }
 .home-iga h2 { margin-top: 0; }
 .home-iga__eyebrow { color: var(--color-gold); font-weight: 700; font-size: 0.85rem; margin: 0 0 0.35rem; }
 .home-iga__card .btn { display: inline-block; margin-top: 0.75rem; }
 
 [hidden] { display: none !important; }
+
+/* ----- Accessibility & CWV guards ----- */
+:focus-visible { outline: 2px solid var(--color-blue); outline-offset: 3px; }
+/* width/height attributes on every <img> reserve space (CLS); height:auto keeps ratio */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; }
+  .btn:hover, .card:hover, .engine-card:hover, .hero-search-btn:hover { transform: none; }
+}
