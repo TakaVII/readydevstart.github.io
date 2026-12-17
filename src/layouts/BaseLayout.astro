@@ -165,8 +165,9 @@ const webPageSchema = {
 
       <!-- ===== Header / Navigation ===== -->
       <header class="site-header">
-        <a href={base} class="logo">
-          <img src={`${base}assets/ready-dev-start-logo.svg`} alt="Ready Dev Start, home" class="logo-img" width="372" height="64" decoding="async" fetchpriority="high" />
+        <a href={base} class="logo" aria-label="Ready Dev Start, home">
+          <img src={`${base}assets/logo-iga-112.webp`} alt="" class="logo-crest" width="103" height="112" decoding="async" fetchpriority="high" />
+          <span class="logo-wordmark" aria-hidden="true"><span class="logo-wordmark__ready">READY DEV</span> <span class="logo-wordmark__start">START</span></span>
         </a>
 
         <nav id="mainNav">
@@ -194,6 +195,10 @@ const webPageSchema = {
 
       <!-- ===== Footer ===== -->
       <footer class="site-footer">
+        <a href={base} class="footer-brand" aria-label="Ready Dev Start, home">
+          <img src={`${base}assets/logo-iga-112.webp`} alt="" class="footer-brand__crest" width="103" height="112" loading="lazy" decoding="async" />
+          <span class="logo-wordmark logo-wordmark--footer" aria-hidden="true"><span class="logo-wordmark__ready">READY DEV</span> <span class="logo-wordmark__start">START</span></span>
+        </a>
         <p>
           &copy; {new Date().getFullYear()} <a href={base}>Ready Dev Start</a>, a free wiki by
           <a href={track(iga.home, "footer", "footer")} target="_blank" rel="noopener" data-cta="footer-home">Indie Game Academy</a>, the live online game dev school.
