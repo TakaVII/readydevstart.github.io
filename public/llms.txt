@@ -6,14 +6,36 @@
 
 - [Quest Logs: beginner's guide to game development](https://readydevstart.indiegameacademy.com/quest-logs/): A free, step-by-step beginner's guide to game development: understand the industry, learn game design fundamentals, build your first game, and publish it.
 - [Getting Started in Game Development](https://readydevstart.indiegameacademy.com/quest-logs/getting-started/): New to game development? Learn the core gamedev roles, realistic indie success metrics, how to pick a game engine, and how to finish your first tiny project.
-- [Game Engines Compared: Unity vs Godot vs Unreal & More](https://readydevstart.indiegameacademy.com/equipment/game-engines/): Compare game engines for indie developers, including Unity, Godot, Unreal, and GameMaker, with pros, cons, costs, and which engine fits 2D, 3D, or no-code projects.
+- [Game Design 101](https://readydevstart.indiegameacademy.com/quest-logs/game-design-101/): Learn game design fundamentals: the MDA framework, design pillars, the core gameplay loop, and practical strategies to prevent scope creep in your first game.
+- [How to Make Your First Game](https://readydevstart.indiegameacademy.com/quest-logs/your-first-game/): Plan and finish your first video game: choose a realistic first project, follow a stage-by-stage development checklist, and avoid burnout along the way.
+- [How to Publish Your Indie Game](https://readydevstart.indiegameacademy.com/quest-logs/publishing-guide/): Compare where to release your indie game, from Steam and itch.io to consoles and mobile, and learn what each platform requires to publish.
 
-## Sections
+## Equipment
 
 - [Equipment](https://readydevstart.indiegameacademy.com/equipment/): Game development tools for indie devs: game engines, art and pixel-art software, audio tools, and project management and version control.
+- [Game Engines Compared: Unity vs Godot vs Unreal & More](https://readydevstart.indiegameacademy.com/equipment/game-engines/): Compare game engines for indie developers, including Unity, Godot, Unreal, and GameMaker, with pros, cons, costs, and which engine fits 2D, 3D, or no-code projects.
+- [Best Art Tools for Game Development](https://readydevstart.indiegameacademy.com/equipment/art-tools/): The art tools indie game developers use for pixel art, sprite animation, 2D illustration, and 3D modeling, with what each is best for and how much it costs.
+- [Best Audio Tools for Game Development](https://readydevstart.indiegameacademy.com/equipment/audio-tools/): The audio tools indie game developers use to compose music and create sound effects, from free DAWs to sound design software, with costs and use cases.
+- [Project Management & Version Control Tools for Game Dev](https://readydevstart.indiegameacademy.com/equipment/project-management/): Keep your game project on track: version control, task tracking, and project management tools for indie game teams, with costs and best uses.
+
+## Blueprints
+
 - [Blueprints](https://readydevstart.indiegameacademy.com/blueprints/): Free templates for indie game developers: game design document, one-pager, pitch deck, press kit, and an indie studio setup blueprint.
+- [Free Game Design Document (GDD) Template](https://readydevstart.indiegameacademy.com/blueprints/game-design-doc/): Download a free GDD template (PDF or editable Google Doc), with a fill-in order for your first draft, what goes in each section and a milestone table you can copy.
+- [Free Game Design One-Pager Template](https://readydevstart.indiegameacademy.com/blueprints/one-pager/): Download a free one-page game design document template to summarize your game's vision and core features for teammates, investors, and publishers.
+- [How to Make a Video Game Pitch Deck](https://readydevstart.indiegameacademy.com/blueprints/pitch-deck/): Build a video game pitch deck publishers and investors will read: the 12 to 15 slide structure, the three pillars they evaluate, and what to include on each slide.
+- [Indie Game Press Kit Guide & Free Press Release Template](https://readydevstart.indiegameacademy.com/blueprints/press-kit/): Get media coverage for your indie game: what to include in a press kit, plus a free, ready-to-customize press release template.
+- [How to Start an Indie Game Studio](https://readydevstart.indiegameacademy.com/blueprints/studio-template/): A founder's guide to starting an indie game studio: concept validation, studio identity, legal structure, taxes, team roles, and operational workflows.
+
+## Career Guide
+
 - [Career Guide](https://readydevstart.indiegameacademy.com/career-guide/): How to get a job in the game industry: 67 game development roles across 10 disciplines, the job boards that post them, and free career resources.
 - [Game Development Jobs & Roles](https://readydevstart.indiegameacademy.com/career-guide/roles/): Explore every game development job by discipline, from animation, art, and audio to design, programming, production, QA, marketing, and business.
+- [Game Industry Job Boards](https://readydevstart.indiegameacademy.com/career-guide/job-boards/): Job boards that specialize in game development roles, from AAA studios to indie teams and remote game jobs.
+- [Game Industry Career Resources](https://readydevstart.indiegameacademy.com/career-guide/resources/): Free career resources for every game industry discipline: general advice, networking tips, mentorship programs, and portfolio best practices.
+
+## About
+
 - [About Ready Dev Start](https://readydevstart.indiegameacademy.com/about/): Ready Dev Start is Indie Game Academy's free wiki for people starting out in game development: guides, tools, templates and career paths.
 
 ## Publisher

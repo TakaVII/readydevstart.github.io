@@ -5,7 +5,8 @@ import { execFileSync } from "node:child_process";
  * Generated sitemap: every .astro page is listed automatically, so new pages
  * never need a manual entry. <lastmod> is the date of the page's last git
  * commit (the deploy workflow checks out full history for this). Pages that
- * declare a canonicalPath point at another URL, so they are left out.
+ * declare a canonicalPath point at another URL, so they are left out, and so
+ * is the 404 page.
  */
 const sources = import.meta.glob("./**/*.astro", { query: "?raw", import: "default", eager: true }) as Record<string, string>;
 
@@ -19,7 +20,7 @@ function lastModified(file: string): string | undefined {
 
 export const GET: APIRoute = ({ site }) => {
   const urls = Object.entries(sources)
-    .filter(([, source]) => !source.includes("canonicalPath="))
+    .filter(([path, source]) => path !== "./404.astro" && !source.includes("canonicalPath="))
     .map(([path]) => {
       const file = path.slice(2);
       const route = file.replace(/(^|\/)index\.astro$/, "$1").replace(/\.astro$/, "/");
