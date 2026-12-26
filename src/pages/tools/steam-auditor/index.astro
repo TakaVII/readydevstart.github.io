@@ -54,6 +54,12 @@ const rubric = [
 
   <div class="main-area auditor-main">
     <main class="content auditor-content">
+      <nav class="auditor-nav" aria-label="On this page">
+        <a href="#result">Report</a>
+        <a href="#guide">Guide</a>
+        <a href="#dashboard" id="nav-dashboard">Dashboard</a>
+      </nav>
+
       <section id="result" aria-live="polite"></section>
 
       <section id="queue-box" class="card auditor-box" hidden>
@@ -77,38 +83,6 @@ const rubric = [
           Mailchimp confirmation tab.
         </p>
       </section>
-
-      <h2>Dashboard: explore the data yourself</h2>
-      <p>
-        Every game we track, with owner estimates, reviews, wishlist rank and page
-        score where available. Filter by genre, search, and sort. Scores exist for
-        the enriched cohort (submitted games, top wishlisted and top owned pages);
-        the rest show as "pending" until their batch runs. Owners are a SteamSpy
-        estimated range from sampled profiles, not sales and not an official
-        Valve figure.
-      </p>
-      <div class="auditor-filters">
-        <input id="dash-q" type="search" placeholder="Search game or developer" aria-label="Search dashboard" />
-        <select id="dash-genre" aria-label="Filter by genre"><option value="">All genres</option></select>
-        <select id="dash-sort" aria-label="Sort dashboard">
-          <option value="owners">Sort: owners est.</option>
-          <option value="reviews">Sort: reviews</option>
-          <option value="score">Sort: page score</option>
-          <option value="rank">Sort: wishlist rank</option>
-        </select>
-        <span id="dash-count" class="auditor-meta"></span>
-      </div>
-      <p class="auditor-meta dash-scroll-hint">Table scrolls sideways on small screens.</p>
-      <div class="auditor-table-wrap">
-        <table class="auditor-table">
-          <thead><tr>
-            <th>Game</th><th>Genres</th><th>Owners est. (SteamSpy range, not sales)</th><th>Reviews +/-</th>
-            <th>Price</th><th>Score</th><th>Wishlist rank</th><th>Followers</th>
-          </tr></thead>
-          <tbody id="dash-rows"><tr><td colspan="8">Loading…</td></tr></tbody>
-        </table>
-      </div>
-      <p><button type="button" id="dash-more" class="btn btn-blue" hidden>Show more games</button></p>
 
       <h2 id="guide">How to use the Auditor</h2>
       <ol>
@@ -207,6 +181,42 @@ const rubric = [
         respective owners; we link to Steam and do not republish full store
         descriptions or artwork.
       </p>
+      <details class="auditor-dashboard" id="dashboard-details">
+        <summary>Open the dashboard: explore every tracked game</summary>
+      <h2 id="dashboard">Dashboard: explore the data yourself</h2>
+      <p>
+        Every game we track, with owner estimates, reviews, wishlist rank and page
+        score where available. Filter by genre, search, and sort. Scores exist for
+        the enriched cohort (submitted games, top wishlisted and top owned pages);
+        the rest show as "pending" until their batch runs. Owners are a SteamSpy
+        estimated range from sampled profiles, not sales and not an official
+        Valve figure.
+      </p>
+      <div class="auditor-filters">
+        <input id="dash-q" type="search" placeholder="Search game or developer" aria-label="Search dashboard" />
+        <select id="dash-genre" aria-label="Filter by genre"><option value="">All genres</option></select>
+        <select id="dash-sort" aria-label="Sort dashboard">
+          <option value="owners">Sort: owners est.</option>
+          <option value="reviews">Sort: reviews</option>
+          <option value="score">Sort: page score</option>
+          <option value="rank">Sort: wishlist rank</option>
+        </select>
+        <span id="dash-count" class="auditor-meta"></span>
+      </div>
+      <p class="auditor-meta dash-scroll-hint">Table scrolls sideways on small screens.</p>
+      <div class="auditor-table-wrap">
+        <table class="auditor-table">
+          <thead><tr>
+            <th>Game</th><th>Genres</th><th>Owners est. (SteamSpy range, not sales)</th><th>Reviews +/-</th>
+            <th>Price</th><th>Score</th><th>Wishlist rank</th><th>Followers</th>
+          </tr></thead>
+          <tbody id="dash-rows"><tr><td colspan="8">Loading…</td></tr></tbody>
+        </table>
+      </div>
+      <p><button type="button" id="dash-more" class="btn btn-blue" hidden>Show more games</button></p>
+
+      </details>
+
     </main>
   </div>
 
@@ -246,7 +256,7 @@ const rubric = [
       const fixes = (g.top_fixes || []).map((f) =>
         `<li><strong>+${f.points} pts</strong> — ${esc(f.detail)}</li>`).join("");
       const checkRows = checks.map((c) =>
-        `<tr><td>${c.ok ? "✅" : "❌"}</td><td>${esc(c.detail)}</td></tr>`).join("");
+        `<li>${c.ok ? "✅" : "❌"} ${esc(c.detail)}</li>`).join("");
       box.innerHTML = head + `
         <div class="auditor-score-grid">
           <div class="card auditor-score"><span class="auditor-score-num">${g.score}</span><span>/ 100 wishlist-readiness</span></div>
@@ -258,9 +268,10 @@ const rubric = [
             Wishlist rank ${g.wishlist_rank ?? "—"} · Followers ${g.followers ?? "—"}
             <span class="auditor-meta">(proxies; Steam publishes no wishlist counts)</span></p></div>
         </div>
-        ${fixes ? `<h3>Top fixes</h3><ol>${fixes}</ol>` : "<p>No structural fixes: this page passes every check.</p>"}
-        <h3>All checks</h3>
-        <div class="auditor-table-wrap"><table class="auditor-table"><tbody>${checkRows}</tbody></table></div>`;
+        <div class="auditor-result-cols">
+          <div>${fixes ? `<h3>Top fixes</h3><ol class="auditor-fixes">${fixes}</ol>` : "<h3>Top fixes</h3><p>No structural fixes: this page passes every check.</p>"}</div>
+          <div><h3>All checks</h3><ul class="auditor-checks">${checkRows}</ul></div>
+        </div>`;
       history.replaceState(null, "", location.pathname + "?appid=" + g.appid);
       const copyBtn = $("copy-report-link");
       if (copyBtn) copyBtn.addEventListener("click", async () => {
@@ -347,6 +358,7 @@ const rubric = [
     ["dash-q", "dash-genre", "dash-sort"].forEach((id) =>
       $(id).addEventListener("input", () => { dashLimit = 50; DB && renderDashboard(); }));
     $("dash-more").addEventListener("click", () => { dashLimit += 50; renderDashboard(); });
+    $("nav-dashboard").addEventListener("click", () => { $("dashboard-details").open = true; });
 
   </script>
 
@@ -370,7 +382,19 @@ const rubric = [
     :global(.auditor-table-wrap) { overflow-x: auto; }
     :global(.auditor-table) { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
     :global(.auditor-table td), :global(.auditor-table th) { padding: 0.45rem 0.6rem; text-align: left; vertical-align: top; }
-    :global(.auditor-score-grid) { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; margin: 1rem 0; }
+    :global(.auditor-score-grid) { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0.75rem; margin: 0.75rem 0; align-items: start; }
+    :global(.auditor-score-grid .card) { padding: 0.9rem 1rem; margin: 0; }
+    :global(.auditor-score-grid h3) { margin: 0 0 0.35rem; }
+    :global(.auditor-score-grid p) { margin: 0; }
+    :global(.auditor-result-cols) { display: grid; grid-template-columns: minmax(240px, 1fr) 2fr; gap: 1.25rem; margin-top: 0.5rem; }
+    :global(.auditor-result-cols h3) { margin: 0 0 0.5rem; }
+    :global(.auditor-fixes) { margin: 0; padding-left: 1.2rem; }
+    :global(.auditor-fixes li) { margin-bottom: 0.35rem; }
+    :global(.auditor-checks) { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 0.3rem 1.25rem; font-size: 0.92rem; }
+    .auditor-nav { display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 0.5rem; font-weight: 600; }
+    .auditor-dashboard { margin-top: 2rem; border: 1px solid var(--color-border, #2a3350); border-radius: 12px; padding: 1rem 1.25rem; }
+    .auditor-dashboard summary { cursor: pointer; font-weight: 700; font-size: 1.1rem; }
+    #guide, #dashboard { scroll-margin-top: 84px; }
     :global(.auditor-score) { display: flex; align-items: baseline; gap: 0.5rem; }
     :global(.auditor-score-num) { font-family: "Russo One", sans-serif; font-size: 3rem; line-height: 1; }
     @media (max-width: 640px) {
@@ -385,6 +409,8 @@ const rubric = [
       .dash-scroll-hint { display: block; }
       .auditor-table-wrap { box-shadow: inset -18px 0 18px -18px rgba(0,0,0,0.55); }
       :global(.auditor-score-grid) { grid-template-columns: 1fr; }
+      :global(.auditor-result-cols) { grid-template-columns: 1fr; }
+      :global(.auditor-checks) { grid-template-columns: 1fr; }
     }
   </style>
 </BaseLayout>
