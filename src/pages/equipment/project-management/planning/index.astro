@@ -1,0 +1,272 @@
+---
+import BaseLayout from "../../../../layouts/BaseLayout.astro";
+import WikiLayout from "../../../../layouts/WikiLayout.astro";
+---
+
+<BaseLayout title="Planning an Indie Game: Tools, Milestones and Scope | Ready Dev Start" description="How indie teams plan a game: HacknPlan and Codecks compared with Trello, GitHub Projects and Jira, free-tier limits checked December 2026, milestone templates, scope control and copy-paste checklists." activeNav="equipment">
+  <WikiLayout title="Planning" activeNav="equipment" activeSidebar="planning">
+    <p>
+      Most indie games that die in production were planned with a feature list and a hope.
+      Planning is the work that turns "we are making a roguelike" into dated, playable builds
+      with a scope your team can actually finish. This page covers the tools indie teams use,
+      what their free tiers really allow, and the planning habits that matter more than the tool.
+      Prices and free-tier limits were checked in December 2026. Vendors change plans often,
+      so confirm on the pricing page before you commit a team to one.
+    </p>
+
+    <h2>Start with the plan, then pick the tool</h2>
+    <p>
+      A tracker cannot fix an undefined game. Before you open any tool, write a one-pager:
+      the pitch in two sentences, three design pillars, the core loop, the platforms, and an
+      explicit list of what the game will not have. That last list does more work than any
+      other line on the page. When a new idea shows up mid-production, the one-pager is how
+      you decide whether it belongs in this game or the next one.
+    </p>
+    <p>
+      From there the sequence that works for small teams is consistent: prototype to prove
+      the core loop is fun, vertical slice to prove you can build it at final quality and
+      measure how long content takes, then milestones with exit criteria. Alpha usually means
+      feature-complete and beta content-complete, but studios define these differently.
+      Write your own definitions down where the whole team can see them.
+    </p>
+
+    <h2>Tools built for game development</h2>
+    <p>
+      Two established tools are shaped around how games get made. Both were still shipping
+      updates in late 2026.
+    </p>
+    <div class="table-wrapper">
+    <table>
+      <thead>
+        <tr><th>Tool</th><th>Built around</th><th>Free tier</th><th>Paid</th><th>Watch out for</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong><a href="https://www.hacknplan.com/pricing">HacknPlan</a></strong></td>
+          <td>A living game design document linked to tasks by discipline, with milestones and estimates</td>
+          <td>Personal: unlimited projects and users, 500 MB storage, 5 MB per file. No dependencies, Gantt or export</td>
+          <td>Plus about €5.8/month for one user. Studio about €7.5 per seat/month billed yearly, plus VAT</td>
+          <td>Free storage fills fast with art files. A v2 rewrite is shipping in modules, so some features are in transition</td>
+        </tr>
+        <tr>
+          <td><strong><a href="https://www.codecks.io/pricing/">Codecks</a></strong></td>
+          <td>Cards moving through asset pipeline stages, plus a Discord bot that turns player bug reports into cards</td>
+          <td>5 users, 3 projects, 1 GB. Due dates, dependencies and time tracking are excluded</td>
+          <td>Plus about €6 per user/month yearly. Pro about €9, which unlocks dependencies and due dates</td>
+          <td>Its vocabulary (decks, hand, runs) takes a week to learn. Basics like due dates sit behind Pro</td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+    <div class="callout callout-tip">
+      <strong>Students:</strong> Codecks offers its Pro plan free to verified students and educators,
+      and HacknPlan advertises education pricing. If you are in a course or teaching one, ask before paying.
+    </div>
+    <p>
+      Pick HacknPlan if your design document drives the work. Pick Codecks if assets moving
+      through pipeline stages and community feedback drive the work. Either beats forcing a
+      generic tool to pretend it understands game production, at least until team size or a
+      publisher forces a heavier system.
+    </p>
+
+    <h2>Generic tools that still work</h2>
+    <div class="table-wrapper">
+    <table>
+      <thead>
+        <tr><th>Tool</th><th>Good for</th><th>Free tier reality</th><th>Weakness for gamedev</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>Trello</strong></td><td>The simplest shared board. Public boards work well for crowdfunding updates</td><td>10 collaborators, 10 boards, unlimited cards</td><td>No native dependencies or milestones. Boards multiply if nobody prunes them</td></tr>
+        <tr><td><strong>GitHub Projects</strong></td><td>Code-first teams. Issues and pull requests become the board and roadmap</td><td>Included in GitHub Free, private repos included</td><td>Artists and audio collaborators get a poor experience. Weak for asset review</td></tr>
+        <tr><td><strong>Jira</strong></td><td>Bug tracking, sprints, permissions. Publishers already know it</td><td>10 users, 2 GB</td><td>Needs an owner to configure it. Heavy for artists and designers. Overkill solo</td></tr>
+        <tr><td><strong>ClickUp</strong></td><td>Tasks, docs and many views in one place</td><td>Unlimited members and tasks, but 60 MB storage total</td><td>The storage wall arrives fast on an art-heavy project. Setup can eat a week</td></tr>
+        <tr><td><strong>Notion</strong></td><td>Docs and databases together: GDD, notes, content lists</td><td>Effectively a solo plan now, with small file limits</td><td>A weak tracker. Easy to build a workspace nobody maintains</td></tr>
+        <tr><td><strong>Asana / Monday</strong></td><td>Clean boards for mixed technical and non-technical teams</td><td>2 users on the free tier</td><td>The free tier ends at a pair. Seat pricing adds up at 6 to 15 people</td></tr>
+        <tr><td><strong>Linear</strong></td><td>Fast issue tracking for engineering teams</td><td>Unlimited members, capped at 250 issues</td><td>One real backlog plus bugs exhausts the cap. Treat it as a paid tool</td></tr>
+        <tr><td><strong>Milanote</strong></td><td>Moodboards, art direction, visual pitch boards</td><td>100 cards and 10 uploads total</td><td>A reference board, not a tracker. One art-heavy board can use the free cap</td></tr>
+        <tr><td><strong>Spreadsheets</strong></td><td>Roadmap, budget, asset and content lists, balance data</td><td>Free</td><td>No live status or ownership. Pair a sheet for the roadmap with a board for daily work</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p>
+      One warning about older comparison articles: many still claim Asana gives you 15 free
+      users or that Monday has no free plan. Both changed. Check the date on any pricing
+      claim you read, including this page.
+    </p>
+
+    <h2>What to set up by team size</h2>
+    <h3>Solo</h3>
+    <p>
+      One-pager in a doc, one board you will actually open every day (HacknPlan Personal,
+      Trello or GitHub Projects), and a spreadsheet for roadmap and budget. Use kanban columns
+      and a 30-minute weekly review with yourself. Your milestone is a playable build, not a
+      percentage. Fake sprints help nobody when the team is one person with a day job.
+    </p>
+    <h3>Two to five people</h3>
+    <p>
+      One shared tracker. Codecks free covers five users and brings Discord feedback in.
+      HacknPlan Personal allows unlimited users and keeps the design doc attached to tasks.
+      Add a shared doc space and a spreadsheet roadmap. Run one or two week sprints, or kanban
+      with a weekly planning session. Agree on a Definition of Done per discipline before the
+      first milestone, and make the vertical slice a dated milestone with exit criteria.
+    </p>
+    <h3>Six to fifteen people</h3>
+    <p>
+      Budget for a paid tier. Dependencies, due dates and capacity planning are paywalled in
+      both gamedev tools, and at this size you need them: HacknPlan Studio, Codecks Pro, or
+      Jira if engineering and bug volume dominate and someone owns its configuration. Add a
+      producer role, even part-time, discipline leads, a risk log and a dependency review.
+      Production trackers like Kitsu or ftrack only earn their setup cost when the art
+      pipeline is the bottleneck.
+    </p>
+
+    <h2>Milestones with exit criteria</h2>
+    <p>
+      A milestone is a date, a playable build and a checklist someone else can verify.
+      "Alpha in March" is a wish. "Alpha build on March 15: all core systems in, placeholder
+      art allowed, saves work, runs at 60 fps on the target laptop" is a milestone.
+    </p>
+    <pre><code>Milestone: Vertical slice
+Date: 2027-03-15
+Build: One level, final-quality art, code, audio and UI
+Exit criteria:
+- [ ] New player finishes the level without developer help
+- [ ] Runs at target frame rate on target hardware
+- [ ] Save/load works across sessions
+- [ ] We measured hours per finished room/enemy/item
+Owner: Producer
+Cut options if late: second enemy type, photo mode
+Risks: combat feel unproven, audio pipeline untested</code></pre>
+    <p>
+      The vertical slice has a second job: it measures your production rate. If one finished
+      room took three weeks, a twelve-room game is not a three-month project. Re-estimate
+      the whole schedule from that measurement before you commit to a release date.
+    </p>
+
+    <h2>Scope control</h2>
+    <p>
+      Scope creep is the best-documented way indie projects fail. In a study of 20 game
+      postmortems, 75% reported unrealistic scope or feature creep and 70% ended up cutting
+      features. That study is from 2008 and only covers finished games, so treat it as
+      directional. A larger analysis of 200 postmortems from 1997 to 2019 found management
+      and production problems recurring across two decades, with root causes mostly about
+      people and process rather than technology.
+    </p>
+    <p>Three habits keep scope honest:</p>
+    <ul>
+      <li><strong>MoSCoW against a date.</strong> Must, Should, Could, and Won't this time. The Won't list gets written down, not implied.</li>
+      <li><strong>New feature means a trade.</strong> Something leaves the list, or the date moves. Pick one in the open.</li>
+      <li><strong>Feature freeze at alpha.</strong> After feature-complete, new ideas go to a parking lot for updates or the sequel.</li>
+    </ul>
+    <p>
+      Estimates deserve the same suspicion. Early estimates on creative work can be off by a
+      factor of four in either direction. Break work into one or two day tasks, estimate
+      integration, QA and polish as their own line items, keep an explicit buffer outside the
+      tasks, and plan from measured velocity once you have a few weeks of it. Multiplying
+      every estimate by two is folk advice. Sometimes it saves you. It is still a guess.
+    </p>
+
+    <h2>Sprints, kanban, or both</h2>
+    <p>
+      Sprints give a commitment and a review rhythm, which helps when a milestone or publisher
+      date is fixed. Kanban gives continuous flow with work-in-progress limits, which suits
+      art pipelines, bug fixing and live updates. Many small teams run both: engineering and
+      design in sprints, art and QA in kanban flow, milestones as gates over the whole thing.
+      The failure mode to avoid is work starting everywhere and finishing nowhere. Limit how
+      much can sit in the In Progress column, and finish things before starting new ones.
+    </p>
+    <pre><code>Board columns
+Backlog -> Ready -> In Progress (max 2 per person) -> In Review / QA -> Done
+Blocked is a flag on the card, with the reason written on it.
+
+Art pipeline variant
+Concept -> Blockout -> Final -> Imported -> In-engine review -> Done</code></pre>
+
+    <h2>Task cards people can finish</h2>
+    <pre><code>Title: Player can double-jump after unlocking the boots
+Discipline: Code
+Milestone: Vertical slice
+Owner: Ana
+Estimate: 1.5 days
+Blocked by: Boots item pickup (#142)
+Done means:
+- [ ] Works in the shared build, not only in the editor
+- [ ] Animation and sound hooked up, even if placeholder
+- [ ] Tested by someone who did not write the code
+Links: design note, reference video, build number</code></pre>
+    <p>
+      Definition of Done changes by discipline. Code is merged, in the shared build and
+      played. Art is exported, named correctly, imported and seen in-engine. Audio is mixed
+      in context on the right bus. A bug fix is verified by a second person. Write these
+      down once and paste them into your card template.
+    </p>
+
+    <h2>Week one checklist</h2>
+    <ul>
+      <li>One-pager written, Won't list included</li>
+      <li>Three to five milestones with dates and exit criteria</li>
+      <li>One board, card template and Definition of Done agreed</li>
+      <li>Playable build cadence set, weekly at minimum</li>
+      <li>Weekly check-in booked: build demo, milestone status, top three risks, scope trades, next commitment</li>
+      <li>Risk log started: scope, key person, unknown tech, platform certification, runway, audience</li>
+      <li>One link that answers "where do the docs live"</li>
+    </ul>
+
+    <h2>Release and post-launch planning</h2>
+    <p>
+      Work backwards from launch. Store pages, build review and platform certification take
+      calendar time you cannot compress at the end, and console certification runs longer
+      than PC store review. Check the current lead times in your platform's developer
+      documentation when you set the date, and leave room for a rejected build. Plan the
+      first two weeks after launch before you ship: who watches reviews and bug reports, how
+      fast a hotfix can go out, and which fixes wait for the first patch. Then hold a
+      postmortem while the team still remembers what happened.
+    </p>
+    <p>
+      When the store page itself becomes the project, our
+      <a href="../../../tools/steam-auditor/">Steam Page and Wishlist Auditor</a> scores how
+      complete it is against comparable games. For the design side, start with the
+      <a href="../../../blueprints/one-pager/">one-pager blueprint</a> and the
+      <a href="../../../blueprints/game-design-doc/">game design document template</a>.
+    </p>
+
+    <h2>Common questions</h2>
+    <h3>What is the best free project management tool for an indie game team?</h3>
+    <p>
+      For five people or fewer, Codecks free or HacknPlan Personal. Codecks caps at 5 users
+      and 3 projects and excludes due dates. HacknPlan allows unlimited users with 500 MB of
+      storage. Trello free covers 10 collaborators if you want the simplest board, and GitHub
+      Projects costs nothing if your team already lives in GitHub.
+    </p>
+    <h3>HacknPlan or Codecks?</h3>
+    <p>
+      HacknPlan if the design document drives production and you want tasks linked to design
+      elements by discipline. Codecks if assets moving through pipeline stages and Discord
+      player feedback drive production. Both paywall dependencies, so a team that needs them
+      should price HacknPlan Studio against Codecks Pro.
+    </p>
+    <h3>Do I need sprints?</h3>
+    <p>
+      Solo or part-time, probably not. Kanban with a weekly review and dated playable
+      milestones gives you the same honesty with less ceremony. Sprints earn their keep when
+      several disciplines must land work together against a fixed date.
+    </p>
+    <h3>How do I stop scope creep?</h3>
+    <p>
+      Write the Won't list before production, run MoSCoW against a real date, require a trade
+      for every added feature, and freeze features at alpha. Decide your cut order in advance,
+      while cutting is still a planning exercise instead of an emergency.
+    </p>
+
+    <h2>Sources</h2>
+    <ul>
+      <li><a href="https://www.hacknplan.com/pricing">HacknPlan pricing</a> and <a href="https://www.codecks.io/pricing/">Codecks pricing</a>, checked December 2026</li>
+      <li>Petrillo et al., survey of problems in computer games development, 20 postmortems (2008)</li>
+      <li>Politowski et al., game industry problems analysis, 200 postmortems from 1997 to 2019</li>
+      <li>IGDA Developer Satisfaction Survey 2023, 777 respondents</li>
+    </ul>
+  </WikiLayout>
+  <style>
+    .table-wrapper table { min-width: 620px; }
+  </style>
+</BaseLayout>

@@ -2,38 +2,60 @@
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import WikiLayout from "../../layouts/WikiLayout.astro";
 const base = import.meta.env.BASE_URL;
-const description = "Game development tools for indie devs: game engines, art and pixel-art software, audio tools, and project management and version control.";
+const description = "Curated game development tools for indie devs, by category: build (engines, art, audio), manage (project management and planning), and launch (Steam page auditor and marketing).";
 ---
 
 <BaseLayout title="Game Development Tools for Indie Devs" description={description} activeNav="equipment">
   <WikiLayout title="Equipment" activeNav="equipment" summary={description}>
     <p>
-      Every adventurer needs the right gear. These are the tools we point students to, by job:
+      Every adventurer needs the right gear. Tools are grouped by the job they do:
+      build the game, manage the project, then launch it.
     </p>
 
+    <h2>Build</h2>
     <div class="card-grid">
       <a href={`${base}equipment/game-engines/`} class="card" style="text-decoration:none;">
         <div class="card-icon">⚙️</div>
         <h2 class="card-heading">Game Engines</h2>
         <p>Unity, Godot, Unreal and more: pros, cons, cost, and which fits your game.</p>
       </a>
-
       <a href={`${base}equipment/art-tools/`} class="card" style="text-decoration:none;">
         <div class="card-icon">🎨</div>
         <h2 class="card-heading">Art &amp; Design Tools</h2>
         <p>Sprite editors, 3D modelers, animation and pixel art tools.</p>
       </a>
-
       <a href={`${base}equipment/audio-tools/`} class="card" style="text-decoration:none;">
         <div class="card-icon">🎵</div>
         <h2 class="card-heading">Audio Tools</h2>
         <p>DAWs, sound effect tools, and software for writing game music.</p>
       </a>
+    </div>
 
+    <h2>Manage</h2>
+    <div class="card-grid">
       <a href={`${base}equipment/project-management/`} class="card" style="text-decoration:none;">
         <div class="card-icon">📋</div>
         <h2 class="card-heading">Project Management</h2>
         <p>Task trackers, version control, and tools for working with a team.</p>
+      </a>
+      <a href={`${base}equipment/project-management/planning/`} class="card" style="text-decoration:none;">
+        <div class="card-icon">🗓️</div>
+        <h2 class="card-heading">Planning</h2>
+        <p>Roadmaps, milestones, scope and scheduling for indie teams, with tools compared and copy-paste templates.</p>
+      </a>
+    </div>
+
+    <h2>Launch &amp; Marketing</h2>
+    <div class="card-grid">
+      <a href={`${base}tools/steam-auditor/`} class="card" style="text-decoration:none;">
+        <div class="card-icon">🔍</div>
+        <h2 class="card-heading">Steam Page &amp; Wishlist Auditor</h2>
+        <p>Our free tool: wishlist-readiness score, genre percentile, top fixes and a filterable Steam data dashboard.</p>
+      </a>
+      <a href={`${base}blueprints/press-kit/`} class="card" style="text-decoration:none;">
+        <div class="card-icon">📰</div>
+        <h2 class="card-heading">Press Kit Blueprint</h2>
+        <p>Everything journalists and creators need to cover your game, in one page.</p>
       </a>
     </div>
   </WikiLayout>
