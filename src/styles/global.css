@@ -1294,3 +1294,8 @@ a.card { text-decoration: none; }
   .site-header nav a { font-size: 0.84rem; padding: 0.35rem 0.35rem; }
   .site-header .search-placeholder { display: none; }
 }
+@media (max-width: 1099px) and (min-width: 861px) {
+  .site-header nav a { font-size: 0.8rem; padding: 0.35rem 0.3rem; }
+  .site-header .search-kbd { display: none; }
+  .site-header .logo { font-size: 1.1rem; }
+}
