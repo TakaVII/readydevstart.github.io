@@ -1,18 +1,37 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import WikiLayout from "../../layouts/WikiLayout.astro";
+import FaqSection from "../../components/FaqSection.astro";
 const base = import.meta.env.BASE_URL;
 const description = "A free, step-by-step beginner's guide to game development: understand the industry, learn game design fundamentals, build your first game, and publish it.";
+const faqItems = [
+  {
+    q: "How do you make a video game as a beginner?",
+    a: "In four steps: learn how the industry and its roles work, learn game design fundamentals like core loops and scope, build a first game small enough to finish, then publish it on a storefront. The Quest Logs guide walks through those four steps in order, free.",
+  },
+  {
+    q: "Do you need to know how to code to make a game?",
+    a: "No. No-code engines such as GDevelop and Construct 3 build game logic from visual events instead of scripts, and RPG Maker includes maps and battle systems ready made. Learning some code later widens your options, but it is not a requirement for a first finished game.",
+  },
+  {
+    q: "Which engine should you use for your first game?",
+    a: "Godot if you are willing to write some code, since it is free, open source, and charges no royalties. GDevelop if you want no code at all, also free. Our game engines comparison lists exact costs and the best fit for each case.",
+  },
+  {
+    q: "How long does it take to make a first game?",
+    a: "It depends on scope, which is why the guide pushes tiny first projects: a game jam game in a weekend, or a small complete game in a few weeks of spare time. A first game that takes a year usually means the scope was too big, not that you are too slow.",
+  },
+  {
+    q: "How much money do indie games make?",
+    a: "Most make very little. Gamalytic estimated in 2023 that the median paid game released on Steam in the previous three years grossed about $700, rising to about $17,000 for games priced over $10. A small share of hits earns most of the money, so treat a first game as learning, not income.",
+  },
+];
 ---
 
-<BaseLayout title="How to Make a Video Game: Beginner's Guide to Game Development" description={description} activeNav="quest-logs">
+<BaseLayout title="How to Make a Video Game: Beginner's Guide to Game Development" description={description} activeNav="quest-logs" dateModified="2026-12-27">
   <WikiLayout title="Quest Logs: A Beginner's Guide to Game Development" activeNav="quest-logs" summary={description}>
-    <div class="callout callout-info">
-      <strong>🗺️ From Concept to Launch:</strong> Making a game mixes storytelling, art, music, logic and problem-solving into one playable thing.
-    </div>
-
     <p>
-      Four steps: getting started, game design fundamentals, building your first game, and publishing it.
+      To make a video game as a beginner, work in order: understand the roles and the commercial reality, learn design fundamentals, build one small game you can actually finish, and publish it. These four free steps take you from first idea to a launched game, without assuming you can already code or draw.
     </p>
 
     <div class="card-grid">
@@ -40,5 +59,7 @@ const description = "A free, step-by-step beginner's guide to game development: 
         <p>Compare storefronts, run the pre-launch checklist, and get through launch day.</p>
       </a>
     </div>
+
+    <FaqSection items={faqItems} lang="en" />
   </WikiLayout>
 </BaseLayout>

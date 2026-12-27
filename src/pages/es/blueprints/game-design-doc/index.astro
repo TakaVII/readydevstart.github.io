@@ -2,17 +2,42 @@
 import BaseLayout from "../../../../layouts/BaseLayout.astro";
 import WikiLayout from "../../../../layouts/WikiLayout.astro";
 import FileDownload from "../../../../components/FileDownload.astro";
+import FaqSection from "../../../../components/FaqSection.astro";
 const base = import.meta.env.BASE_URL;
+const faqItems = [
+  {
+    q: "¿Qué es un documento de diseño de juego (GDD)?",
+    a: "Un documento de diseño de juego es el plan escrito de un juego: el pitch (resumen breve que vende la idea), el bucle principal, las mecánicas, la historia, la dirección de arte y audio, las decisiones técnicas, el alcance y los hitos. Es un documento vivo que el equipo actualiza cuando el diseño cambia, no un contrato que se escribe una vez y se archiva.",
+  },
+  {
+    q: "¿Qué debe incluir un GDD?",
+    a: "Como mínimo: un pitch corto, género y plataformas, el bucle principal, controles y mecánicas, progresión, historia y mundo, dirección de arte y audio, motor y metas técnicas, una línea de alcance que diga qué entra y qué queda fuera de la versión 1, e hitos con fecha desde el prototipo hasta el lanzamiento.",
+  },
+  {
+    q: "¿Qué tan largo debe ser un documento de diseño de juego?",
+    a: "Tan corto como tu juego lo permita. Un juego indie (independiente) pequeño puede funcionar con unas pocas páginas; lo importante es que cada sección responda una pregunta real del equipo. Si una sección no cambia ninguna decisión, córtala. Las secciones largas de trasfondo del mundo (lore) escritas antes de que el bucle principal funcione son el desperdicio más común.",
+  },
+  {
+    q: "¿Necesita un GDD alguien que desarrolla solo?",
+    a: "Uno corto, sí. Escribir el pitch, el bucle principal y la línea de alcance obliga a tomar las decisiones que quienes trabajan solos suelen saltarse, y el documento se vuelve la referencia que revisas cuando el alcance empieza a crecer sin control. La versión de una página alcanza para un juego muy pequeño.",
+  },
+  {
+    q: "¿Cuál es la diferencia entre un GDD y un one-pager?",
+    a: "Un one-pager (resumen de una página) es una sola página que vende el concepto: el gancho, el público y por qué el juego es divertido. Un GDD es el plan de trabajo completo detrás de eso, con mecánicas, contenido, decisiones técnicas, alcance y cronograma. Escribe primero el one-pager y expándelo a un GDD cuando empieces a construir.",
+  },
+  {
+    q: "¿Cuándo escribes el GDD, antes o después del prototipo?",
+    a: "En los dos momentos. Escribe el pitch, el bucle principal y el alcance antes de hacer el prototipo, para saber qué debe demostrar el prototipo. Después actualiza el resto del documento tras cada prueba de juego, porque el prototipo va a cambiar respuestas que creías cerradas.",
+  },
+];
 ---
 
-<BaseLayout title="Plantilla gratuita de documento de diseño de juego (GDD): PDF y Google Docs" description="Descarga gratis una plantilla de GDD (PDF o Google Doc editable), con un orden para completar tu primer borrador, qué va en cada sección y una tabla de hitos que puedes copiar." activeNav="blueprints" lang="es">
+<BaseLayout title="Plantilla gratuita de documento de diseño de juego (GDD): PDF y Google Docs" description="Descarga gratis una plantilla de GDD (PDF o Google Doc editable), con un orden para completar tu primer borrador, qué va en cada sección y una tabla de hitos que puedes copiar." activeNav="blueprints" lang="es" dateModified="2026-12-27">
   <WikiLayout title="Documento de diseño de juego (GDD)" activeNav="blueprints" activeSidebar="game-design-doc" lang="es">
-    <div class="callout callout-info">
-      <strong>📝 Plantilla:</strong> Un documento vivo que recoge la visión de tu juego, sus mecánicas y tu plan de producción. Completa cada sección a medida que tu diseño evoluciona.
-    </div>
+    <p class="guide-summary">Un documento de diseño de juego (GDD) es el plan escrito de tu juego: qué hace el jugador, el bucle principal, las mecánicas, la historia, la dirección de arte y audio, las decisiones técnicas, el alcance del proyecto (scope) y los hitos. Los equipos lo usan para ponerse de acuerdo sobre el juego antes de construirlo y para revisar las ideas nuevas contra el plan original a medida que el desarrollo lo cambia.</p>
 
     <h2>Descarga la plantilla</h2>
-    <p>Disponible en español, en PDF y como documento editable en Google Docs.</p>
+    <p>Disponible en español. Elige el formato según lo que necesites: el PDF sirve para leer o imprimir la plantilla tal como está; Google Docs te da una copia editable en línea y necesitas una cuenta de Google para guardarla y editarla; y más abajo puedes copiar el texto plano sin cuenta, útil si tu conexión es justa o si quieres pegarlo en el documento que ya usas.</p>
     <FileDownload
       name="Plantilla de GDD en español (PDF)"
       href="/assets/plantilla-gdd-indie-game-academy.pdf"
@@ -26,12 +51,102 @@ const base = import.meta.env.BASE_URL;
       description="Abre una copia editable en español de la plantilla de GDD en Google Docs."
     />
 
-    <h2>Tu primer borrador en una sentada</h2>
+    <h2>Copia la plantilla</h2>
+    <p>La misma plantilla de las descargas, como texto plano que puedes copiar en cualquier documento, sin cuenta. Es la opción más liviana si tu conexión es justa. Reemplaza cada indicación entre corchetes con tu respuesta y borra lo que no aplique a tu juego.</p>
+    <details>
+      <summary>Abre la plantilla de GDD para copiar</summary>
+      <p><button type="button" id="copy-gdd-template" class="btn btn-blue">Copiar plantilla</button> <span id="copy-gdd-status" style="font-size:0.9rem;opacity:0.85;"></span></p>
+      <pre id="gdd-template-text" style="white-space:pre-wrap;">DOCUMENTO DE DISEÑO DE JUEGO (GDD)
+Título provisional: [nombre]
+Eslogan (tagline): [una línea que capture el juego]
+Última actualización: [fecha]
+
+1. LO BÁSICO
+Pitch: [2 o 3 frases. ¿Qué hace el jugador y por qué es divertido?]
+Género: [por ejemplo: roguelike de cartas (deckbuilder), simulador de granja tranquilo y acogedor (cozy)]
+Plataformas: [PC / Steam, Switch, celular...]
+Público objetivo: [¿para quién es?]
+Inspiraciones y referencias comparables: [juegos, películas o libros que lo inspiraron]
+
+2. JUGABILIDAD
+Bucle principal (core loop): [el ciclo que se repite, como una cadena de verbos]
+Controles: [teclas, mouse y botones del control para las acciones principales]
+Habilidades y mecánicas del jugador: [qué puede hacer el jugador y cuáles son las reglas]
+Progresión y dificultad: [cómo avanza el jugador y cómo crece el desafío]
+Niveles y modos de juego: [estructura, cantidad y qué cambia entre ellos]
+
+3. HISTORIA Y MUNDO
+Ambientación: [lugar, época, atmósfera, reglas del mundo]
+Sinopsis de la historia: [inicio, conflicto central, final]
+Personajes: [protagonista, aliados, antagonistas]
+Temas: [de qué trata el juego por debajo de la superficie]
+
+4. DIRECCIÓN DE ARTE
+Estilo visual: [pixel art 2D, 3D de pocos polígonos (low-poly), dibujado a mano...]
+Paleta de colores y ambiente: [colores dominantes, referencias]
+Interfaz de usuario (UI) e indicadores en pantalla (HUD): [qué ve el jugador en pantalla, menús, flujos]
+
+5. AUDIO
+Estilo de música: [género, energía, referencias]
+Efectos de sonido clave: [los sonidos que más importan]
+Voz: [actuación de voz completa, sonidos sin palabras, solo texto]
+
+6. PARTE TÉCNICA
+Motor y herramientas: [motor, control de versiones, complementos clave (plugins)]
+Rendimiento objetivo: [fotogramas por segundo (FPS), hardware mínimo, resoluciones]
+Multijugador: [ninguno, cooperativo local, en línea]
+
+7. ALCANCE (SCOPE)
+En la versión 1: [el juego completo más pequeño]
+Queda fuera: [ideas que cortas, escritas para que sigan fuera]
+
+8. HITOS
+Prototipo: [fecha], bucle principal jugable en un prototipo con formas simples, sin arte final (greybox)
+Vertical slice: [fecha], una versión corta del juego con la calidad final, un nivel pulido
+Alfa: [fecha], todas las características y niveles incluidos, jugable de principio a fin
+Beta: [fecha], todas las características incluidas, corrección de errores y equilibrio
+Lanzamiento: [fecha], versión de lanzamiento enviada a las tiendas
+
+9. PREGUNTAS ABIERTAS Y RIESGOS
+[Lo que todavía no sabes y lo que podría romper el plan]</pre>
+    </details>
+    <script is:inline>
+      document.getElementById("copy-gdd-template").addEventListener("click", async function () {
+        var text = document.getElementById("gdd-template-text").textContent;
+        var status = document.getElementById("copy-gdd-status");
+        try {
+          await navigator.clipboard.writeText(text);
+          status.textContent = "Copiada.";
+        } catch (e) {
+          status.textContent = "No se pudo copiar. Selecciona el texto y cópialo a mano.";
+        }
+      });
+    </script>
+
+    <h2>Ejemplo: un mini GDD ya completado</h2>
+    <p>Un ejemplo corto y ficticio, para que veas el nivel de detalle que necesita un primer borrador. Una o dos líneas por sección alcanzan para empezar.</p>
+    <details>
+      <summary>Abre el ejemplo: Lantern Reef (juego ficticio)</summary>
+      <ul>
+        <li><strong>Pitch:</strong> Lantern Reef es un juego 2D acogedor de buceo. Nadas por un pueblo hundido de noche, vuelves a encender sus faroles uno por uno y la luz devuelve poco a poco la vida al arrecife.</li>
+        <li><strong>Género y plataformas:</strong> Aventura de exploración, primero PC en Steam, con soporte para control.</li>
+        <li><strong>Bucle principal:</strong> Bucear, explorar una calle oscura, resolver un rompecabezas de luz, volver a encender el farol, regresar al bote para mejorar tu lámpara.</li>
+        <li><strong>Mecánicas:</strong> Nadar y dar un impulso rápido (dash); la carga de la lámpara limita hasta dónde puedes llegar; la luz revela caminos ocultos y espanta a las anguilas de sombra.</li>
+        <li><strong>Progresión:</strong> 12 faroles en 4 zonas. Cada zona agrega una mecánica: corrientes, espejos, sombras que se mueven, una marea con tiempo límite.</li>
+        <li><strong>Historia:</strong> El pueblo se hundió hace una generación. Volver a encender los faroles reproduce recuerdos cortos de las personas que vivían ahí.</li>
+        <li><strong>Arte y audio:</strong> 2D pintado a mano, paleta azul profundo con la luz cálida de los faroles. Piano suave y sonidos de agua, sin actuación de voz, recuerdos en texto.</li>
+        <li><strong>Parte técnica:</strong> Godot 4, 60 FPS en gráficos integrados, un solo jugador.</li>
+        <li><strong>Alcance:</strong> En la versión 1: 4 zonas, 12 faroles, un final. Fuera: multijugador, niveles generados por procedimiento (procedurales), actuación de voz.</li>
+        <li><strong>Hitos:</strong> Prototipo en 6 semanas (una calle, la mecánica de la lámpara), vertical slice en 4 meses, meta de lanzamiento en 12 meses.</li>
+      </ul>
+    </details>
+
+    <h2>Tu primer borrador en una sola sesión</h2>
     <p>No necesitas completar todas las secciones antes de empezar a construir. Complétalas en este orden, detente cuando te quedes sin respuestas y vuelve después de cada prueba de juego:</p>
     <ol>
       <li><strong>Elevator pitch, el resumen de 2 o 3 frases (10 minutos):</strong> dos o tres frases sobre qué hace el jugador y por qué es divertido. Si todavía no puedes escribir esto, escribe primero un <a href={`${base}es/blueprints/one-pager/`}>one-pager</a>.</li>
       <li><strong>Bucle principal o core loop (10 minutos):</strong> la acción que el jugador repite, como una cadena de cuatro o cinco verbos.</li>
-      <li><strong>Línea de alcance o scope (5 minutos):</strong> qué entra en la versión 1 y qué queda fuera de forma explícita. Esta frase salva más proyectos que cualquier otra sección.</li>
+      <li><strong>Línea de alcance o scope (5 minutos):</strong> qué entra en la versión 1 y qué queda fuera. Esta frase salva más proyectos que cualquier otra sección.</li>
       <li><strong>Hitos (5 minutos):</strong> ponle fecha a Prototipo y Vertical Slice (una porción pequeña del juego con calidad final, que muestra cómo se verá y jugará el resto) en la tabla de abajo.</li>
       <li><strong>Todo lo demás:</strong> la historia, el arte, el audio y la parte técnica crecen a medida que el prototipo te dice qué es el juego.</li>
     </ol>
@@ -44,10 +159,10 @@ const base = import.meta.env.BASE_URL;
 
     <h3>1. Lo básico / Elevator pitch</h3>
     <ul>
-      <li><strong>Título y eslogan (tagline):</strong> El título provisional de tu juego y un eslogan atractivo que capture su onda.</li>
+      <li><strong>Título y eslogan (tagline):</strong> El título provisional de tu juego y un eslogan atractivo que capture su esencia.</li>
       <li><strong>Pitch rápido:</strong> Un resumen general de 2 a 3 frases. ¿Cuál es el gancho principal? ¿Qué lo hace único?</li>
-      <li><strong>Género:</strong> Indica el género (por ejemplo, roguelike de cartas o deckbuilder, simulador de granja cozy, juego de plataformas de precisión).</li>
-      <li><strong>Público objetivo:</strong> Define a tu jugador ideal (por ejemplo, fans de la acción rápida, jugadores casuales de puzles).</li>
+      <li><strong>Género:</strong> Indica el género (por ejemplo, roguelike de cartas o deckbuilder, simulador de granja acogedor, juego de plataformas de precisión).</li>
+      <li><strong>Público objetivo:</strong> Define a tu jugador ideal (por ejemplo, fans de la acción rápida, jugadores casuales de rompecabezas).</li>
       <li><strong>Plataformas:</strong> ¿Dónde van a jugar tu juego? (PC / Steam, Nintendo Switch, celular, consolas).</li>
       <li><strong>Inspiraciones y comparables:</strong> Juegos, películas o libros que dieron origen al concepto (por ejemplo, <em>Hades</em> combinado con <em>Stardew Valley</em>).</li>
     </ul>
@@ -87,7 +202,7 @@ const base = import.meta.env.BASE_URL;
     <h3>6. Especificaciones técnicas y herramientas</h3>
     <ul>
       <li><strong>Motor de juego:</strong> Unity, Godot, Unreal Engine, GameMaker o un motor propio.</li>
-      <li><strong>Rendimiento / Especificaciones objetivo:</strong> Tasa de cuadros objetivo (60 FPS), requisitos mínimos de hardware y resoluciones de pantalla.</li>
+      <li><strong>Rendimiento / Especificaciones objetivo:</strong> Fotogramas por segundo objetivo: 60 (FPS), requisitos mínimos de hardware y resoluciones de pantalla.</li>
       <li><strong>Red y multijugador:</strong> Un jugador, cooperativo local para dos jugadores en la misma pantalla o infraestructura multijugador en línea.</li>
       <li><strong>Complementos / Herramientas de terceros:</strong> Middleware (software de terceros que se integra a tu motor, por ejemplo para audio o red), control de versiones (Git / GitHub / Perforce) y paquetes de analítica.</li>
     </ul>
@@ -141,5 +256,6 @@ const base = import.meta.env.BASE_URL;
     <div class="callout callout-warning">
       <strong>⚠️ Recuerda:</strong> Un GDD es un documento vivo. Actualízalo a medida que tu diseño evoluciona. Un GDD desactualizado es peor que no tener GDD.
     </div>
+    <FaqSection items={faqItems} lang="es" />
   </WikiLayout>
 </BaseLayout>

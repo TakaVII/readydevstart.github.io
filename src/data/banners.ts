@@ -44,7 +44,7 @@ export const defaultBanners: Banner[] = [
     cta: 'See Level 2',
     badge: '/assets/banners/level-2-badge.webp',
     linkUrl: track(iga.level2, 'l2-holiday', 'header-banner'),
-    es: { eyebrow: 'Level 2 · empieza el 19 de enero · $449 hasta el 31 de diciembre', title: 'Haz un juego de plataformas 3D en Unreal, en vivo', cta: 'Ver Level 2' }
+    es: { eyebrow: 'Level 2 · empieza el 19 de enero · US$449 hasta el 31 de diciembre', title: 'Haz un juego de plataformas 3D en Unreal, en vivo', cta: 'Ver Level 2' }
   },
   {
     id: 'banner-l2-jan',

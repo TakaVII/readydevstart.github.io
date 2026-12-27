@@ -1,5 +1,7 @@
 ---
 import BaseLayout from "../../../../layouts/BaseLayout.astro";
+import FaqSection from "../../../../components/FaqSection.astro";
+import AuthorDate from "../../../../components/AuthorDate.astro";
 const base = import.meta.env.BASE_URL;
 // Mailchimp: Ready Dev Start audience (0b109cd9d5), embedded-form POST to
 // list-manage (no API key in client). Tags travel as numeric IDs in the
@@ -14,9 +16,36 @@ const mailchimpHoneypot = "b_2be4dae947a152d6376f7a23d_0b109cd9d5";
 const rubric = [
   ["Tráiler en la página", 14], ["6 o más capturas de pantalla", 12], ["Descripción corta (80 a 300 caracteres)", 12],
   ["Descripción detallada (800 o más caracteres)", 12], ["10 o más etiquetas de la comunidad registradas", 12],
-  ["4 o más categorías de funciones", 8], ["Géneros definidos", 6], ["5 o más idiomas compatibles", 6],
-  ["Fecha de lanzamiento definida", 6], ["Precio o free to play definido", 4],
+  ["4 o más categorías de características", 8], ["Géneros definidos", 6], ["5 o más idiomas compatibles", 6],
+  ["Fecha de lanzamiento definida", 6], ["Precio o free to play (gratis para jugar) definido", 4],
   ["Enlace web o de soporte", 4], ["Plataformas declaradas", 4],
+];
+
+const faqItems = [
+  {
+    q: "¿Qué mide el Auditor de página y wishlists de Steam?",
+    a: "Mide qué tan completa y clara está una página de Steam, con un puntaje de 0 a 100 según una rúbrica pública de 12 verificaciones: tráiler, capturas de pantalla, descripción corta y detallada, etiquetas de la comunidad, categorías de características, géneros, idiomas compatibles, fecha de lanzamiento, precio, enlace web o de soporte y plataformas declaradas. También muestra tu percentil en tu género y tus mejoras prioritarias ordenadas por puntos.",
+  },
+  {
+    q: "¿El Auditor me dice cuántas wishlists tiene un juego?",
+    a: "No. Steam no publica la cantidad de wishlists (personas que guardaron el juego en su lista de deseos) de ningún juego, así que nadie puede mostrarte una cifra exacta del juego de otro estudio. El Auditor muestra la posición en la lista de deseos y los seguidores como señales indirectas, marcadas como tales, y su puntaje revisa qué tan completa está la página, no cuántas wishlists tienes ni cuántas vas a conseguir.",
+  },
+  {
+    q: "¿Un puntaje alto significa que mi juego va a vender?",
+    a: "No. Un puntaje alto significa que la página está completa y clara, y una página así ayuda a que quien visita entienda el juego y lo guarde en su lista de deseos, en vez de irse sin guardarlo. No predice wishlists, ventas ni ingresos, y no juzga la imagen principal de la tienda (la cápsula), la calidad del tráiler ni la calidad del juego.",
+  },
+  {
+    q: "¿Por qué un juego famoso tiene un puntaje bajo?",
+    a: "Por lo general porque tiene una página mínima que nunca necesitó convencer a desconocidos: el público llegó desde otro lugar. En una página indie (independiente) que nadie conoce, cada elemento que falta cuesta clics, y eso es lo que la rúbrica busca detectar.",
+  },
+  {
+    q: "Mi juego no está en la base de datos. ¿Qué pasa?",
+    a: "Agrégalo a la lista de revisión con tu correo y la URL de Steam en el formulario de esta página. La base de datos se actualiza dos veces por semana, las páginas nuevas entran en la actualización siguiente y el informe llega por correo cuando está listo. Los cambios que hiciste ayer pueden no aparecer hasta la actualización siguiente; la fecha de los datos está arriba en la página.",
+  },
+  {
+    q: "¿El Auditor es gratis? ¿Qué es la versión Pro?",
+    a: "El Auditor es gratis para desarrolladores indie. Una versión Pro con un análisis más profundo de juegos comparables y nuevas auditorías está en construcción, todavía sin precio ni fecha anunciados. Registrar tu interés solo te suscribe a la lista de Ready Dev Start para recibir novedades de Pro.",
+  },
 ];
 ---
 
@@ -25,9 +54,13 @@ const rubric = [
   description="Revisa gratis tu página de Steam con Indie Game Academy: un puntaje de qué tan completa y clara está tu página para la lista de deseos de Steam (wishlists), percentil en tu género, mejoras prioritarias y panel de datos con filtros."
   activeNav="tools"
   lang="es"
+  dateModified="2026-12-27"
+  schemaType="SoftwareApplication"
+  softwarePrice="0"
 >
   <section class="hero">
     <h1>Auditor de página y <span class="hero-accent">wishlists de Steam</span></h1>
+    <AuthorDate dateModified="2026-12-27" lang="es" />
     <p>
       Una wishlist es cuando alguien guarda tu juego en su lista de deseos de
       Steam para seguirlo y comprarlo después. Este auditor no cuenta esas
@@ -40,6 +73,9 @@ const rubric = [
       correo más abajo y agregamos tu juego a la lista de revisión. Gratis
       para desarrolladores independientes (devs indie), hecho por Indie Game
       Academy.
+    </p>
+    <p class="guide-summary" style="text-align:left;">
+      El Auditor de página y wishlists de Steam puntúa qué tan completa y clara está una página de Steam, de 0 a 100, con una rúbrica pública de 12 verificaciones que cubre tráiler, capturas de pantalla, descripciones, etiquetas, categorías, géneros, idiomas, fecha de lanzamiento, precio, enlaces y plataformas. No mide ni predice wishlists ni ventas, porque Steam no publica cuántas wishlists tiene cada juego.
     </p>
     <p class="auditor-meta">
       Importante: Steam no publica la cantidad de wishlists de ningún juego.
@@ -101,7 +137,7 @@ const rubric = [
 
       <h2 id="guide">Cómo usar el Auditor</h2>
       <ol>
-        <li><strong>Pega tu URL de Steam</strong> (o busca el nombre del juego) en la casilla de arriba y pulsa «Revisar página».</li>
+        <li><strong>Pega tu URL de Steam</strong> (o busca el nombre del juego) en el cuadro de arriba y toca «Revisar página».</li>
         <li><strong>Si tu juego está en la base de datos</strong>, tu informe aparece al instante: puntaje (qué tan completa está tu página), percentil en tu género, las verificaciones que pasas y las que no, y tus mejoras prioritarias ordenadas por puntos.</li>
         <li><strong>Si todavía no está</strong>, deja tu correo y la URL más abajo y agregamos tu juego a la lista de revisión. Las páginas nuevas se incluyen en la actualización que hacemos dos veces por semana, y te enviamos el informe por correo.</li>
         <li><strong>Corrige primero lo más importante</strong> y vuelve a revisar después de la siguiente actualización de datos para ver cómo se mueve el puntaje.</li>
@@ -198,6 +234,8 @@ const rubric = [
           confirmación de Mailchimp.
         </p>
       </section>
+
+      <FaqSection items={faqItems} lang="es" />
 
       <h2>Datos y avisos</h2>
       <p class="auditor-meta">
@@ -309,7 +347,7 @@ const rubric = [
       if ((m = text.match(/^genres: (.+)$/)))
         return `géneros: ${m[1].split(", ").map(genreEs).join(", ")}`;
       if ((m = text.match(/^(\d+) feature categories \(target (\d+)\+\)$/)))
-        return `${m[1]} ${plural(m[1], "categoría de funciones", "categorías de funciones")} (meta: ${m[2]} o más)`;
+        return `${m[1]} ${plural(m[1], "categoría de características", "categorías de características")} (meta: ${m[2]} o más)`;
       if ((m = text.match(/^(\d+) supported languages \(target (\d+)\+\)$/)))
         return `${m[1]} ${plural(m[1], "idioma compatible", "idiomas compatibles")} (meta: ${m[2]} o más)`;
       if ((m = text.match(/^release date: (.+)$/)))

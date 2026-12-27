@@ -1,0 +1,68 @@
+---
+import { localeFromPath, type Locale } from "../i18n";
+
+/**
+ * Reusable FAQ: renders the visible questions AND the FAQPage JSON-LD from
+ * the same `items`, so the schema can never drift from what readers see.
+ *
+ * Preferred usage (schema included, do not also pass faqItems to
+ * BaseLayout or the FAQPage schema would be duplicated):
+ *
+ *   const faqItems = [{ q: "...", a: "..." }, ...];
+ *   <FaqSection items={faqItems} lang="en" />
+ *
+ * Only set emitSchema={false} when the page passes the same items to
+ * BaseLayout as `faqItems` (BaseLayout then emits the schema instead).
+ */
+export interface FaqItem {
+  q: string;
+  a: string;
+}
+
+export interface Props {
+  items: FaqItem[];
+  lang?: Locale;
+  /** Section heading. Defaults to "Frequently Asked Questions" / "Preguntas frecuentes". */
+  heading?: string;
+  /** Anchor id for the heading. */
+  id?: string;
+  /** Emit the FAQPage JSON-LD. Default true; see usage note above. */
+  emitSchema?: boolean;
+}
+
+const lang: Locale = Astro.props.lang ?? localeFromPath(Astro.url.pathname);
+const {
+  items,
+  heading = lang === "es" ? "Preguntas frecuentes" : "Frequently Asked Questions",
+  id = "faq",
+  emitSchema = true,
+} = Astro.props;
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  inLanguage: lang,
+  mainEntity: items.map((item) => ({
+    "@type": "Question",
+    name: item.q,
+    acceptedAnswer: { "@type": "Answer", text: item.a },
+  })),
+};
+const faqSchemaJson = JSON.stringify(faqSchema).replace(/</g, "\\u003c");
+---
+
+{items.length > 0 && (
+  <div class="card" style="margin-bottom: 1.5rem;">
+    <h2 id={id}>{heading}</h2>
+    {items.map((item) => (
+      <div style="margin-bottom: 1rem;">
+        <h3 style="font-size: 1.05rem; margin-bottom: 0.35rem;">{item.q}</h3>
+        <p>{item.a}</p>
+      </div>
+    ))}
+  </div>
+)}
+
+{emitSchema && items.length > 0 && (
+  <script type="application/ld+json" set:html={faqSchemaJson} />
+)}

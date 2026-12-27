@@ -1,0 +1,71 @@
+---
+import { localeFromPath, type Locale } from "../i18n";
+
+/**
+ * Visible byline: author + last-updated date (+ facts-checked date only when
+ * the page explicitly passes `verifiedDate` after actually checking facts).
+ * WikiLayout renders this under the H1 automatically, taking the values from
+ * the BaseLayout props (see BaseLayout). Pages without WikiLayout (tools)
+ * can render it directly under their H1 with the same props.
+ *
+ * Dates are ISO calendar dates: "2026-12-27". No invented people or
+ * credentials: the default author is the Indie Game Academy team.
+ */
+export interface Props {
+  /** Display name. Defaults to the Indie Game Academy team, localized. */
+  author?: string;
+  /** ISO date the page content last changed. Defaults to the 2026-12-27
+      template-wide byline change; pass the real date when content changes. */
+  dateModified?: string;
+  /** ISO date facts/prices on the page were checked. Omit unless checked:
+      the "facts checked" claim only renders when this prop is present. */
+  verifiedDate?: string;
+  lang?: Locale;
+}
+
+const lang: Locale = Astro.props.lang ?? localeFromPath(Astro.url.pathname);
+const {
+  author = lang === "es" ? "Equipo de Indie Game Academy" : "Indie Game Academy team",
+  dateModified = "2026-12-27",
+  verifiedDate,
+} = Astro.props;
+
+const fmt = (iso: string) =>
+  new Intl.DateTimeFormat(lang === "es" ? "es" : "en-US", {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+    timeZone: "UTC",
+  }).format(new Date(`${iso}T00:00:00Z`));
+
+const byline =
+  lang === "es"
+    ? Astro.props.author
+      ? `Por ${author}`
+      : "Por el equipo de Indie Game Academy"
+    : `By ${author}`;
+const updated = lang === "es" ? `Actualizado el ${fmt(dateModified)}` : `Updated ${fmt(dateModified)}`;
+const verified = verifiedDate
+  ? lang === "es"
+    ? `Datos verificados el ${fmt(verifiedDate)}`
+    : `Facts checked ${fmt(verifiedDate)}`
+  : null;
+---
+
+<p class="author-date">
+  {byline} · <time datetime={dateModified}>{updated}</time>{
+    verified && verifiedDate && (
+      <>
+        {" "}· <time datetime={verifiedDate}>{verified}</time>
+      </>
+    )
+  }
+</p>
+
+<style>
+  .author-date {
+    color: var(--color-text-muted);
+    font-size: 0.9rem;
+    margin: 0.25rem 0 1rem;
+  }
+</style>

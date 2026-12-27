@@ -1,5 +1,6 @@
 ---
 import IgaPromo from "../components/IgaPromo.astro";
+import AuthorDate from "../components/AuthorDate.astro";
 import { localeFromPath, localizedHref, hasTranslation, ui, type Locale } from "../i18n";
 export interface Props {
   title: string;
@@ -10,6 +11,12 @@ export interface Props {
   activeNav?: string;
   activeSidebar?: string;
   lang?: Locale;
+  /** Byline overrides. Normally pass author/dateModified/verifiedDate to
+      BaseLayout only; WikiLayout picks them up from there. Set them here
+      only to override what BaseLayout received. */
+  author?: string;
+  dateModified?: string;
+  verifiedDate?: string;
 }
 
 const {
@@ -21,6 +28,16 @@ const {
 } = Astro.props;
 const base = import.meta.env.BASE_URL;
 const lang: Locale = Astro.props.lang ?? localeFromPath(Astro.url.pathname);
+/* Byline values come from BaseLayout props (single place per page);
+   WikiLayout props above override them when set. */
+const byline = ((Astro.locals as Record<string, unknown>).rdsByline ?? {}) as {
+  author?: string;
+  dateModified?: string;
+  verifiedDate?: string;
+};
+const author = Astro.props.author ?? byline.author;
+const dateModified = Astro.props.dateModified ?? byline.dateModified;
+const verifiedDate = Astro.props.verifiedDate ?? byline.verifiedDate;
 const t = ui[lang];
 const href = (path: string) => localizedHref(path, lang);
 const note = (path: string) => (lang === "es" && !hasTranslation(path) ? ` (${t.inEnglish})` : "");
@@ -72,7 +89,7 @@ const L = lang === "es" ? {
         <li><a href={href("/equipment/project-management/planning/")} class:list={[{ active: activeSidebar === "planning" }]}>{L.planning}{note("/equipment/project-management/planning/")}</a></li>
       </ul>
 
-      <h3>🚀 {L.launch}</h3>
+      <p class="sidebar-heading">🚀 {L.launch}</p>
       <ul>
         <li><a href={href("/tools/steam-auditor/")} class:list={[{ active: activeSidebar === "steam-auditor" }]}>{L.auditor}{note("/tools/steam-auditor/")}</a></li>
         <li><a href={href("/tools/")} class:list={[{ active: activeSidebar === "popular-tools" }]}>{L.popularTools}{note("/tools/")}</a></li>
@@ -100,6 +117,7 @@ const L = lang === "es" ? {
     <!-- ===== Main Content ===== -->
     <main class="content">
       <h1>{title}</h1>
+      <AuthorDate author={author} dateModified={dateModified} verifiedDate={verifiedDate} lang={lang} />
       {summary && <p class="guide-summary">{summary}</p>}
       <slot />
       <IgaPromo placement="page-end" lang={lang} />

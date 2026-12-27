@@ -1,19 +1,42 @@
 ---
 import BaseLayout from "../../../layouts/BaseLayout.astro";
 import WikiLayout from "../../../layouts/WikiLayout.astro";
+import FaqSection from "../../../components/FaqSection.astro";
 const base = import.meta.env.BASE_URL;
 const description = "Guía gratuita paso a paso para principiantes en desarrollo de videojuegos: entiende la industria, aprende los fundamentos del diseño de juegos, crea tu primer juego y publícalo.";
+const faqItems = [
+  {
+    q: "¿Cómo haces un videojuego si estás empezando?",
+    a: "En cuatro pasos: aprende cómo funcionan la industria y sus roles, aprende los fundamentos del diseño de juegos como el bucle principal y el alcance del proyecto, crea un primer juego lo bastante pequeño para terminarlo y después publícalo en una tienda. La guía Quest Logs recorre esos cuatro pasos en orden, gratis.",
+  },
+  {
+    q: "¿Necesitas saber programar para hacer un juego?",
+    a: "No. Los motores sin código, como GDevelop y Construct 3, crean la lógica del juego con eventos visuales en vez de código, y RPG Maker ya trae mapas y sistemas de combate listos. Aprender algo de código más adelante amplía tus opciones, pero no es un requisito para terminar tu primer juego.",
+  },
+  {
+    q: "¿Qué motor deberías usar para tu primer juego?",
+    a: "Godot si estás dispuesto a escribir algo de código, porque es gratis, de código abierto y no cobra regalías. GDevelop si no quieres nada de código, también gratis. Nuestra comparativa de motores de juego indica los costos exactos y qué motor encaja mejor en cada caso.",
+  },
+  {
+    q: "¿Cuánto tiempo toma hacer un primer juego?",
+    a: "Depende del alcance (el tamaño del proyecto), y por eso la guía insiste en primeros proyectos muy pequeños: un juego de game jam (evento donde creas un juego en 48 a 72 horas) en un fin de semana, o un juego pequeño y completo en unas semanas de tiempo libre. Si un primer juego toma un año, por lo general el alcance era demasiado grande, no que tú seas demasiado lento.",
+  },
+  {
+    q: "¿Cuánto dinero ganan los juegos indie?",
+    a: "La mayoría gana muy poco. Gamalytic estimó en 2023 que el juego de pago mediano (el punto medio) lanzado en Steam en los tres años anteriores recaudó unos US$700 brutos, y que la cifra subía a unos US$17.000 para los juegos con precio mayor a US$10 (esa cuenta deja fuera a la mayoría de los proyectos de aficionados, así que sube por la selección de juegos, no porque poner ese precio haga que un juego gane eso). Una parte pequeña de juegos muy exitosos gana la mayor parte del dinero, así que trata tu primer juego como aprendizaje, no como ingreso.",
+  },
+];
 ---
 
-<BaseLayout title="Cómo hacer un videojuego: guía para principiantes" description={description} activeNav="quest-logs" lang="es">
+<BaseLayout title="Cómo hacer un videojuego: guía para principiantes" description={description} activeNav="quest-logs" lang="es" dateModified="2026-12-27">
   <WikiLayout title="Quest Logs: cómo hacer un videojuego desde cero" activeNav="quest-logs" summary={description} lang="es">
+    <p>
+      Para hacer un videojuego si estás empezando, trabaja en orden: entiende los roles y la realidad comercial, aprende los fundamentos del diseño, crea un juego pequeño que de verdad puedas terminar y publícalo. Estos cuatro pasos gratuitos te llevan de la primera idea a un juego lanzado, sin dar por hecho que ya sabes programar o dibujar.
+    </p>
+
     <div class="callout callout-info">
       <strong>🗺️ Del concepto al lanzamiento:</strong> Hacer un juego mezcla historia, arte, música, lógica y resolución de problemas en algo que se puede jugar.
     </div>
-
-    <p>
-      Cuatro pasos: primeros pasos, fundamentos del diseño de juegos, crear tu primer juego y publicarlo.
-    </p>
 
     <div class="card-grid">
       <a href={`${base}es/quest-logs/getting-started/`} class="card" style="text-decoration:none;">
@@ -25,7 +48,7 @@ const description = "Guía gratuita paso a paso para principiantes en desarrollo
       <a href={`${base}es/quest-logs/game-design-101/`} class="card" style="text-decoration:none;">
         <div class="card-icon">🧩</div>
         <h2 class="card-heading">2. Diseño de juegos 101</h2>
-        <p>El marco MDA, los pilares de diseño, el bucle principal y cómo evitar que el alcance del proyecto se coma tu juego.</p>
+        <p>El marco MDA (mecánicas, dinámicas y estética: las reglas del juego, lo que pasa cuando se juegan y lo que siente el jugador), los pilares de diseño, el bucle principal y cómo evitar que el alcance del proyecto se coma tu juego.</p>
       </a>
 
       <a href={`${base}es/quest-logs/your-first-game/`} class="card" style="text-decoration:none;">
@@ -37,8 +60,10 @@ const description = "Guía gratuita paso a paso para principiantes en desarrollo
       <a href={`${base}es/quest-logs/publishing-guide/`} class="card" style="text-decoration:none;">
         <div class="card-icon">📦</div>
         <h2 class="card-heading">4. Guía para publicar</h2>
-        <p>Compara las tiendas, revisa la lista previa al lanzamiento y supera el día de salida.</p>
+        <p>Compara las tiendas, revisa la lista previa al lanzamiento y prepárate para el lanzamiento.</p>
       </a>
     </div>
+
+    <FaqSection items={faqItems} lang="es" />
   </WikiLayout>
 </BaseLayout>

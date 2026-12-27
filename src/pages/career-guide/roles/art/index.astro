@@ -8,7 +8,7 @@ const roles = [
   { name: "Concept Artist", slug: "concept-artist", description: "Concept artists decide what the game looks like before anyone builds it." },
   { name: "Character Artist", slug: "character-artist", description: "A character artist in the game industry turns character designs into detailed, game-ready 3D models." },
   { name: "Environment Artist", slug: "environment-artist", description: "Environment artists build the places players explore: levels, props, terrain and set dressing." },
-  { name: "Graphics Programmer", slug: "graphics-programmer", description: "Graphics programmers write the rendering code that decides how the game looks and how fast it runs." },
+  { name: "Graphics Programmer", slug: "graphics-programmer", discipline: "programming", description: "Graphics programmers write the rendering code that decides how the game looks and how fast it runs." },
   { name: "Lighting Artist", slug: "lighting-artist", description: "Lighting artists light scenes so players can read the space and feel the mood." },
   { name: "Storyboard Artist", slug: "storyboard-artist", description: "A storyboard artist plans a game's cutscenes, trailers, and key moments as a series of quick drawings." },
   { name: "Texture Artist", slug: "texture-artist", description: "Texture artists paint the surfaces that make 3D models read as wood, metal, skin or cloth." },
@@ -68,7 +68,7 @@ const courses = [
       <aside class="career-sidebar">
         <h2 class="card-heading">Art Roles</h2>
         {roles.map((r) => (
-          <a href={`${base}career-guide/roles/art/${r.slug}/`} class="card" style="padding: 0.75rem; margin-bottom: 0.5rem; text-decoration: none; display: block;">
+          <a href={`${base}career-guide/roles/${r.discipline ?? "art"}/${r.slug}/`} class="card" style="padding: 0.75rem; margin-bottom: 0.5rem; text-decoration: none; display: block;">
             <strong style="font-size: 0.9rem;">{r.name}</strong>
           </a>
         ))}
@@ -80,7 +80,7 @@ const courses = [
       <div class="career-main">
         <div class="card-grid">
           {roles.map((role) => (
-            <a href={`${base}career-guide/roles/art/${role.slug}/`} class="card" style="text-decoration:none;">
+            <a href={`${base}career-guide/roles/${role.discipline ?? "art"}/${role.slug}/`} class="card" style="text-decoration:none;">
               <h2 class="card-heading">{role.name}</h2>
               <p>{role.description}</p>
               <span class="btn btn-pink" style="font-size: 0.8rem; padding: 0.3rem 0.6rem; margin-top: 0.5rem; display: inline-block;">View Role &rarr;</span>

@@ -2,14 +2,39 @@
 import BaseLayout from "../../../layouts/BaseLayout.astro";
 import WikiLayout from "../../../layouts/WikiLayout.astro";
 import FileDownload from "../../../components/FileDownload.astro";
+import FaqSection from "../../../components/FaqSection.astro";
 const base = import.meta.env.BASE_URL;
+const faqItems = [
+  {
+    q: "What is a game design document (GDD)?",
+    a: "A game design document is the written plan for a game: the pitch, core loop, mechanics, story, art and audio direction, technical choices, scope, and milestones. It is a living document that the team updates as the design changes, not a contract written once and filed away.",
+  },
+  {
+    q: "What should a GDD include?",
+    a: "At minimum: a short pitch, genre and platforms, the core loop, controls and mechanics, progression, story and world, art and audio direction, engine and technical targets, a scope line that says what is in and out of version 1, and dated milestones from prototype to release.",
+  },
+  {
+    q: "How long should a game design document be?",
+    a: "As short as your game allows. A small indie game can run on a few pages; what matters is that every section answers a real question for the team. If a section changes no decision, cut it. Long lore sections written before the core loop works are the most common waste.",
+  },
+  {
+    q: "Do solo developers need a GDD?",
+    a: "A short one, yes. Writing the pitch, core loop, and scope line forces the decisions solo developers usually skip, and the document becomes the reference you check when scope starts growing. The one-pager version is enough for a very small game.",
+  },
+  {
+    q: "What is the difference between a GDD and a one pager?",
+    a: "A one pager is a single page that sells the concept: hook, audience, and why the game is fun. A GDD is the full working plan behind it, with mechanics, content, technical choices, scope, and schedule. Write the one pager first; expand it into a GDD when you start building.",
+  },
+  {
+    q: "When should you write the GDD, before or after the prototype?",
+    a: "Both. Write the pitch, core loop, and scope before prototyping, so you know what the prototype must prove. Then update the rest of the document after each playtest, because the prototype will change answers you thought were settled.",
+  },
+];
 ---
 
-<BaseLayout title="Free Game Design Document (GDD) Template: PDF + Google Docs" description="Download a free GDD template (PDF or editable Google Doc), with a fill-in order for your first draft, what goes in each section and a milestone table you can copy." activeNav="blueprints">
+<BaseLayout title="Free Game Design Document (GDD) Template: PDF + Google Docs" description="Download a free GDD template (PDF or editable Google Doc), with a fill-in order for your first draft, what goes in each section and a milestone table you can copy." activeNav="blueprints" dateModified="2026-12-27">
   <WikiLayout title="Game Design Document (GDD)" activeNav="blueprints" activeSidebar="game-design-doc">
-    <div class="callout callout-info">
-      <strong>📝 Blueprint:</strong> A living document that captures your game's vision, mechanics, and production plan. Fill in each section as your design evolves.
-    </div>
+    <p class="guide-summary">A game design document (GDD) is the written plan for your game: what the player does, the core loop, mechanics, story, art and audio direction, technical choices, scope, and milestones. Teams use it to agree on the game before building it, and to check new ideas against the original plan as development changes it.</p>
 
     <h2>Download the Template</h2>
     <FileDownload
@@ -24,6 +49,96 @@ const base = import.meta.env.BASE_URL;
       type="Google Drive"
       description="Open an editable copy of the GDD template in Google Docs."
     />
+
+    <h2>Copy the template</h2>
+    <p>The same template as the downloads, as plain text you can copy into any document. Replace each bracketed prompt with your own answer and delete what does not apply to your game.</p>
+    <details>
+      <summary>Open the copyable GDD template</summary>
+      <p><button type="button" id="copy-gdd-template" class="btn btn-blue">Copy template</button> <span id="copy-gdd-status" style="font-size:0.9rem;opacity:0.85;"></span></p>
+      <pre id="gdd-template-text" style="white-space:pre-wrap;">GAME DESIGN DOCUMENT
+Working title: [name]
+Tagline: [one line that captures the game]
+Last updated: [date]
+
+1. THE BASICS
+Pitch: [2-3 sentences. What does the player do, and why is it fun?]
+Genre: [for example: roguelike deckbuilder, cozy farming sim]
+Platforms: [PC / Steam, Switch, mobile...]
+Target audience: [who is this for?]
+Inspirations and comparables: [games, films, or books that sparked it]
+
+2. GAMEPLAY
+Core loop: [the repeated cycle, as a chain of verbs]
+Controls: [keyboard, mouse, gamepad mappings for the main actions]
+Player abilities and mechanics: [what the player can do, and the rules]
+Progression and difficulty: [how the player advances and how challenge grows]
+Levels and game modes: [structure, count, and what changes between them]
+
+3. STORY AND WORLD
+Setting: [place, time, atmosphere, rules of the world]
+Story synopsis: [start, central conflict, ending]
+Characters: [protagonist, allies, antagonists]
+Themes: [what the game is about under the surface]
+
+4. ART DIRECTION
+Visual style: [2D pixel art, 3D low-poly, hand-drawn...]
+Colour palette and mood: [dominant colours, references]
+UI and HUD: [what the player sees on screen, menus, flows]
+
+5. AUDIO
+Music style: [genre, energy, references]
+Key sound effects: [the sounds that matter most]
+Voice: [full voice acting, gibberish, text only]
+
+6. TECHNICAL
+Engine and tools: [engine, version control, key plugins]
+Target performance: [frame rate, minimum hardware, resolutions]
+Multiplayer: [none, local co-op, online]
+
+7. SCOPE
+In version 1: [the smallest complete game]
+Explicitly out: [ideas you are cutting, written down so they stay cut]
+
+8. MILESTONES
+Prototype: [date] - core loop playable in greybox
+Vertical slice: [date] - one polished level at final quality
+Alpha: [date] - all features and levels in, playable start to finish
+Beta: [date] - feature-complete, bug fixing and balance
+Release: [date] - launch build submitted to stores
+
+9. OPEN QUESTIONS AND RISKS
+[What you do not know yet, and what could break the plan]</pre>
+    </details>
+    <script is:inline>
+      document.getElementById("copy-gdd-template").addEventListener("click", async function () {
+        var text = document.getElementById("gdd-template-text").textContent;
+        var status = document.getElementById("copy-gdd-status");
+        try {
+          await navigator.clipboard.writeText(text);
+          status.textContent = "Copied.";
+        } catch (e) {
+          status.textContent = "Copy failed. Select the text and copy it manually.";
+        }
+      });
+    </script>
+
+    <h2>Example: a filled-in mini GDD</h2>
+    <p>A short fictional example, so you can see the level of detail a first draft needs. One or two lines per section is enough to start.</p>
+    <details>
+      <summary>Open the example: Lantern Reef (fictional game)</summary>
+      <ul>
+        <li><strong>Pitch:</strong> Lantern Reef is a cozy 2D diving game. You swim a sunken village at night, relight its lanterns one by one, and the light slowly brings the reef back to life.</li>
+        <li><strong>Genre and platforms:</strong> Exploration adventure, PC on Steam first, gamepad supported.</li>
+        <li><strong>Core loop:</strong> Dive, explore a dark street, solve a light puzzle, relight the lantern, return to the boat to upgrade your lamp.</li>
+        <li><strong>Mechanics:</strong> Swim and dash; lamp charge limits how far you can go; light reveals hidden paths and scares off shadow eels.</li>
+        <li><strong>Progression:</strong> 12 lanterns across 4 districts. Each district adds one mechanic: currents, mirrors, moving shadows, a timed tide.</li>
+        <li><strong>Story:</strong> The village sank a generation ago. Relighting lanterns replays short memories of the people who lived there.</li>
+        <li><strong>Art and audio:</strong> Hand-painted 2D, deep blue palette with warm lantern light. Soft piano and water sounds, no voice acting, text memories.</li>
+        <li><strong>Technical:</strong> Godot 4, 60 FPS on integrated graphics, single player.</li>
+        <li><strong>Scope:</strong> In version 1: 4 districts, 12 lanterns, one ending. Out: multiplayer, procedural levels, voice acting.</li>
+        <li><strong>Milestones:</strong> Prototype in 6 weeks (one street, lamp mechanic), vertical slice in 4 months, release target 12 months.</li>
+      </ul>
+    </details>
 
     <h2>Your first draft in one sitting</h2>
     <p>You don't need to fill every section before you start building. Fill them in this order, stop when you run out of answers, and come back after each playtest:</p>
@@ -140,5 +255,6 @@ const base = import.meta.env.BASE_URL;
     <div class="callout callout-warning">
       <strong>⚠️ Reminder:</strong> A GDD is a living document. Update it as your design evolves. An outdated GDD is worse than no GDD.
     </div>
+    <FaqSection items={faqItems} lang="en" />
   </WikiLayout>
 </BaseLayout>

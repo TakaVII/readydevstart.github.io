@@ -15,6 +15,12 @@ Allow: /
 User-agent: ClaudeBot
 Allow: /
 
+User-agent: CCBot
+Allow: /
+
+User-agent: anthropic-ai
+Allow: /
+
 User-agent: Claude-SearchBot
 Allow: /
 

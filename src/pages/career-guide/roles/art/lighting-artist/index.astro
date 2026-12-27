@@ -57,7 +57,7 @@ const sidebarRoles = [
   { name: "Concept Artist", slug: "concept-artist", current: false },
   { name: "Character Artist", slug: "character-artist", current: false },
   { name: "Environment Artist", slug: "environment-artist", current: false },
-  { name: "Graphics Programmer", slug: "graphics-programmer", current: false },
+  { name: "Graphics Programmer", slug: "graphics-programmer", discipline: "programming", current: false },
   { name: "Lighting Artist", slug: "lighting-artist", current: true },
   { name: "Storyboard Artist", slug: "storyboard-artist", current: false },
   { name: "Texture Artist", slug: "texture-artist", current: false },
@@ -78,7 +78,7 @@ const sidebarRoles = [
               <strong style="font-size: 0.9rem; color: var(--color-pink);">{r.name}</strong>
             </div>
           ) : (
-            <a href={`${base}career-guide/roles/art/${r.slug}/`} class="card" style="padding: 0.75rem; margin-bottom: 0.5rem; text-decoration: none; display: block;">
+            <a href={`${base}career-guide/roles/${r.discipline ?? "art"}/${r.slug}/`} class="card" style="padding: 0.75rem; margin-bottom: 0.5rem; text-decoration: none; display: block;">
               <strong style="font-size: 0.9rem;">{r.name}</strong>
             </a>
           )
