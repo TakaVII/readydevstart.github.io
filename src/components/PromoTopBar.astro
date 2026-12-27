@@ -9,7 +9,7 @@ const copy = lang === "es" && topBar?.es ? topBar.es : topBar;
 ---
 {show && topBar && (
   <div class="iga-topbar" data-until={topBar.until}>
-    <p>{copy?.text} <a href={track(topBar.href, topBar.id, "top-bar")} target="_blank" rel="noopener" data-cta={`${topBar.id}-top-bar`}>{copy?.cta} →</a></p>
+    <p>{copy?.text}{' '}<a href={track(topBar.href, topBar.id, "top-bar")} target="_blank" rel="noopener" data-cta={`${topBar.id}-top-bar`}>{copy?.cta} →</a></p>
   </div>
 )}
 <style>
