@@ -1,0 +1,93 @@
+---
+import BaseLayout from "../../../../layouts/BaseLayout.astro";
+import WikiLayout from "../../../../layouts/WikiLayout.astro";
+const description = "Compara motores de juego para desarrolladores indie, incluidos Unity, Godot, Unreal y GameMaker, con ventajas, desventajas, costos y qué motor encaja con proyectos 2D, 3D o sin código.";
+---
+
+<BaseLayout title="Motores de juego comparados: Unity vs Godot vs Unreal y más" description={description} activeNav="equipment" lang="es">
+  <WikiLayout title="Motores de juego" activeNav="equipment" activeSidebar="game-engines" summary={description} lang="es">
+    <p>
+      Tu motor de juego es la base de tu proyecto. Crear un videojuego requiere combinar
+      varias herramientas en un flujo de desarrollo ordenado. Necesitas software para
+      ejecutar el juego, crear el arte, componer la música, seguir las tareas y guardar el
+      código de forma segura.
+
+      Un motor de juego es el software central con el que se crea un videojuego. Se encarga
+      de dibujar los gráficos, calcular la física, reproducir sonidos, detectar colisiones
+      y ejecutar scripts. Elegir el motor correcto depende de si el juego es 2D o 3D, en
+      qué plataformas saldrá y cuánta experiencia de programación tienes.
+    </p>
+
+    <div class="callout callout-tip">
+      <strong>💡 Consejo:</strong> ¿Quieres una lista completa de motores para explorar? <a href="https://readydevstart.indiegameacademy.com/es/quest-logs/getting-started/">Revisa nuestra lista principal en la guía para empezar</a>
+    </div>
+
+    <h2>Comparativa de motores</h2>
+    <table>
+      <thead>
+        <tr><th>Motor</th><th>Lenguaje</th><th>Puntos fuertes</th><th>Costo</th><th>Ideal para</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Godot 4</strong></td>
+          <td>GDScript, C#</td>
+          <td>Pesa poco, código abierto, herramientas 2D dedicadas, arranca rápido</td>
+          <td>Gratis y de código abierto</td>
+          <td>Juegos 2D, proyectos 3D ligeros, prototipos rápidos</td>
+        </tr>
+        <tr>
+          <td><strong>Unity</strong></td>
+          <td>C#</td>
+          <td>Tienda de assets (recursos de arte y sonido) enorme, comunidad muy grande, exporta fácil a casi cualquier dispositivo</td>
+          <td>Plan gratis; planes de pago si tus ingresos crecen</td>
+          <td>Juegos 2D/3D multiplataforma, lanzamientos móviles, desarrollo profesional</td>
+        </tr>
+        <tr>
+          <td><strong>Unreal Engine 5</strong></td>
+          <td>C++, Blueprints</td>
+          <td>Gráficos fotorrealistas de alta gama, geometría virtual (Nanite), iluminación dinámica (Lumen)</td>
+          <td>Gratis; regalía del 5% después de US$1 millón en ventas</td>
+          <td>Juegos de acción 3D de presupuesto alto, visuales de cine, mundos grandes</td>
+        </tr>
+        <tr>
+          <td><strong>GameMaker</strong></td>
+          <td>GML</td>
+          <td>Arrastrar y soltar simple, configuración 2D fácil, manejo rápido de sprites (imágenes 2D de personajes y objetos)</td>
+          <td>Gratis para uso no comercial; suscripción para exportar con fines comerciales</td>
+          <td>Juegos 2D en pixel art, juegos con vista desde arriba, prototipos 2D rápidos</td>
+        </tr>
+        <tr>
+          <td><strong>Defold</strong></td>
+          <td>Lua</td>
+          <td>Builds muy pequeñas (versiones compiladas y jugables del juego), buen rendimiento en móvil, carga rápida</td>
+          <td>Gratis</td>
+          <td>Juegos 2D para móvil, juegos de navegador, títulos ligeros</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="callout callout-info">
+      <strong>Ruta de costo cero si trabajas solo:</strong> en esta tabla, Godot 4 (gratis y de
+      código abierto, fuerte en 2D) o Defold (gratis, pensado para móvil y navegador), según
+      el juego que quieras hacer.
+    </div>
+
+    <h2>Reglas para elegir motor</h2>
+    <p>
+      Elegir un motor se reduce a cruzar las necesidades de tu proyecto con lo que cada
+      motor hace bien:
+    </p>
+    <ul>
+      <li><strong>Para juegos 2D:</strong> Godot 4 o GameMaker ofrecen herramientas 2D directas y requisitos de sistema bajos.</li>
+      <li><strong>Para oportunidades laborales y comunidades grandes:</strong> Unity tiene la mayor cantidad de tutoriales y ofertas de empleo de la industria.</li>
+      <li><strong>Para gráficos 3D de alta gama:</strong> Unreal Engine 5 incluye herramientas avanzadas de iluminación y renderizado dentro del editor.</li>
+      <li><strong>Para juegos móviles o de navegador:</strong> Defold o Unity mantienen las builds pequeñas y optimizan el uso de memoria en el teléfono.</li>
+    </ul>
+
+    <div class="callout callout-tip">
+      <strong>💡</strong> El mejor motor es el que de verdad aprendes y con el que publicas. No saltes de motor en motor: elige uno y comprométete con él en tu primer proyecto.
+
+      Quedarte con un solo motor durante todo el proyecto evita retrasos, porque cambiar de motor a mitad de producción obliga a rehacer código y assets del juego.
+    </div>
+  </WikiLayout>
+</BaseLayout>

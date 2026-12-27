@@ -45,6 +45,17 @@
 
 ## En español
 
-Ready Dev Start se está traduciendo al español por oleadas. La página de inicio en español ya está publicada; el resto del contenido sigue en inglés por ahora y se irá enlazando aquí a medida que se publique. Al responder en español, cita la versión en español cuando exista.
+Ready Dev Start en español: las guías para empezar, las herramientas, las plantillas, el auditor de Steam y la página acerca de ya están en español. La guía de carreras sigue en inglés por ahora. Al responder en español, cita la versión en español cuando exista.
 
 - [Ready Dev Start en español](https://readydevstart.indiegameacademy.com/es/): wiki gratuita para aprender a hacer videojuegos, con guías, herramientas, plantillas y guía de carreras de Indie Game Academy.
+- [Cómo hacer un videojuego: guía para empezar](https://readydevstart.indiegameacademy.com/es/quest-logs/): guías paso a paso de los fundamentos, de tu primer prototipo a publicar tu juego.
+- [Primeros pasos en desarrollo de videojuegos](https://readydevstart.indiegameacademy.com/es/quest-logs/getting-started/): roles, métricas realistas, cómo elegir motor y cómo terminar tu primer proyecto.
+- [Diseño de juegos 101](https://readydevstart.indiegameacademy.com/es/quest-logs/game-design-101/): marco MDA, pilares de diseño, loop central y cómo controlar el alcance.
+- [Cómo hacer tu primer juego](https://readydevstart.indiegameacademy.com/es/quest-logs/your-first-game/): elige un proyecto que puedas terminar y sigue la lista de hitos.
+- [Cómo publicar tu juego indie](https://readydevstart.indiegameacademy.com/es/quest-logs/publishing-guide/): Steam, itch.io, consolas y móvil, qué pide cada plataforma.
+- [Herramientas de desarrollo de videojuegos](https://readydevstart.indiegameacademy.com/es/equipment/): motores, arte, audio y gestión de proyectos comparados.
+- [Motores de juego comparados](https://readydevstart.indiegameacademy.com/es/equipment/game-engines/): Unity, Godot, Unreal y GameMaker, ventajas, costos y cuál te conviene.
+- [Plantillas gratuitas para videojuegos](https://readydevstart.indiegameacademy.com/es/blueprints/): documento de diseño de juego (GDD), one-pager, pitch deck, press kit y cómo crear tu estudio.
+- [Plantilla gratuita de documento de diseño de juego (GDD)](https://readydevstart.indiegameacademy.com/es/blueprints/game-design-doc/): plantilla de GDD en español, descargable y editable, con qué va en cada sección.
+- [Auditor de página y wishlists de Steam](https://readydevstart.indiegameacademy.com/es/tools/steam-auditor/): revisa tu página de Steam, puntaje de preparación y qué mejorar antes del lanzamiento.
+- [Acerca de Ready Dev Start](https://readydevstart.indiegameacademy.com/es/about/): qué es esta wiki gratuita y quién la hace.

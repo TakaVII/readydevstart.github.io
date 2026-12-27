@@ -1,0 +1,290 @@
+---
+import BaseLayout from "../../../../../layouts/BaseLayout.astro";
+import WikiLayout from "../../../../../layouts/WikiLayout.astro";
+---
+
+<BaseLayout title="Planificar un juego indie: herramientas, hitos y scope | Ready Dev Start" description="Cómo planifican un juego los equipos indie: HacknPlan y Codecks comparados con Trello, GitHub Projects y Jira, límites de planes gratis revisados en diciembre de 2026, plantillas de hitos, control del alcance y listas para copiar y pegar." activeNav="equipment" lang="es">
+  <WikiLayout title="Planificación" activeNav="equipment" activeSidebar="planning" lang="es">
+    <p>
+      La mayoría de los juegos indie que mueren en producción se planificaron con una lista
+      de funciones y una esperanza. Planificar es el trabajo que convierte "estamos haciendo
+      un roguelike" en builds con fecha (versiones compiladas y jugables del juego) y un
+      alcance (scope, el tamaño del proyecto) que tu equipo sí puede terminar.
+      Esta página cubre las herramientas que usan los equipos indie, qué permiten de verdad
+      sus planes gratis y los hábitos de planificación que importan más que la herramienta.
+      Los precios y los límites de los planes gratis se revisaron en diciembre de 2026. Los
+      proveedores cambian sus planes seguido, así que confirma en la página de precios antes
+      de comprometer a un equipo con una herramienta.
+    </p>
+
+    <h2>Empieza por el plan, luego elige la herramienta</h2>
+    <p>
+      Un tablero de tareas no arregla un juego sin definir. Antes de abrir cualquier
+      herramienta, escribe un one-pager (el resumen del juego en una página): el pitch
+      (presentación corta para convencer) en dos frases, tres pilares de diseño, el
+      bucle central, las plataformas y una lista explícita de lo que el juego no tendrá. Esa
+      última lista hace más trabajo que cualquier otra línea de la página. Cuando aparece una
+      idea nueva a mitad de producción, el one-pager es como decides si pertenece a este
+      juego o al siguiente.
+    </p>
+    <p>
+      A partir de ahí, la secuencia que funciona para equipos pequeños es consistente:
+      prototipo para probar que el bucle central es divertido, vertical slice (una versión
+      corta del juego con la calidad final) para probar que puedes crearlo con esa calidad y
+      medir cuánto tarda el contenido, y luego hitos con criterios para dar cada uno por
+      cerrado. Alfa suele significar funciones completas y beta contenido
+      completo, pero cada estudio los define distinto. Escribe tus propias definiciones donde
+      todo el equipo pueda verlas.
+    </p>
+
+    <h2>Herramientas creadas para desarrollo de videojuegos</h2>
+    <p>
+      Dos herramientas establecidas están pensadas para cómo se hacen los juegos. Ambas
+      seguían publicando actualizaciones a finales de 2026.
+    </p>
+    <div class="table-wrapper">
+    <table>
+      <thead>
+        <tr><th>Herramienta</th><th>Está pensada alrededor de</th><th>Plan gratis</th><th>Planes de pago</th><th>Ten en cuenta</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong><a href="https://www.hacknplan.com/pricing">HacknPlan</a></strong></td>
+          <td>Un documento de diseño de juego vivo, conectado a tareas por disciplina, con hitos y estimaciones</td>
+          <td>Personal: proyectos y usuarios ilimitados, 500 MB de almacenamiento, 5 MB por archivo. Sin dependencias, Gantt ni exportación</td>
+          <td>Plus, unos €5,8/mes para un usuario. Studio, unos €7,5 por usuario/mes con pago anual, más IVA (impuesto europeo; en inglés, VAT)</td>
+          <td>El almacenamiento gratis se llena rápido con archivos de arte. Una reescritura v2 se está publicando por módulos, así que algunas funciones están en transición</td>
+        </tr>
+        <tr>
+          <td><strong><a href="https://www.codecks.io/pricing/">Codecks</a></strong></td>
+          <td>Tarjetas que avanzan por las etapas del flujo de assets (recursos de arte y sonido), más un bot de Discord que convierte reportes de errores de jugadores en tarjetas</td>
+          <td>5 usuarios, 3 proyectos, 1 GB. Fechas de entrega, dependencias y registro de tiempo quedan fuera</td>
+          <td>Plus, unos €6 por usuario/mes con pago anual. Pro, unos €9, que desbloquea dependencias y fechas de entrega</td>
+          <td>Su vocabulario (decks, hand, runs) toma una semana en aprenderse. Cosas básicas como las fechas de entrega están detrás del plan Pro</td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+    <div class="callout callout-tip">
+      <strong>Estudiantes:</strong> Codecks ofrece su plan Pro gratis a estudiantes y docentes
+      verificados, y HacknPlan anuncia precios para educación. Si estás en un curso o das
+      clases, pregunta antes de pagar.
+    </div>
+    <p>
+      Elige HacknPlan si tu documento de diseño guía el trabajo. Elige Codecks si lo guían los
+      assets avanzando por las etapas del flujo y los comentarios de la comunidad. Cualquiera
+      de las dos supera a forzar una herramienta genérica a fingir que entiende la producción
+      de juegos, al menos hasta que el tamaño del equipo o un publisher (empresa que publica juegos) exija un sistema más
+      pesado.
+    </p>
+
+    <h2>Herramientas genéricas que igual funcionan</h2>
+    <div class="table-wrapper">
+    <table>
+      <thead>
+        <tr><th>Herramienta</th><th>Buena para</th><th>La realidad del plan gratis</th><th>Debilidad para videojuegos</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>Trello</strong></td><td>El tablero compartido más simple. Los tableros públicos funcionan bien para novedades de crowdfunding</td><td>10 colaboradores, 10 tableros, tarjetas ilimitadas</td><td>Sin dependencias ni hitos nativos. Los tableros se multiplican si nadie los poda</td></tr>
+        <tr><td><strong>GitHub Projects</strong></td><td>Equipos centrados en código. Los issues (tareas y errores reportados) y los pull requests (propuestas de cambios de código para revisar antes de integrarlos) se convierten en el tablero y la hoja de ruta (el plan del proyecto por etapas)</td><td>Incluido en GitHub Free, repositorios privados incluidos</td><td>Artistas y colaboradores de audio tienen una experiencia pobre. Débil para revisar assets</td></tr>
+        <tr><td><strong>Jira</strong></td><td>Seguimiento de errores, sprints, permisos. Los publishers ya lo conocen</td><td>10 usuarios, 2 GB</td><td>Necesita una persona que lo configure. Pesado para artistas y diseñadores. Excesivo si trabajas solo</td></tr>
+        <tr><td><strong>ClickUp</strong></td><td>Tareas, documentos y muchas vistas en un solo lugar</td><td>Miembros y tareas ilimitados, pero 60 MB de almacenamiento en total</td><td>El límite de almacenamiento llega rápido en un proyecto con mucho arte. La configuración puede comerse una semana</td></tr>
+        <tr><td><strong>Notion</strong></td><td>Documentos y bases de datos juntos: GDD, notas, listas de contenido</td><td>En la práctica es un plan para una persona, con límites pequeños de archivos</td><td>Un tablero de tareas débil. Es fácil crear un espacio que nadie mantiene</td></tr>
+        <tr><td><strong>Asana / Monday</strong></td><td>Tableros limpios para equipos mixtos, técnicos y no técnicos</td><td>2 usuarios en el plan gratis</td><td>El plan gratis termina en dos personas. El precio por usuario se suma entre 6 y 15 personas</td></tr>
+        <tr><td><strong>Linear</strong></td><td>Seguimiento rápido de issues para equipos de ingeniería</td><td>Miembros ilimitados, con tope de 250 issues</td><td>Un backlog real (la lista de tareas pendientes) más los errores agota el tope. Trátalo como herramienta de pago</td></tr>
+        <tr><td><strong>Milanote</strong></td><td>Moodboards, dirección de arte, tableros visuales de pitch</td><td>100 tarjetas y 10 subidas en total</td><td>Es un tablero de referencias, no de tareas. Un tablero con mucho arte puede agotar el límite gratis</td></tr>
+        <tr><td><strong>Hojas de cálculo</strong></td><td>Hoja de ruta, presupuesto, listas de assets y contenido, datos de balance</td><td>Gratis</td><td>Sin estado en vivo ni responsables. Combina una hoja para la ruta con un tablero para el trabajo diario</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p>
+      Una advertencia sobre artículos comparativos viejos: muchos todavía afirman que Asana
+      te da 15 usuarios gratis o que Monday no tiene plan gratis. Ambas cosas cambiaron.
+      Revisa la fecha de cualquier afirmación de precios que leas, incluida esta página.
+    </p>
+
+    <h2>Qué configurar según el tamaño del equipo</h2>
+    <h3>Solo</h3>
+    <p>
+      Ruta de costo cero si trabajas solo: one-pager en un documento, un tablero gratis que
+      de verdad abras todos los días (HacknPlan Personal, Trello o GitHub Projects) y una hoja
+      de cálculo gratis para la ruta y el presupuesto. Usa columnas kanban y una revisión
+      semanal de 30 minutos contigo mismo.
+      Tu hito es una build jugable, no un porcentaje. Los sprints falsos no ayudan a nadie
+      cuando el equipo es una persona con un trabajo de día.
+    </p>
+    <h3>De dos a cinco personas</h3>
+    <p>
+      Un solo tablero compartido. Codecks gratis cubre cinco usuarios e incorpora los
+      comentarios de Discord. HacknPlan Personal permite usuarios ilimitados y mantiene el
+      documento de diseño pegado a las tareas. Agrega un espacio de documentos compartido y
+      una hoja de ruta en hoja de cálculo. Trabaja en sprints de una o dos semanas, o kanban
+      con una sesión semanal de planificación. Acuerda qué significa "terminado" (Definition
+      of Done) en cada disciplina antes del primer hito, y convierte el vertical slice en un
+      hito con fecha y criterios para darlo por cerrado.
+    </p>
+    <h3>De seis a quince personas</h3>
+    <p>
+      Presupuesta un plan de pago. Las dependencias, las fechas de entrega y la planificación de
+      capacidad están detrás de planes de pago en ambas herramientas de videojuegos, y a este
+      tamaño las necesitas: HacknPlan Studio, Codecks Pro, o Jira si dominan la ingeniería y
+      el volumen de errores y alguien se encarga de configurarlo. Agrega un rol de productor,
+      aunque sea a tiempo parcial, líderes por disciplina, un registro de riesgos y una
+      revisión de dependencias. Herramientas de producción como Kitsu o ftrack solo justifican
+      su costo de configuración cuando el flujo de arte es el cuello de botella.
+    </p>
+
+    <h2>Hitos con criterios para darlos por cerrados</h2>
+    <p>
+      Un hito es una fecha, una build jugable y una lista que otra persona puede verificar.
+      "Alfa en marzo" es un deseo. "Build alfa el 15 de marzo: todos los sistemas centrales
+      dentro, arte provisional permitido, las partidas guardadas funcionan, corre a 60 fps en
+      la computadora donde correrá el juego" es un hito.
+    </p>
+    <pre><code>Hito: Vertical slice
+Fecha: 2027-03-15
+Build: Un nivel, arte, código, audio e interfaz con calidad final
+Criterios para dar el hito por cerrado:
+- [ ] Un jugador nuevo termina el nivel sin ayuda de los devs
+- [ ] Corre a la tasa de cuadros buscada en la computadora donde correrá el juego
+- [ ] Guardar/cargar funciona entre sesiones
+- [ ] Medimos las horas por sala/enemigo/objeto terminado
+Responsable: Productor
+Recortes si hay retraso: segundo tipo de enemigo, modo foto
+Riesgos: diversión del combate sin probar, flujo de audio sin probar</code></pre>
+    <p>
+      El vertical slice tiene un segundo trabajo: mide tu ritmo de producción. Si una sala
+      terminada tomó tres semanas, un juego de doce salas no es un proyecto de tres meses.
+      Vuelve a estimar todo el cronograma desde esa medición antes de comprometerte con una
+      fecha de lanzamiento.
+    </p>
+
+    <h2>Control del alcance (scope)</h2>
+    <p>
+      El scope creep (cuando el alcance crece sin control) es la forma mejor documentada en
+      que fracasan los proyectos indie. En un estudio de 20 postmortems (análisis posteriores
+      al lanzamiento) de juegos, el 75% reportó un alcance poco realista o crecimiento
+      de funciones y el 70% terminó recortando funciones. Ese estudio es de 2008 y solo cubre
+      juegos terminados, así que tómalo como una señal de dirección. Un análisis más grande
+      de 200 postmortems de 1997 a 2019 encontró problemas de gestión y producción repetidos
+      durante dos décadas, con causas raíz sobre todo de personas y procesos, no de
+      tecnología.
+    </p>
+    <p>Tres hábitos mantienen el alcance honesto:</p>
+    <ul>
+      <li><strong>MoSCoW contra una fecha.</strong> Es un método para ordenar qué entra y qué no según su prioridad: debe estar, debería estar, podría estar y no esta vez (Must, Should, Could, Won't). La lista de "no esta vez" se escribe, no se da por entendida.</li>
+      <li><strong>Función nueva significa un intercambio.</strong> Algo sale de la lista, o la fecha se mueve. Elige una opción a la vista de todos.</li>
+      <li><strong>Congela las funciones en alfa.</strong> Después de completar las funciones, las ideas nuevas van a una lista de espera para actualizaciones o la secuela.</li>
+    </ul>
+    <p>
+      Las estimaciones merecen la misma sospecha. Las estimaciones tempranas en trabajo
+      creativo pueden fallar por un factor de cuatro en cualquier dirección. Divide el
+      trabajo en tareas de uno o dos días, estima la integración, QA (las pruebas para encontrar errores) y el pulido como líneas
+      propias, deja un margen explícito fuera de las tareas y planifica desde la velocidad
+      medida cuando tengas algunas semanas de datos. Multiplicar cada estimación por dos es
+      consejo popular. A veces te salva. Sigue siendo una adivinanza.
+    </p>
+
+    <h2>Sprints, kanban, o ambos</h2>
+    <p>
+      Los sprints dan un compromiso y un ritmo de revisión, lo que ayuda cuando un hito o una
+      fecha de publisher es fija. Kanban da flujo continuo con límites de trabajo en curso, lo
+      que encaja con flujos de arte, corrección de errores y actualizaciones en vivo. Muchos
+      equipos pequeños usan ambos: ingeniería y diseño en sprints, arte y QA en flujo kanban,
+      y los hitos como puertas sobre todo el conjunto. El modo de fracaso a evitar es trabajo
+      que empieza en todas partes y no termina en ninguna. Limita cuánto puede estar en la
+      columna En curso, y termina cosas antes de empezar nuevas. En la variante de arte de
+      abajo, blockout es la primera versión con formas simples, antes del arte final.
+    </p>
+    <pre><code>Columnas del tablero
+Backlog -> Listo -> En curso (máx. 2 por persona) -> En revisión / QA -> Terminado
+Bloqueado es una marca en la tarjeta, con el motivo escrito en ella.
+
+Variante para el flujo de arte
+Concepto -> Blockout -> Final -> Importado -> Revisión en el motor -> Terminado</code></pre>
+
+    <h2>Tarjetas de tarea que la gente sí puede terminar</h2>
+    <pre><code>Título: El jugador puede hacer doble salto tras desbloquear las botas
+Disciplina: Código
+Hito: Vertical slice
+Responsable: Ana
+Estimación: 1,5 días
+Bloqueado por: Recoger el objeto botas (#142)
+Terminado significa:
+- [ ] Funciona en la build compartida, no solo en el editor
+- [ ] Animación y sonido conectados, aunque sean provisionales
+- [ ] Probado por alguien que no escribió el código
+Enlaces: nota de diseño, video de referencia, número de build</code></pre>
+    <p>
+      Qué significa "terminado" cambia por disciplina. El código está integrado, en la build
+      compartida y jugado. El arte está exportado, bien nombrado, importado y visto en el
+      motor. El audio suena bien dentro del juego, no solo aislado, y está en el canal de
+      mezcla que le corresponde. La corrección de un error
+      la verifica una segunda persona. Escribe esto una vez y pégalo en tu plantilla de
+      tarjetas.
+    </p>
+
+    <h2>Lista de la primera semana</h2>
+    <ul>
+      <li>One-pager escrito, lista de "no esta vez" incluida</li>
+      <li>De tres a cinco hitos con fechas y criterios para darlos por cerrados</li>
+      <li>Un tablero, plantilla de tarjeta y qué significa "terminado" acordados</li>
+      <li>Ritmo de builds jugables definido, semanal como mínimo</li>
+      <li>Reunión semanal agendada: demo de la build, estado de hitos, tres riesgos principales, intercambios de scope, próximo compromiso</li>
+      <li>Registro de riesgos empezado: scope, persona clave, tecnología desconocida, certificación de plataforma, dinero disponible, audiencia</li>
+      <li>Un enlace que responde "dónde viven los documentos"</li>
+    </ul>
+
+    <h2>Planificación del lanzamiento y el post-lanzamiento</h2>
+    <p>
+      Planifica desde la fecha de lanzamiento hacia el presente. Las páginas de tienda, la revisión de builds
+      y la certificación de plataformas toman tiempo de calendario que no puedes comprimir al
+      final, y la certificación de consolas tarda más que la revisión de tiendas de PC. Revisa
+      los tiempos actuales en la documentación para desarrolladores de tu plataforma cuando
+      fijes la fecha, y deja espacio para una build rechazada. Planifica las primeras dos
+      semanas después del lanzamiento antes de publicar: quién vigila reseñas y reportes de
+      errores, qué tan rápido puede salir una corrección urgente y qué arreglos esperan al
+      primer parche. Luego haz un postmortem mientras el equipo todavía recuerda lo que pasó.
+    </p>
+    <p>
+      Cuando la página de tienda misma se convierte en el proyecto, nuestro
+      <a href="../../../tools/steam-auditor/">Auditor de página y wishlist de Steam</a>
+      puntúa qué tan completa está comparada con juegos similares. Para el lado del diseño,
+      empieza con la <a href="../../../blueprints/one-pager/">plantilla de one-pager</a> y
+      la <a href="../../../blueprints/game-design-doc/">plantilla de documento de diseño de juego</a>.
+    </p>
+
+    <h2>Preguntas frecuentes</h2>
+    <h3>¿Cuál es la mejor herramienta gratis de gestión de proyectos para un equipo indie?</h3>
+    <p>
+      Para cinco personas o menos, Codecks gratis o HacknPlan Personal. Codecks tiene tope de
+      5 usuarios y 3 proyectos y excluye las fechas de entrega. HacknPlan permite usuarios
+      ilimitados con 500 MB de almacenamiento. Trello gratis cubre 10 colaboradores si quieres
+      el tablero más simple, y GitHub Projects no cuesta nada si tu equipo ya trabaja en GitHub.
+    </p>
+    <h3>¿HacknPlan o Codecks?</h3>
+    <p>
+      HacknPlan si el documento de diseño guía la producción y quieres tareas conectadas a
+      elementos de diseño por disciplina. Codecks si la guían los assets avanzando por las
+      etapas del flujo y los comentarios de jugadores en Discord. Ambas ponen las dependencias
+      en planes de pago, así que un equipo que las necesite debería comparar el precio de
+      HacknPlan Studio contra Codecks Pro.
+    </p>
+    <h3>¿Necesito sprints?</h3>
+    <p>
+      Solo o a tiempo parcial, probablemente no. Kanban con una revisión semanal e hitos
+      jugables con fecha te da la misma honestidad con menos ceremonia. Los sprints valen la
+      pena cuando varias disciplinas deben entregar trabajo juntas contra una fecha fija.
+    </p>
+    <h3>¿Cómo detengo el scope creep?</h3>
+    <p>
+      Escribe la lista de "no esta vez" antes de producir, aplica MoSCoW contra una fecha
+      real, exige un intercambio por cada función agregada y congela las funciones en alfa.
+      Decide tu orden de recortes por adelantado, mientras recortar todavía es un ejercicio de
+      planificación y no una emergencia.
+    </p>
+  </WikiLayout>
+  <style>
+    .table-wrapper table { min-width: 620px; }
+  </style>
+</BaseLayout>

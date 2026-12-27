@@ -1,0 +1,145 @@
+---
+import BaseLayout from "../../../../layouts/BaseLayout.astro";
+import WikiLayout from "../../../../layouts/WikiLayout.astro";
+import FileDownload from "../../../../components/FileDownload.astro";
+const base = import.meta.env.BASE_URL;
+---
+
+<BaseLayout title="Plantilla gratuita de documento de diseño de juego (GDD): PDF y Google Docs" description="Descarga gratis una plantilla de GDD (PDF o Google Doc editable), con un orden para completar tu primer borrador, qué va en cada sección y una tabla de hitos que puedes copiar." activeNav="blueprints" lang="es">
+  <WikiLayout title="Documento de diseño de juego (GDD)" activeNav="blueprints" activeSidebar="game-design-doc" lang="es">
+    <div class="callout callout-info">
+      <strong>📝 Plantilla:</strong> Un documento vivo que recoge la visión de tu juego, sus mecánicas y tu plan de producción. Completa cada sección a medida que tu diseño evoluciona.
+    </div>
+
+    <h2>Descarga la plantilla</h2>
+    <p>Disponible en PDF y como documento editable en Google Docs.</p>
+    <FileDownload
+      name="Plantilla de GDD (PDF)"
+      href="/assets/plantilla-gdd-indie-game-academy.pdf"
+      type="PDF"
+      description="Descarga la plantilla completa del documento de diseño de juego en PDF."
+    />
+    <FileDownload
+      name="Plantilla de GDD (Google Docs)"
+      href="https://docs.google.com/document/d/1CEvKpoWu6OwQQOa269Mt478CDgiRIYff/edit?usp=sharing&rtpof=true&sd=true"
+      type="Google Drive"
+      description="Abre una copia editable de la plantilla de GDD en Google Docs."
+    />
+
+    <h2>Tu primer borrador en una sentada</h2>
+    <p>No necesitas completar todas las secciones antes de empezar a construir. Complétalas en este orden, detente cuando te quedes sin respuestas y vuelve después de cada prueba de juego:</p>
+    <ol>
+      <li><strong>Elevator pitch, el resumen de 2 o 3 frases (10 minutos):</strong> dos o tres frases sobre qué hace el jugador y por qué es divertido. Si todavía no puedes escribir esto, escribe primero un <a href={`${base}es/blueprints/one-pager/`}>one-pager</a>.</li>
+      <li><strong>Bucle principal o core loop (10 minutos):</strong> la acción que el jugador repite, como una cadena de cuatro o cinco verbos.</li>
+      <li><strong>Línea de alcance o scope (5 minutos):</strong> qué entra en la versión 1 y qué queda fuera de forma explícita. Esta frase salva más proyectos que cualquier otra sección.</li>
+      <li><strong>Hitos (5 minutos):</strong> ponle fecha a Prototipo y Vertical Slice (una porción pequeña del juego con calidad final, que muestra cómo se verá y jugará el resto) en la tabla de abajo.</li>
+      <li><strong>Todo lo demás:</strong> la historia, el arte, el audio y la parte técnica crecen a medida que el prototipo te dice qué es el juego.</li>
+    </ol>
+
+    <div class="callout callout-info">
+      <strong>¿Nuevo con los GDD?</strong> Lee la <a href="https://indiegameacademy.com/free-game-design-document-template-how-to-guide/?utm_source=readydevstart&utm_medium=referral&utm_campaign=gdd&utm_content=blueprint-intro" data-cta="gdd-guide">guía completa de documentos de diseño de juego</a> en Indie Game Academy (en inglés): qué es un GDD, por qué los equipos usan uno y cómo encaja el one-pager. Esta página es la plantilla y una lista para completarla.
+    </div>
+
+    <h2>Qué va en cada sección</h2>
+
+    <h3>1. Lo básico / Elevator pitch</h3>
+    <ul>
+      <li><strong>Título y eslogan (tagline):</strong> El título provisional de tu juego y un eslogan atractivo que capture su onda.</li>
+      <li><strong>Pitch rápido:</strong> Un resumen general de 2 a 3 frases. ¿Cuál es el gancho principal? ¿Qué lo hace único?</li>
+      <li><strong>Género:</strong> Indica el género (por ejemplo, roguelike de cartas o deckbuilder, simulador de granja cozy, juego de plataformas de precisión).</li>
+      <li><strong>Público objetivo:</strong> Define a tu jugador ideal (por ejemplo, fans de la acción rápida, jugadores casuales de puzles).</li>
+      <li><strong>Plataformas:</strong> ¿Dónde van a jugar tu juego? (PC / Steam, Nintendo Switch, celular, consolas).</li>
+      <li><strong>Inspiraciones y comparables:</strong> Juegos, películas o libros que dieron origen al concepto (por ejemplo, <em>Hades</em> combinado con <em>Stardew Valley</em>).</li>
+    </ul>
+
+    <h3>2. Gameplay y mecánicas principales</h3>
+    <ul>
+      <li><strong>Core loop:</strong> El ciclo principal de acción que se repite (por ejemplo, Explorar el nivel ➔ Recoger recursos ➔ Mejorar el equipo ➔ Derrotar al jefe).</li>
+      <li><strong>Controles y esquema de entrada:</strong> Teclas asignadas y configuración del control para las acciones principales.</li>
+      <li><strong>Habilidades y mecánicas del jugador:</strong> Detalle de movimientos, ataques, mecánicas de creación de objetos o reglas de interacción del jugador.</li>
+      <li><strong>Progresión y curva de dificultad:</strong> Cómo avanza el jugador con el tiempo (sistemas de niveles, árboles de habilidades, desbloqueo de zonas).</li>
+      <li><strong>Niveles / Modos de juego:</strong> Resumen de modos de juego, peligros del entorno y reglas de progresión entre niveles.</li>
+    </ul>
+
+    <h3>3. Historia y mundo (narrativa)</h3>
+    <ul>
+      <li><strong>Ambientación y construcción del mundo:</strong> La atmósfera, la época, el lore (el trasfondo del mundo) y las reglas físicas de tu mundo de juego.</li>
+      <li><strong>Sinopsis de la historia:</strong> Un resumen corto de la historia, su conflicto central y cómo termina.</li>
+      <li><strong>Personajes:</strong> Perfiles del protagonista, aliados importantes, antagonistas y comerciantes (personajes no jugables, o NPC: los que no controla el jugador).</li>
+      <li><strong>Temas centrales:</strong> Temas emocionales o narrativos de fondo (por ejemplo, supervivencia, identidad, amistad).</li>
+    </ul>
+
+    <h3>4. Cómo se ve y se siente (dirección visual y arte)</h3>
+    <ul>
+      <li><strong>Estilo visual:</strong> Decisiones de estética de arte (pixel art 2D, 3D low-poly, dibujado a mano, estilizado, fotorrealista).</li>
+      <li><strong>Paleta de colores y ambiente:</strong> Combinaciones de colores dominantes y referencias visuales de ambiente.</li>
+      <li><strong>Arte de entornos y personajes:</strong> Referencias visuales, bocetos conceptuales o enlaces a moodboards (tableros de referencias visuales) para modelos de personajes y biomas de niveles.</li>
+      <li><strong>Interfaz de usuario (UI / UX):</strong> Diseño del HUD (la interfaz en pantalla: barras de vida, pantallas de inventario) y flujos de navegación de menús.</li>
+    </ul>
+
+    <h3>5. Audio y diseño de sonido</h3>
+    <ul>
+      <li><strong>Estilo de música:</strong> Género musical y niveles de energía que buscas (chiptune, sintetizador ambiental, orquestal, lofi).</li>
+      <li><strong>Efectos de sonido clave (SFX):</strong> Efectos de sonido prioritarios (sonidos de impacto, clics de menú, ambiente del entorno).</li>
+      <li><strong>Actuación de voz / Audio de diálogos:</strong> Voces completas, sonidos sin sentido o gruñidos (por ejemplo, estilo <em>Animal Crossing</em>) o sonidos cortos que suenan al aparecer el texto.</li>
+    </ul>
+
+    <h3>6. Especificaciones técnicas y herramientas</h3>
+    <ul>
+      <li><strong>Motor de juego:</strong> Unity, Godot, Unreal Engine, GameMaker o un motor propio.</li>
+      <li><strong>Rendimiento / Especificaciones objetivo:</strong> Tasa de cuadros objetivo (60 FPS), requisitos mínimos de hardware y resoluciones de pantalla.</li>
+      <li><strong>Red y multijugador:</strong> Un jugador, cooperativo local para dos jugadores en la misma pantalla o infraestructura multijugador en línea.</li>
+      <li><strong>Complementos / Herramientas de terceros:</strong> Middleware (software de terceros que se integra a tu motor, por ejemplo para audio o red), control de versiones (Git / GitHub / Perforce) y paquetes de analítica.</li>
+    </ul>
+
+    <h3>7. Producción y calendario de hitos</h3>
+    <table>
+      <thead>
+        <tr>
+          <th>Etapa del hito</th>
+          <th>Fecha objetivo</th>
+          <th>Entregables principales</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Prototipo</strong></td>
+          <td>[Fecha]</td>
+          <td>Entorno greybox (sin arte final) con el core loop y controles básicos funcionando.</td>
+        </tr>
+        <tr>
+          <td><strong>Vertical Slice</strong></td>
+          <td>[Fecha]</td>
+          <td>Un nivel totalmente pulido, con arte, sonido e interfaz finales y la sensación de gameplay buscada.</td>
+        </tr>
+        <tr>
+          <td><strong>Versión alfa</strong></td>
+          <td>[Fecha]</td>
+          <td>Todas las características y niveles implementados; jugable de principio a fin.</td>
+        </tr>
+        <tr>
+          <td><strong>Versión beta</strong></td>
+          <td>[Fecha]</td>
+          <td>Versión completa en características, enfocada en corregir errores, balance y pruebas de juego.</td>
+        </tr>
+        <tr>
+          <td><strong>Lanzamiento gold (versión final lista para enviar)</strong></td>
+          <td>[Fecha]</td>
+          <td>Versión lista para lanzar, enviada a Steam, consolas o tiendas.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>Consejos para escribir un GDD efectivo</h2>
+    <ul>
+      <li><strong>Claro y simple:</strong> Usa lenguaje sencillo y accesible, no jerga corporativa densa.</li>
+      <li><strong>Escribe desde la perspectiva del jugador:</strong> Describe las acciones según lo que el jugador ve, siente y hace en los primeros 5 minutos.</li>
+      <li><strong>Enfócate en lo que importa:</strong> No dediques 20 páginas a detallar el lore de un juego que todavía no tiene su core loop funcionando.</li>
+      <li><strong>Usa elementos visuales:</strong> Inserta arte conceptual, moodboards, diagramas y wireframes (esquemas de pantalla) para ilustrar tus puntos.</li>
+    </ul>
+
+    <div class="callout callout-warning">
+      <strong>⚠️ Recuerda:</strong> Un GDD es un documento vivo. Actualízalo a medida que tu diseño evoluciona. Un GDD desactualizado es peor que no tener GDD.
+    </div>
+  </WikiLayout>
+</BaseLayout>

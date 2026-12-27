@@ -1,0 +1,44 @@
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import WikiLayout from "../../../layouts/WikiLayout.astro";
+const base = import.meta.env.BASE_URL;
+const description = "Guía gratuita paso a paso para principiantes en desarrollo de videojuegos: entiende la industria, aprende los fundamentos del diseño de juegos, crea tu primer juego y publícalo.";
+---
+
+<BaseLayout title="Cómo hacer un videojuego: guía para principiantes" description={description} activeNav="quest-logs" lang="es">
+  <WikiLayout title="Quest Logs: cómo hacer un videojuego desde cero" activeNav="quest-logs" summary={description} lang="es">
+    <div class="callout callout-info">
+      <strong>🗺️ Del concepto al lanzamiento:</strong> Hacer un juego mezcla historia, arte, música, lógica y resolución de problemas en algo que se puede jugar.
+    </div>
+
+    <p>
+      Cuatro pasos: primeros pasos, fundamentos del diseño de juegos, crear tu primer juego y publicarlo.
+    </p>
+
+    <div class="card-grid">
+      <a href={`${base}es/quest-logs/getting-started/`} class="card" style="text-decoration:none;">
+        <div class="card-icon">🚀</div>
+        <h2 class="card-heading">1. Primeros pasos</h2>
+        <p>Cuáles son los roles, cómo se ve el éxito real en los juegos indie (independientes) y cómo elegir un motor.</p>
+      </a>
+
+      <a href={`${base}es/quest-logs/game-design-101/`} class="card" style="text-decoration:none;">
+        <div class="card-icon">🧩</div>
+        <h2 class="card-heading">2. Diseño de juegos 101</h2>
+        <p>El marco MDA, los pilares de diseño, el bucle principal y cómo evitar que el alcance del proyecto se coma tu juego.</p>
+      </a>
+
+      <a href={`${base}es/quest-logs/your-first-game/`} class="card" style="text-decoration:none;">
+        <div class="card-icon">🕹️</div>
+        <h2 class="card-heading">3. Tu primer juego</h2>
+        <p>Elige un primer proyecto que puedas terminar, sigue la lista de hitos y evita las trampas más comunes.</p>
+      </a>
+
+      <a href={`${base}es/quest-logs/publishing-guide/`} class="card" style="text-decoration:none;">
+        <div class="card-icon">📦</div>
+        <h2 class="card-heading">4. Guía para publicar</h2>
+        <p>Compara las tiendas, revisa la lista previa al lanzamiento y supera el día de salida.</p>
+      </a>
+    </div>
+  </WikiLayout>
+</BaseLayout>

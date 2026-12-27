@@ -1,0 +1,69 @@
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import WikiLayout from "../../../layouts/WikiLayout.astro";
+const base = import.meta.env.BASE_URL;
+const description = "Herramientas de desarrollo de videojuegos para devs indie, por categoría: crear (motores, arte, audio), gestionar (gestión de proyectos y planificación) y lanzar (auditor de página de Steam y marketing).";
+---
+
+<BaseLayout title="Herramientas de desarrollo de videojuegos para devs indie" description={description} activeNav="equipment" lang="es">
+  <WikiLayout title="Herramientas" activeNav="equipment" summary={description} lang="es">
+    <p>
+      Todo aventurero necesita el equipo correcto. Las herramientas están agrupadas por el
+      trabajo que hacen: crear el juego, gestionar el proyecto y luego lanzarlo.
+    </p>
+
+    <div class="callout callout-info">
+      <strong>¿Trabajas solo y tu presupuesto es cero?</strong> Las opciones gratis de estas
+      páginas alcanzan para empezar: Godot 4 o Defold como motor, Pixelorama o Krita para el
+      arte 2D (y Blender si haces 3D), LMMS y Audacity para el audio, y Git + GitHub para
+      guardar versiones y seguir tareas.
+    </div>
+
+    <h2>Crear</h2>
+    <div class="card-grid">
+      <a href={`${base}es/equipment/game-engines/`} class="card" style="text-decoration:none;">
+        <div class="card-icon">⚙️</div>
+        <h2 class="card-heading">Motores de juego</h2>
+        <p>Unity, Godot, Unreal y más: ventajas, desventajas, costo y cuál encaja con tu juego.</p>
+      </a>
+      <a href={`${base}es/equipment/art-tools/`} class="card" style="text-decoration:none;">
+        <div class="card-icon">🎨</div>
+        <h2 class="card-heading">Herramientas de arte y diseño</h2>
+        <p>Editores de sprites (imágenes 2D de personajes y objetos), modelado 3D, animación y herramientas de pixel art.</p>
+      </a>
+      <a href={`${base}es/equipment/audio-tools/`} class="card" style="text-decoration:none;">
+        <div class="card-icon">🎵</div>
+        <h2 class="card-heading">Herramientas de audio</h2>
+        <p>DAW (programas para componer y editar música), herramientas de efectos de sonido y software para componer música de videojuegos.</p>
+      </a>
+    </div>
+
+    <h2>Gestionar</h2>
+    <div class="card-grid">
+      <a href={`${base}es/equipment/project-management/`} class="card" style="text-decoration:none;">
+        <div class="card-icon">📋</div>
+        <h2 class="card-heading">Gestión de proyectos</h2>
+        <p>Seguimiento de tareas, control de versiones y herramientas para trabajar en equipo.</p>
+      </a>
+      <a href={`${base}es/equipment/project-management/planning/`} class="card" style="text-decoration:none;">
+        <div class="card-icon">🗓️</div>
+        <h2 class="card-heading">Planificación</h2>
+        <p>Hojas de ruta (el plan del proyecto por etapas), hitos, alcance (scope, el tamaño del proyecto) y cronograma para equipos indie, con herramientas comparadas y plantillas para copiar y pegar.</p>
+      </a>
+    </div>
+
+    <h2>Lanzamiento y marketing</h2>
+    <div class="card-grid">
+      <a href={`${base}es/tools/steam-auditor/`} class="card" style="text-decoration:none;">
+        <div class="card-icon">🔍</div>
+        <h2 class="card-heading">Auditor de página y wishlist (lista de deseos) de Steam</h2>
+        <p>Nuestra herramienta gratuita: puntaje de preparación para wishlists, percentil por género, mejoras prioritarias y un panel de datos de Steam con filtros.</p>
+      </a>
+      <a href={`${base}es/blueprints/press-kit/`} class="card" style="text-decoration:none;">
+        <div class="card-icon">📰</div>
+        <h2 class="card-heading">Plantilla de press kit</h2>
+        <p>Todo lo que periodistas y creadores necesitan para cubrir tu juego, en una sola página.</p>
+      </a>
+    </div>
+  </WikiLayout>
+</BaseLayout>

@@ -1,0 +1,110 @@
+---
+import BaseLayout from "../../../../layouts/BaseLayout.astro";
+import WikiLayout from "../../../../layouts/WikiLayout.astro";
+import FileDownload from "../../../../components/FileDownload.astro";
+const base = import.meta.env.BASE_URL;
+---
+
+<BaseLayout title="Guía de press kit para juegos indie y plantilla gratuita de comunicado de prensa" description="Consigue cobertura de medios para tu juego indie: qué incluir en un press kit (kit de prensa), más una plantilla gratuita de comunicado de prensa lista para adaptar." activeNav="blueprints" lang="es">
+  <WikiLayout title="Press kit (kit de prensa) y comunicado de prensa" activeNav="blueprints" activeSidebar="press-kit" lang="es">
+    <div class="callout callout-info">
+      <strong>📰 Plantilla:</strong> Todo lo que necesitas para conseguir cobertura de medios para tu juego indie: una guía de press kit (kit de prensa) y una plantilla de comunicado de prensa lista para usar. Lo descargable de esta página es solo el comunicado, en HTML editable; el press kit completo lo armas tú con la guía de abajo.
+    </div>
+
+    <h2>Plantilla de comunicado de prensa</h2>
+    <p>
+      Un comunicado de prensa anuncia tu juego a periodistas, creadores de contenido y público.
+      Descarga nuestra plantilla en HTML editable, completa los espacios marcados y envíala cuando estés listo para anunciar.
+    </p>
+    <FileDownload
+      name="Plantilla de comunicado de prensa (HTML)"
+      href={`${base}downloads/press-release-template-es.html`}
+      type="HTML"
+      description="HTML editable: una plantilla de comunicado de prensa con formato, lista para adaptar. Ábrela en cualquier navegador o editor."
+    />
+
+    <h2>¿Qué es un press kit?</h2>
+    <p>
+      Un press kit es un solo lugar con todo lo que un periodista o creador de contenido necesita
+      sobre tu juego: descripción, capturas de pantalla, tráiler, logos y cómo contactarte. Suele
+      ser lo primero que ven, así que haz que sea fácil de usar.
+    </p>
+    <p>
+      <strong>Que sea corto.</strong> Un periodista debería entender tu juego en menos de 5 minutos.
+      Su bandeja de entrada está llena. Di qué es el juego, muéstralo y para ahí.
+    </p>
+
+    <h2>Qué incluir</h2>
+
+    <div class="guide-grid">
+<section class="guide-card">
+<h3>Documento de resumen</h3>
+    <ul>
+      <li><strong>Descripción del juego:</strong> Dos o tres frases: género, qué hace el jugador y qué lo hace diferente.</li>
+      <li><strong>Características destacadas:</strong> Las que merecen un titular, en palabras simples.</li>
+      <li><strong>Historia:</strong> Un resumen corto de la historia detrás del desarrollo.</li>
+      <li><strong>Plataformas y datos de lanzamiento:</strong> Plataformas, fecha de lanzamiento planeada y, si quieres, el precio.</li>
+    </ul>
+</section>
+<section class="guide-card">
+<h3>Información del juego</h3>
+    <ul>
+      <li><strong>Trama:</strong> Resume la historia, la ambientación y los personajes. Que sea 1 párrafo corto.</li>
+      <li><strong>Características de gameplay:</strong> Mecánicas principales, objetivos y cualquier cosa nueva que haga tu juego.</li>
+      <li><strong>Modos de juego:</strong> Un jugador, multijugador, cooperativo, etc.</li>
+    </ul>
+</section>
+<section class="guide-card">
+<h3>Material visual</h3>
+    <ul>
+      <li><strong>Capturas de pantalla:</strong> Imágenes limpias y en alta resolución de gameplay real, no de menús.</li>
+      <li><strong>Arte conceptual:</strong> Vistazos a la dirección de arte y el diseño.</li>
+      <li><strong>Logos e íconos:</strong> Logos del juego y del estudio en alta resolución.</li>
+      <li><strong>Tráiler o video de gameplay:</strong> Un video bien editado que comunique la esencia del juego.</li>
+    </ul>
+</section>
+<section class="guide-card">
+<h3>Cobertura de prensa y reseñas</h3>
+    <ul>
+      <li><strong>Citas:</strong> Palabras amables de la prensa u otros devs, con nombre.</li>
+      <li><strong>Premios y reconocimiento:</strong> Premios o nominaciones recibidos.</li>
+    </ul>
+</section>
+<section class="guide-card">
+<h3>Información de contacto</h3>
+    <ul>
+      <li><strong>Contacto de prensa:</strong> Nombre, correo y teléfono.</li>
+      <li><strong>Redes sociales y sitio web:</strong> Enlaces a tus canales oficiales.</li>
+    </ul>
+</section>
+</div>
+
+    <h2>¿Por qué importa un press kit?</h2>
+    <ul>
+      <li><strong>Ahorra tiempo:</strong> Los periodistas reciben todo en un enlace, así que cubrirte es fácil.</li>
+      <li><strong>Una sola versión de los datos:</strong> Tú controlas la descripción, las fechas y la ortografía.</li>
+      <li><strong>Más cobertura:</strong> Un kit completo se elige antes que un juego sin material listo.</li>
+      <li><strong>Se ve serio:</strong> Le dice a la prensa y a los publishers (empresas que publican y financian juegos) que terminas lo que empiezas.</li>
+    </ul>
+
+    <h2>Herramientas rápidas de press kit</h2>
+    <ul>
+      <li><a href="https://dopresskit.com/" target="_blank" rel="noopener noreferrer">Presskit()</a>, generador gratuito de press kits</li>
+      <li><a href="https://impress.games/pricing" target="_blank" rel="noopener noreferrer">Impress</a>, plataforma de press kits de pago</li>
+    </ul>
+
+    <h2>Ejemplos de press kits</h2>
+    <ul>
+      <li><a href="https://www.studiomdhr.com/press/" target="_blank" rel="noopener noreferrer">Studio MDHR (Cuphead)</a></li>
+      <li><a href="https://younghorsesgames.com/press/sheet.php?p=octodad_dadliest_catch" target="_blank" rel="noopener noreferrer">Young Horses Games (Octodad)</a></li>
+      <li><a href="https://www.stardewvalley.net/press/" target="_blank" rel="noopener noreferrer">Stardew Valley</a></li>
+      <li><a href="https://handy-games.com/en/about-us/press-kit/" target="_blank" rel="noopener noreferrer">Handy Games</a></li>
+      <li><a href="https://ludeon.com/press/" target="_blank" rel="noopener noreferrer">Ludeon Studios (Rimworld)</a></li>
+    </ul>
+
+    <div class="callout callout-tip">
+      <strong>💡 Consejo:</strong> Actualiza tu press kit seguido con las capturas, tráileres
+      y cobertura de prensa más recientes. Un kit desactualizado puede dañar tu credibilidad.
+    </div>
+  </WikiLayout>
+</BaseLayout>

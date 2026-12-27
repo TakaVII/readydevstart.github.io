@@ -1,0 +1,46 @@
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import WikiLayout from "../../../layouts/WikiLayout.astro";
+const base = import.meta.env.BASE_URL;
+const description = "Plantillas descargables y guías paso a paso para desarrolladores indie: documento de diseño de juego (GDD), one-pager, pitch deck, press kit y guía para crear tu estudio indie.";
+---
+
+<BaseLayout title="Plantillas gratuitas de desarrollo de videojuegos: GDD, pitch deck y press kit" description={description} activeNav="blueprints" lang="es">
+  <WikiLayout title="Plantillas" activeNav="blueprints" summary={description} lang="es">
+    <p>
+      Plantillas descargables y guías paso a paso. Sin página en blanco y sin adivinar qué espera ver un publisher (una empresa que publica y financia juegos). Las tarjetas marcadas como descargables incluyen archivo; las demás son guías para armar lo tuyo.
+    </p>
+
+    <div class="card-grid">
+      <a href={`${base}es/blueprints/studio-template/`} class="card" style="text-decoration:none;">
+        <div class="card-icon">🏗️</div>
+        <h2 class="card-heading">Plantilla de estudio</h2>
+        <p>Guía paso a paso, sin descarga. Crear tu estudio: lo básico en temas legales, marca, roles del equipo y cómo se organiza el trabajo.</p>
+      </a>
+
+      <a href={`${base}es/blueprints/game-design-doc/`} class="card" style="text-decoration:none;">
+        <div class="card-icon">📝</div>
+        <h2 class="card-heading">Documento de diseño de juego</h2>
+        <p>Descargable en PDF y como documento editable en Google Docs. La plantilla del GDD: visión, mecánicas, historia, dirección de arte y especificaciones técnicas.</p>
+      </a>
+
+      <a href={`${base}es/blueprints/one-pager/`} class="card" style="text-decoration:none;">
+        <div class="card-icon">📄</div>
+        <h2 class="card-heading">One-pager de diseño de juego</h2>
+        <p>Descargable en PDF y como documento editable en Google Docs. Un resumen de una página (one-pager) de la visión de tu juego, pensado para presentarlo rápido a tu equipo, inversionistas y publishers.</p>
+      </a>
+
+      <a href={`${base}es/blueprints/pitch-deck/`} class="card" style="text-decoration:none;">
+        <div class="card-icon">📊</div>
+        <h2 class="card-heading">Pitch deck</h2>
+        <p>Guía paso a paso, sin descarga. Qué va en cada diapositiva de tu presentación para publishers (pitch deck) cuando presentas tu juego a un publisher, un inversionista o tu propio equipo.</p>
+      </a>
+
+      <a href={`${base}es/blueprints/press-kit/`} class="card" style="text-decoration:none;">
+        <div class="card-icon">📰</div>
+        <h2 class="card-heading">Press kit y comunicado de prensa</h2>
+        <p>Guía más un descargable: lo que los periodistas necesitan de ti en tu kit de prensa (press kit), más una plantilla de comunicado de prensa en HTML editable. Lo descargable es el comunicado, no todo el kit.</p>
+      </a>
+    </div>
+  </WikiLayout>
+</BaseLayout>

@@ -1,0 +1,91 @@
+---
+import BaseLayout from "../../../../layouts/BaseLayout.astro";
+import WikiLayout from "../../../../layouts/WikiLayout.astro";
+const base = import.meta.env.BASE_URL;
+---
+
+<BaseLayout title="Cómo hacer tu primer videojuego y terminarlo" description="Planifica y termina tu primer videojuego: elige un primer proyecto realista, sigue una lista de desarrollo por etapas y evita el agotamiento en el camino." activeNav="quest-logs" lang="es">
+  <WikiLayout title="Tu primer juego: de la idea a la realidad" activeNav="quest-logs" activeSidebar="your-first-game" lang="es">
+    <div class="callout callout-info">
+      <strong>🕹️ Paso 3 de 4:</strong> Convertir una idea en un juego terminado y pulido requiere estructura, planificación realista, descansar y cuidarte.
+    </div>
+
+    <h2>Elige tu primer proyecto real</h2>
+    <p>
+      Elige un género simple para tu primer proyecto oficial de juego. Evita hacer juegos multijugador en línea, RPG enormes de mundo abierto o juegos de pelea complejos, porque requieren equipos grandes y años de trabajo. En su lugar, elige proyectos pequeños centrados en las mecánicas, como juegos de rompecabezas 2D, juegos de disparos en una arena con vista desde arriba o juegos de plataformas de desplazamiento lateral, donde la cantidad de recursos que necesitas se mantiene pequeña.
+    </p>
+
+    <h2>Lista de fases del desarrollo de un juego</h2>
+    <p>
+      Organizar tu trabajo en etapas de desarrollo distintas mantiene la producción estructurada y manejable de principio a fin.
+    </p>
+
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>Etapa del proyecto</th>
+            <th>Tareas principales</th>
+            <th>Entregables del hito</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Etapa 1: Concepto</strong></td>
+            <td>Definir pilares de diseño, esbozar el bucle principal, fijar límites del alcance del proyecto</td>
+            <td>Hoja de diseño de una página, lista de características</td>
+          </tr>
+          <tr>
+            <td><strong>Etapa 2: Prototipo</strong></td>
+            <td>Armar un prototipo con formas simples, sin arte (greyboxing); probar mecánicas básicas de salto y disparo</td>
+            <td>Versión compilada y jugable del prototipo (build), sin recursos de arte</td>
+          </tr>
+          <tr>
+            <td><strong>Etapa 3: Producción</strong></td>
+            <td>Crear recursos de arte, agregar pistas de audio, construir niveles, crear la interfaz</td>
+            <td>Versión corta con la calidad final (vertical slice), con todas las características</td>
+          </tr>
+          <tr>
+            <td><strong>Etapa 4: Pulido y QA</strong></td>
+            <td>Buscar errores de software, ajustar la sensación de los controles, ajustar el balance</td>
+            <td>Versión de lanzamiento estable, traducción y adaptación a otros idiomas</td>
+          </tr>
+          <tr>
+            <td><strong>Etapa 5: Lanzamiento</strong></td>
+            <td>Enviar la versión final a las tiendas, lanzar campañas de marketing, publicar novedades</td>
+            <td>Lanzamiento público en tiendas digitales</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>Errores comunes que debes evitar</h2>
+    <ul>
+      <li>
+        <strong>Crear tu propio motor de juego:</strong> Pasar meses escribiendo código de motor propio en lugar de elegir un motor existente como Godot, Unity o GameMaker para crear el juego en sí.
+      </li>
+      <li>
+        <strong>Pulir el apartado visual demasiado temprano:</strong> Pasar semanas haciendo que el arte del personaje se vea perfecto antes de probar si el bucle principal del juego es de verdad divertido.
+      </li>
+      <li>
+        <strong>Desarrollar en secreto:</strong> Esconder tu juego de quienes hacen pruebas de juego externas hasta el día del lanzamiento, y perder los avisos tempranos sobre controles confusos o mal ritmo.
+      </li>
+      <li>
+        <strong>Agregar características sin fin:</strong> Agregar ideas nuevas sin parar a mitad del proyecto, en lugar de terminar y refinar las mecánicas existentes.
+      </li>
+    </ul>
+
+    <h2>Expectativas con los pies en la tierra y salud mental</h2>
+    <p>
+      Desarrollar juegos toma tiempo, paciencia y práctica. La mitad de los lanzamientos indie (independientes) en Steam gana menos de US$5.000 de ingresos brutos durante su vida comercial. Tener expectativas financieras modestas evita decepciones y te ayuda a concentrarte en dominar el oficio.
+    </p>
+    <p>
+      Crear juegos es un maratón. Toma descansos regulares, fija horarios de trabajo constantes, evita las horas extra excesivas (crunch) de madrugada y celebra logros pequeños, como resolver un error difícil o terminar un menú nuevo de la interfaz. Recuerda que cada juego terminado te hace un desarrollador más fuerte y con más habilidades.
+    </p>
+
+    <div class="callout callout-tip">
+      <strong>Siguiente paso:</strong> ¿Listo para empaquetar y distribuir tu creación? Sigue con <a href={`${base}es/quest-logs/publishing-guide/`}>Guía para publicar: llegar a tu audiencia →</a>
+    </div>
+
+  </WikiLayout>
+</BaseLayout>

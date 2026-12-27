@@ -1,0 +1,374 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [5 0 R 7 0 R 9 0 R 11 0 R 13 0 R 15 0 R 17 0 R 19 0 R] /Count 8 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 6 0 R >>
+endobj
+6 0 obj
+<< /Length 4665 >>
+stream
+BT /F1 10.5 Tf 1 0 0 1 56 743.5 Tm (Esta plantilla es propiedad de Indie Game Academy) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 56 727.0 Tm (\241Hola!) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 56 710.5 Tm (Puedes usar esta plantilla de GDD en cualquier proyecto personal o comercial. \241Nos alegra) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 56 694.0 Tm (ayudarte!) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 56 677.5 Tm (Solo te pedimos que, si usas esta plantilla, la compartas al menos una vez con alguien m\341s) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 56 661.0 Tm (que tambi\351n pueda necesitarla. Y si creas algo con ella, \241mu\351stranoslo! Env\355alo a) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 56 644.5 Tm (team@indiegameacademy.com y comp\341rtelo en nuestro servidor de Discord para que una comunidad) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 56 628.0 Tm (incre\355ble de personas que apoyan tu trabajo lo celebre. Tambi\351n puedes usar) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 56 611.5 Tm (#indiegameacademy para compartirlo en redes sociales.) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 56 595.0 Tm (\241A dise\361ar!) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 56 578.5 Tm (\277Qu\351 es un GDD?) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 56 562.0 Tm (Un documento de dise\361o de juego \(o GDD, por sus siglas en ingl\351s\) es un documento que) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 56 545.5 Tm (expresa la visi\363n de un juego, describe su contenido y presenta un plan de implementaci\363n.) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 56 529.0 Tm (El GDD debe comunicar la visi\363n del juego con suficiente detalle para poder implementarla, y) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 56 512.5 Tm (ayudar a que todo el equipo se mantenga conectado a una misma idea durante todo el proceso) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 56 496.0 Tm (de desarrollo, incluso si se suman personas nuevas al equipo.) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 56 479.5 Tm (Esto no elimina la necesidad de reunirse en equipo para discutir las cosas; conocer la) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 56 463.0 Tm (opini\363n de todos sobre una idea antes de documentarla por completo suele ser una forma m\341s) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 56 446.5 Tm (r\341pida de llegar a un consenso sobre lo que conviene al juego. El GDD es un documento vivo:) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 56 430.0 Tm (se edita y actualiza de forma continua seg\372n haga falta. Este documento expresa el consenso) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 56 413.5 Tm (al que ya llegaron; desarrolla esas ideas y elimina cualquier vaguedad que pueda interferir) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 56 397.0 Tm (con el proceso de desarrollo.) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 56 380.5 Tm (Tener estas gu\355as le permitir\341 a tu equipo quitar lo que solo suena emocionante pero no dice) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 56 364.0 Tm (nada concreto, y te obligar\341 a definir lo m\341s importante del juego, llev\341ndolo a un tama\361o) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 56 347.5 Tm (que s\355 se pueda terminar. Tambi\351n te dar\341 claridad y certeza en el proceso de dise\361o, y) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 56 331.0 Tm (facilitar\341 la programaci\363n y la planificaci\363n. Como lo van a leer varias personas, tanto) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 56 314.5 Tm (antiguas como nuevas en el equipo, varias veces durante el desarrollo del juego, tambi\351n) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 56 298.0 Tm (conviene mantenerlo legible, de forma que se pueda leer completo sin tomar demasiado tiempo.) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 56 281.5 Tm (Aqu\355 tienes algunos ejemplos de GDD para usar como referencia:) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 56 265.0 Tm (Race\222n\222Chase GDD \(despu\351s llamado Grand Theft Auto\)) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 56 248.5 Tm (Majestic Revolutions GDD \(despu\351s llamado Deus Ex\)) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 56 232.0 Tm (Diablo GDD) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 56 215.5 Tm (Doom Bible) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 56 199.0 Tm (Wasteland 2 Vision Document) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 56 182.5 Tm (Captain Claw Bible) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 56 166.0 Tm (Saints Row Undercover GDD) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 56 149.5 Tm (Notas clave) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 56 133.0 Tm (Hoy en d\355a, los GDD tienden a ser m\341s cortos, no m\341s largos. R\351tate a explicar las) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 56 116.5 Tm (caracter\355sticas de forma concisa y deja algunas partes abiertas al equipo; a veces, menos) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 56 100.0 Tm (detalles es mejor, sobre todo si el alcance de tu juego \(el tama\361o del proyecto\) es grande) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 56 83.5 Tm (\(nadie quiere leer un GDD de 100 p\341ginas\).) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 56 67.0 Tm (Hazlo mientras visualizas tu juego: aunque no sientas que podr\341s reunir un equipo completo) Tj ET
+endstream
+endobj
+7 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 8 0 R >>
+endobj
+8 0 obj
+<< /Length 2987 >>
+stream
+BT /F1 10.5 Tf 1 0 0 1 56 743.5 Tm (para todas las tareas necesarias, planifica como si lo tuvieras; puedes ajustar la escala y) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 56 727.0 Tm (priorizar elementos. Si sientes que quieres una caracter\355stica as\355 en tu juego, ponla aqu\355.) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 56 710.5 Tm (Si alguna de las secciones no tiene sentido para tu juego, puedes eliminarla del documento) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 56 694.0 Tm (final o usar \253No aplica\273.) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 56 677.5 Tm (Aseg\372rate de que la versi\363n final sea coherente; rel\351ela varias veces y env\355asela primero a) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 56 661.0 Tm (amistades. Si otras personas la entienden con una sola lectura, vas muy bien.) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 56 644.5 Tm (\241Divi\351rtete!) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 56 628.0 Tm (Documento de dise\361o de juego \(GDD\)) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 56 611.5 Tm ([T\355tulo provisional]) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 56 595.0 Tm (Tabla de contenido) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 56 578.5 Tm (Introducci\363n) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 56 562.0 Tm (Alcance del documento) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 56 545.5 Tm (Presentaci\363n ultracorta \(elevator pitch\)) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 56 529.0 Tm (Resumen del juego) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 56 512.5 Tm (Concepto del juego) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 56 496.0 Tm (P\372blico objetivo) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 56 479.5 Tm (G\351nero del juego) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 56 463.0 Tm (Ambientaci\363n) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 56 446.5 Tm (Estructura del juego) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 56 430.0 Tm (Jugador) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 56 413.5 Tm (Resumen del flujo de juego) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 56 397.0 Tm (C\363mo se ve y se siente) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 56 380.5 Tm (Jugabilidad) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 56 364.0 Tm (Objetivos) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 56 347.5 Tm (Progresi\363n) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 56 331.0 Tm (Estructura de desaf\355os) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 56 314.5 Tm (Flujo de juego) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 56 298.0 Tm (Dificultad) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 56 281.5 Tm (Mec\341nicas) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 56 265.0 Tm (Reglas) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 56 248.5 Tm (Universo del juego) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 56 232.0 Tm (F\355sica) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 56 215.5 Tm (Econom\355a) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 56 199.0 Tm (Movimiento del personaje) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 56 182.5 Tm (Interacci\363n del jugador) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 56 166.0 Tm (Men\372s del juego) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 56 149.5 Tm (Guardado) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 56 133.0 Tm (Opciones del juego) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 56 116.5 Tm (Recursos \(assets\)) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 56 100.0 Tm (Gr\341ficos y audio) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 56 83.5 Tm (Sistema visual) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 56 67.0 Tm (C\341mara del jugador) Tj ET
+endstream
+endobj
+9 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 10 0 R >>
+endobj
+10 0 obj
+<< /Length 2792 >>
+stream
+BT /F1 10.5 Tf 1 0 0 1 56 743.5 Tm (Paisaje) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 56 727.0 Tm (Interfaz) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 56 710.5 Tm (Sistema de audio) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 56 694.0 Tm (M\372sica del juego) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 56 677.5 Tm (C\363mo suena y se siente el audio) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 56 661.0 Tm (Historia y narrativa) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 56 644.5 Tm (Trasfondo) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 56 628.0 Tm (Trama principal) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 56 611.5 Tm (Progresi\363n de la trama) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 56 595.0 Tm (Escenas cinem\341ticas) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 56 578.5 Tm (Personajes) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 56 562.0 Tm (Personajes principales) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 56 545.5 Tm (Trasfondo) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 56 529.0 Tm (Personalidad) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 56 512.5 Tm (Apariencia) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 56 496.0 Tm (Habilidades) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 56 479.5 Tm (Relaciones) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 56 463.0 Tm (Personajes secundarios) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 56 446.5 Tm (Enemigos) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 56 430.0 Tm (Mundo del juego) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 56 413.5 Tm (C\363mo se ve y se siente el mundo) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 56 397.0 Tm (Lugares) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 56 380.5 Tm (Conexi\363n con la trama) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 56 364.0 Tm (Niveles) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 56 347.5 Tm (Nivel tutorial) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 56 331.0 Tm (Niveles principales) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 56 314.5 Tm (Niveles opcionales) Tj ET
+BT /F2 13 Tf 1 0 0 1 56 287.5 Tm (1. Introducci\363n) Tj ET
+BT /F2 13 Tf 1 0 0 1 56 260.5 Tm (1.1. Alcance del documento) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 56 244.0 Tm (\277Para qui\351n es este documento? \277Qui\351n lo va a leer? \277El equipo de desarrollo? \277Las partes) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 56 227.5 Tm (interesadas? \277Inversionistas?) Tj ET
+BT /F2 13 Tf 1 0 0 1 56 200.5 Tm (1.2. Presentaci\363n ultracorta \(elevator pitch\)) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 56 184.0 Tm (Cuenta de qu\351 trata tu juego en menos de 75 palabras y por qu\351 es una idea prometedora, como) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 56 167.5 Tm (si tuvieras que convencer a alguien en lo que dura un viaje corto en ascensor.) Tj ET
+BT /F2 13 Tf 1 0 0 1 56 140.5 Tm (2. Resumen del juego) Tj ET
+BT /F2 13 Tf 1 0 0 1 56 113.5 Tm (2.1. Concepto del juego) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 56 97.0 Tm (Un resumen del juego y de su jugabilidad. \277Cu\341l es el objetivo del juego? \277Qu\351 quieres que) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 56 80.5 Tm (sientan tus jugadores mientras juegan? \277Qu\351 es lo principal que van a hacer? \277Qu\351 van a) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 56 64.0 Tm (disfrutar?) Tj ET
+endstream
+endobj
+11 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 12 0 R >>
+endobj
+12 0 obj
+<< /Length 3905 >>
+stream
+BT /F2 13 Tf 1 0 0 1 56 733.0 Tm (2.2. P\372blico objetivo) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 56 716.5 Tm (\277Cu\341les son las caracter\355sticas de las personas que van a jugar? \277Cu\341l es su rango de edad?) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 56 700.0 Tm (\277Qu\351 g\351neros de juegos les gustan? \277Qu\351 juegos similares juegan? Todo lo que sepas de ellas) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 56 683.5 Tm (y, lo m\341s importante, \277c\363mo sabes que esas personas realmente van a comprar tu juego?) Tj ET
+BT /F2 13 Tf 1 0 0 1 56 656.5 Tm (2.3. G\351nero del juego) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 56 640.0 Tm (\277En qu\351 g\351nero se clasificar\355a este juego? \277Defensa de torres \(tower defense\), disparos en) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 56 623.5 Tm (primera persona \(FPS\), juego de plataformas \(platformer\) de puzles?) Tj ET
+BT /F2 13 Tf 1 0 0 1 56 596.5 Tm (2.4. Ambientaci\363n) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 56 580.0 Tm (\277D\363nde transcurre el juego? \277Un mundo medieval? \277Un mundo de fantas\355a? \277El mundo real? \277El) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 56 563.5 Tm (mundo real, pero con eventos ficticios? \277Una realidad alterna donde algo del pasado nunca) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 56 547.0 Tm (ocurri\363?) Tj ET
+BT /F2 13 Tf 1 0 0 1 56 520.0 Tm (2.5. Estructura del mundo) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 56 503.5 Tm (\277C\363mo navega el jugador por el mundo? \277Avanza de forma lineal por los niveles? \277Es un mundo) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 56 487.0 Tm (abierto que puede explorar libremente?) Tj ET
+BT /F2 13 Tf 1 0 0 1 56 460.0 Tm (2.6. Jugador) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 56 443.5 Tm (\277A qui\351n controla el jugador? \277Es para un jugador o multijugador? Ej.: \253Cada jugador) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 56 427.0 Tm (controla a uno de cuatro caballeros, cada uno con una afinidad elemental. Pueden jugar hasta) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 56 410.5 Tm (cuatro personas a la vez. \(Castle Crashers\)\273) Tj ET
+BT /F2 13 Tf 1 0 0 1 56 383.5 Tm (2.7. Bucle principal \(core loop\)) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 56 367.0 Tm (Las acciones m\341s b\341sicas que realiza el jugador al jugar: moverse y disparar, correr y) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 56 350.5 Tm (saltar, leer y elegir opciones de di\341logo, robar y jugar una carta, etc.) Tj ET
+BT /F2 13 Tf 1 0 0 1 56 323.5 Tm (2.8. C\363mo se ve y se siente) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 56 307.0 Tm (C\363mo se ve se refiere al estilo visual del juego \(gr\341ficos, animaciones, paleta de colores,) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 56 290.5 Tm (etc.\). C\363mo se siente se refiere a la jugabilidad y a las partes del juego que pueden) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 56 274.0 Tm (afectar a quien juega, como la historia o la m\372sica. Y algo importante para recordar: c\363mo) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 56 257.5 Tm (se ve influye en c\363mo se siente. Puedes usar im\341genes de otros juegos o medios como) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 56 241.0 Tm (referencia.) Tj ET
+BT /F2 13 Tf 1 0 0 1 56 214.0 Tm (3. Jugabilidad) Tj ET
+BT /F2 13 Tf 1 0 0 1 56 187.0 Tm (3.1. Objetivos) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 56 170.5 Tm (\277Cu\341l es el objetivo principal para el jugador? \277Y los objetivos secundarios? Ej.: el) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 56 154.0 Tm (objetivo principal es vencer al jefe final en el \372ltimo nivel; los objetivos secundarios son) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 56 137.5 Tm (buscar las piezas ocultas en los niveles anteriores, descubrir los secretos de la historia) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 56 121.0 Tm (en el mapa y vencer al jefe secreto.) Tj ET
+BT /F2 13 Tf 1 0 0 1 56 94.0 Tm (3.2. Progresi\363n) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 56 77.5 Tm (\277C\363mo progresar\341 el jugador a lo largo del juego? Puede ser cualquier cosa, desde c\363mo) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 56 61.0 Tm (avanza a la siguiente zona hasta c\363mo el subir de nivel influye en el mundo que rodea al) Tj ET
+endstream
+endobj
+13 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 14 0 R >>
+endobj
+14 0 obj
+<< /Length 3556 >>
+stream
+BT /F1 10.5 Tf 1 0 0 1 56 743.5 Tm (jugador.) Tj ET
+BT /F2 13 Tf 1 0 0 1 56 716.5 Tm (3.2.1. Curva de dificultad) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 56 700.0 Tm (Una secci\363n algo opcional; \372sala si el ajuste de dificultad de tu juego no es tan simple) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 56 683.5 Tm (como cambiar valores de atributos. Por ejemplo, si el enemigo aprende de las acciones del) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 56 667.0 Tm (jugador y se adapta a ellas, y c\363mo eso afectar\341 la progresi\363n del juego.) Tj ET
+BT /F2 13 Tf 1 0 0 1 56 640.0 Tm (3.3. Flujo de juego) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 56 623.5 Tm (Parecida a la secci\363n del bucle principal, aqu\355 detallas el flujo de jugabilidad esperado) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 56 607.0 Tm (desde la perspectiva del jugador, no solo sus bucles principales. Menciona si se espera que) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 56 590.5 Tm (haga un par de misiones secundarias antes de una principal, si en alg\372n punto del juego) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 56 574.0 Tm (reunir\341 coleccionables para mejorar sus habilidades, etc.) Tj ET
+BT /F2 13 Tf 1 0 0 1 56 547.0 Tm (3.4. Dificultad) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 56 530.5 Tm (\277C\363mo afectar\341 la dificultad del juego a la jugabilidad? \277Cu\341ntos niveles de dificultad) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 56 514.0 Tm (distintos se implementar\341n?) Tj ET
+BT /F2 13 Tf 1 0 0 1 56 487.0 Tm (4. Mec\341nicas) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 56 470.5 Tm (La mayor\355a de las veces, adaptar\341s esta secci\363n del GDD a cada uno de tus juegos. Por) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 56 454.0 Tm (ejemplo, si tu juego tiene combate, conviene incluir un apartado de \253Combate\273 y uno de \253IA\273;) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 56 437.5 Tm (o si tu juego tiene un sistema \372nico para hacer aparecer enemigos u objetos, conviene) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 56 421.0 Tm (mencionar c\363mo funciona.) Tj ET
+BT /F2 13 Tf 1 0 0 1 56 394.0 Tm (4.1. Reglas) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 56 377.5 Tm (Las reglas generales del juego: cu\341les son los l\355mites de las acciones del jugador.) Tj ET
+BT /F2 13 Tf 1 0 0 1 56 350.5 Tm (4.2. Universo del juego) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 56 334.0 Tm (C\363mo funciona el universo del juego. Menciona aqu\355 lo que ocurre fuera de la percepci\363n del) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 56 317.5 Tm (jugador, como reponer el inventario de los comerciantes, que son personajes no jugables) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 56 301.0 Tm (\(NPC\) clave.) Tj ET
+BT /F2 13 Tf 1 0 0 1 56 274.0 Tm (4.3. F\355sica) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 56 257.5 Tm (La f\355sica general del mundo. \277Es realista? \277Gravedad baja? \277Entorno destruible?) Tj ET
+BT /F2 13 Tf 1 0 0 1 56 230.5 Tm (4.4. Econom\355a) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 56 214.0 Tm (\277Tu juego tiene una econom\355a? \277Cu\341l es la moneda? \277Cu\341ntas monedas tiene? \277C\363mo gana y) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 56 197.5 Tm (pierde moneda el jugador? \277C\363mo est\341 balanceada?) Tj ET
+BT /F2 13 Tf 1 0 0 1 56 170.5 Tm (4.5. Movimiento del personaje) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 56 154.0 Tm (El rango de movimiento que tiene el jugador dentro del mundo del juego.) Tj ET
+BT /F2 13 Tf 1 0 0 1 56 127.0 Tm (4.6. Interacci\363n del jugador) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 56 110.5 Tm (\277Con qu\351 puede interactuar el jugador?) Tj ET
+BT /F2 13 Tf 1 0 0 1 56 83.5 Tm (4.6.1. Men\372s del juego) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 56 67.0 Tm (Una menci\363n breve de c\363mo funcionan los men\372s del juego y qu\351 opciones tiene el jugador.) Tj ET
+endstream
+endobj
+15 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 16 0 R >>
+endobj
+16 0 obj
+<< /Length 3346 >>
+stream
+BT /F2 13 Tf 1 0 0 1 56 733.0 Tm (4.6.2. Guardado) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 56 716.5 Tm (\277C\363mo funcionar\341 el guardado en el juego? \277Hay puntos de guardado? \277El jugador puede guardar) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 56 700.0 Tm (en cualquier lugar?) Tj ET
+BT /F2 13 Tf 1 0 0 1 56 673.0 Tm (4.6.3. Opciones del juego) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 56 656.5 Tm (\277Qu\351 opciones puede cambiar el jugador desde los men\372s?) Tj ET
+BT /F2 13 Tf 1 0 0 1 56 629.5 Tm (4.7. Recursos \(assets\)) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 56 613.0 Tm (Una lista de los principales recursos \(assets\) que usar\341 el juego, es decir, el arte, el) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 56 596.5 Tm (sonido y los niveles, separados por tipo: \253Modelo del jugador, textura del jugador, modelo) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 56 580.0 Tm (del enemigo, material del terreno, sonido de muerte del enemigo, etc.\273.) Tj ET
+BT /F2 13 Tf 1 0 0 1 56 553.0 Tm (5. Gr\341ficos y audio) Tj ET
+BT /F2 13 Tf 1 0 0 1 56 526.0 Tm (5.1. Sistema visual) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 56 509.5 Tm (Una menci\363n general de c\363mo funcionar\341 lo visual del juego y si hay una raz\363n detr\341s. \277Es 2D) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 56 493.0 Tm (o 3D? \277Sombreado plano tipo dibujo animado \(cel shading\), minimalista o realista?) Tj ET
+BT /F2 13 Tf 1 0 0 1 56 466.0 Tm (5.1.1. C\341mara del jugador) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 56 449.5 Tm (\277C\363mo ver\341 el juego el jugador? Si tienes distintos tipos de c\341mara, menci\363nalos.) Tj ET
+BT /F2 13 Tf 1 0 0 1 56 422.5 Tm (5.1.2. Paisaje) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 56 406.0 Tm (\277C\363mo se ver\341n los paisajes del juego? Esto es extremadamente importante si tu juego es un) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 56 389.5 Tm (juego de plataformas \(platformer\).) Tj ET
+BT /F2 13 Tf 1 0 0 1 56 362.5 Tm (5.2. Interfaz) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 56 346.0 Tm (\277C\363mo se ver\341 la interfaz de usuario? \277C\363mo interactuar\341 el jugador con ella? \277C\363mo afectar\341) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 56 329.5 Tm (a la jugabilidad?) Tj ET
+BT /F2 13 Tf 1 0 0 1 56 302.5 Tm (5.3. Sistema de audio) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 56 286.0 Tm (Una menci\363n general de c\363mo funcionar\341 el audio del juego y si hay una raz\363n detr\341s. Si tu) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 56 269.5 Tm (juego tiene chat de voz dentro del juego, aseg\372rate de incluirlo aqu\355.) Tj ET
+BT /F2 13 Tf 1 0 0 1 56 242.5 Tm (5.3.1. M\372sica del juego) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 56 226.0 Tm (\277Qu\351 tipo de m\372sica usar\341s en el juego? Este apartado puede ser bastante grande en juegos) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 56 209.5 Tm (donde la m\372sica es uno de los principales recursos para la jugabilidad o la narrativa.) Tj ET
+BT /F2 13 Tf 1 0 0 1 56 182.5 Tm (5.3.2. C\363mo suena y se siente el audio) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 56 166.0 Tm (\277Qu\351 quiere transmitir el audio del juego? \277C\363mo se va a sentir para el jugador? \277Juguet\363n y) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 56 149.5 Tm (ligero? \277Tenso y oscuro? \277Transmitir\341 una sensaci\363n de temor?) Tj ET
+BT /F2 13 Tf 1 0 0 1 56 122.5 Tm (6. Historia y narrativa) Tj ET
+BT /F2 13 Tf 1 0 0 1 56 95.5 Tm (6.1. Trasfondo) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 56 79.0 Tm (\277Qu\351 eventos de inter\351s ocurrieron antes del inicio del juego?) Tj ET
+endstream
+endobj
+17 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 18 0 R >>
+endobj
+18 0 obj
+<< /Length 3002 >>
+stream
+BT /F2 13 Tf 1 0 0 1 56 733.0 Tm (6.2. Trama principal) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 56 716.5 Tm (\277Cu\341l es la trama principal del juego? Escribe aqu\355 solo lo m\341s importante, de forma) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 56 700.0 Tm (condensada; recuerda que esto es un documento de dise\361o de juego, no una novela web.) Tj ET
+BT /F2 13 Tf 1 0 0 1 56 673.0 Tm (6.2.1. Progresi\363n de la trama) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 56 656.5 Tm (\277C\363mo progresar\341 la trama a lo largo del juego?) Tj ET
+BT /F2 13 Tf 1 0 0 1 56 629.5 Tm (6.3. Escenas cinem\341ticas) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 56 613.0 Tm (No menciones escenas cinem\341ticas espec\355ficas \(hazlo solo si son extremadamente relevantes) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 56 596.5 Tm (para el juego\); menciona \372nicamente c\363mo las usar\341s en la jugabilidad.) Tj ET
+BT /F2 13 Tf 1 0 0 1 56 569.5 Tm (7. Personajes) Tj ET
+BT /F2 13 Tf 1 0 0 1 56 542.5 Tm (7.1. Personajes principales) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 56 526.0 Tm (\277Qui\351nes son los personajes principales del juego? Si tienes m\341s de uno, agrega una peque\361a) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 56 509.5 Tm (descripci\363n de todos los subpuntos de este apartado para cada uno de ellos.) Tj ET
+BT /F2 13 Tf 1 0 0 1 56 482.5 Tm (7.1.1. Trasfondo) Tj ET
+BT /F2 13 Tf 1 0 0 1 56 455.5 Tm (7.1.2. Personalidad) Tj ET
+BT /F2 13 Tf 1 0 0 1 56 428.5 Tm (7.1.3. Apariencia) Tj ET
+BT /F2 13 Tf 1 0 0 1 56 401.5 Tm (7.1.4. Habilidades) Tj ET
+BT /F2 13 Tf 1 0 0 1 56 374.5 Tm (7.1.5. Relaciones) Tj ET
+BT /F2 13 Tf 1 0 0 1 56 347.5 Tm (7.2. Personajes secundarios) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 56 331.0 Tm (\277Qui\351nes son los personajes secundarios? No hace falta incluir todos los subpuntos) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 56 314.5 Tm (anteriores para esta secci\363n, solo una descripci\363n breve de ellos.) Tj ET
+BT /F2 13 Tf 1 0 0 1 56 287.5 Tm (7.3. Enemigos) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 56 271.0 Tm (\277Qui\351nes son los enemigos principales? Como con los personajes secundarios, no hace falta) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 56 254.5 Tm (incluir todos los subpuntos de los personajes principales, salvo que la descripci\363n del) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 56 238.0 Tm (enemigo tenga un papel enorme en la trama general del juego.) Tj ET
+BT /F2 13 Tf 1 0 0 1 56 211.0 Tm (8. Mundo del juego) Tj ET
+BT /F2 13 Tf 1 0 0 1 56 184.0 Tm (8.1. C\363mo se ve y se siente el mundo) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 56 167.5 Tm (Parecida a la 2.8, pero en este caso hablas solo del mundo del juego, no del juego en) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 56 151.0 Tm (general.) Tj ET
+BT /F2 13 Tf 1 0 0 1 56 124.0 Tm (8.2. Lugares) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 56 107.5 Tm (\277Cu\341les son los lugares m\341s importantes del juego y c\363mo ser\341n relevantes para \351l?) Tj ET
+BT /F2 13 Tf 1 0 0 1 56 80.5 Tm (8.2.1. Conexi\363n con la trama) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 56 64.0 Tm (Agrega esto para cada lugar mencionado, para contar c\363mo se conectar\341 con la trama.) Tj ET
+endstream
+endobj
+19 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 20 0 R >>
+endobj
+20 0 obj
+<< /Length 436 >>
+stream
+BT /F2 13 Tf 1 0 0 1 56 733.0 Tm (8.3. Niveles) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 56 716.5 Tm (Tal como dice cada uno de sus nombres, describe brevemente los niveles del juego \(si los) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 56 700.0 Tm (hay\).) Tj ET
+BT /F2 13 Tf 1 0 0 1 56 673.0 Tm (8.3.1. Niveles tutorial) Tj ET
+BT /F2 13 Tf 1 0 0 1 56 646.0 Tm (8.3.2. Niveles principales) Tj ET
+BT /F2 13 Tf 1 0 0 1 56 619.0 Tm (8.3.3. Niveles opcionales) Tj ET
+endstream
+endobj
+21 0 obj
+<< /Title (Plantilla de documento de dise\361o de juego \(GDD\) - Indie Game Academy) /Author (Indie Game Academy) >>
+endobj
+xref
+0 22
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000162 00000 n 
+0000000259 00000 n 
+0000000361 00000 n 
+0000000497 00000 n 
+0000005214 00000 n 
+0000005350 00000 n 
+0000008389 00000 n 
+0000008526 00000 n 
+0000011371 00000 n 
+0000011509 00000 n 
+0000015467 00000 n 
+0000015605 00000 n 
+0000019214 00000 n 
+0000019352 00000 n 
+0000022751 00000 n 
+0000022889 00000 n 
+0000025944 00000 n 
+0000026082 00000 n 
+0000026570 00000 n 
+trailer
+<< /Size 22 /Root 1 0 R /Info 21 0 R >>
+startxref
+26704
+%%EOF

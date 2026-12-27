@@ -1,0 +1,54 @@
+---
+import BaseLayout from "../../../../layouts/BaseLayout.astro";
+import WikiLayout from "../../../../layouts/WikiLayout.astro";
+---
+
+<BaseLayout title="Herramientas de audio para videojuegos: DAW y efectos de sonido" description="Las herramientas de audio que usan los desarrolladores indie para componer música y crear efectos de sonido, desde DAW gratis hasta software de diseño sonoro, con costos y usos." activeNav="equipment" lang="es">
+  <WikiLayout title="Herramientas de audio" activeNav="equipment" activeSidebar="audio-tools" lang="es">
+    <p>
+      Un buen audio convierte un buen juego en uno inolvidable. Estas son las mejores
+      herramientas para crear música y efectos de sonido.
+    </p>
+
+    <div class="callout callout-tip">
+      Resumen corto por ahora; ampliaremos esta sección pronto.
+    </div>
+
+    <h2>Estaciones de trabajo de audio digital (DAW)</h2>
+    <p>Un DAW es el programa donde compones, grabas y mezclas la música.</p>
+    <table>
+      <thead>
+        <tr><th>Herramienta</th><th>Ideal para</th><th>Costo</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>LMMS</strong></td><td>Composición musical, crear ritmos</td><td>Gratis y de código abierto</td></tr>
+        <tr><td><strong>Audacity</strong></td><td>Edición de audio, grabación, limpieza de efectos de sonido</td><td>Gratis y de código abierto</td></tr>
+        <tr><td><strong>FL Studio</strong></td><td>Producción musical profesional</td><td>Desde US$99</td></tr>
+        <tr><td><strong>Reaper</strong></td><td>DAW completo y ligero</td><td>US$60 (licencia con descuento)</td></tr>
+      </tbody>
+    </table>
+
+    <h2>Generadores de efectos de sonido</h2>
+    <ul>
+      <li><strong>sfxr / jsfxr</strong>: generador de efectos de sonido retro (gratis, funciona en el navegador).</li>
+      <li><strong>Bfxr</strong>: versión extendida de sfxr, con más formas de onda.</li>
+      <li><strong>ChipTone</strong>: creador de efectos chiptune (sonidos tipo consola retro) en el navegador.</li>
+    </ul>
+
+    <h2>Bibliotecas de assets (recursos de arte y sonido) gratis</h2>
+    <ul>
+      <li><a href="https://freesound.org" target="_blank" rel="noopener noreferrer">Freesound.org</a>: base de datos colaborativa de sonidos con licencia Creative Commons.</li>
+      <li><a href="https://opengameart.org" target="_blank" rel="noopener noreferrer">OpenGameArt.org</a>: assets gratis para juegos, incluida música y efectos de sonido.</li>
+    </ul>
+
+    <div class="callout callout-info">
+      <strong>Ruta de costo cero si trabajas solo:</strong> LMMS para componer, Audacity para
+      editar y grabar, sfxr / jsfxr para efectos retro y Freesound u OpenGameArt para sonidos
+      ya hechos. Todo eso está en las listas de arriba y no cuesta nada.
+    </div>
+
+    <div class="callout callout-tip">
+      <strong>💡 Consejo:</strong> Agrega efectos de sonido temprano en el desarrollo, aunque sean provisionales. La respuesta sonora hace más útiles las pruebas de juego y te ayuda a detectar dónde mejorar tu juego.
+    </div>
+  </WikiLayout>
+</BaseLayout>

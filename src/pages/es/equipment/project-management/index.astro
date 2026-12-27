@@ -1,0 +1,63 @@
+---
+import BaseLayout from "../../../../layouts/BaseLayout.astro";
+import WikiLayout from "../../../../layouts/WikiLayout.astro";
+---
+
+<BaseLayout title="Herramientas de gestión de proyectos y control de versiones para videojuegos" description="Mantén tu proyecto de juego en marcha: control de versiones, seguimiento de tareas y herramientas de gestión de proyectos para equipos indie, con costos y mejores usos." activeNav="equipment" lang="es">
+  <WikiLayout title="Gestión de proyectos" activeNav="equipment" activeSidebar="project-management" lang="es">
+    <p>
+      Publicar un juego requiere más que código y arte: necesitas un sistema para
+      mantenerte organizado. Estas son herramientas y prácticas para que tu proyecto
+      avance.
+    </p>
+
+    <div class="callout callout-tip">
+      Resumen corto por ahora; ampliaremos esta sección pronto.
+    </div>
+
+    <h2>Planificación</h2>
+    <p>
+      Las hojas de ruta (el plan del proyecto por etapas), los hitos, el alcance (scope, el
+      tamaño del proyecto) y el cronograma tienen su propia guía:
+      <a href="planning/">Planificación para equipos indie</a>: herramientas comparadas por
+      los límites de sus planes gratis, hitos con criterios para darlos por cerrados, control
+      del alcance y plantillas para copiar y pegar.
+    </p>
+
+    <h2>Control de versiones</h2>
+    <table>
+      <thead>
+        <tr><th>Herramienta</th><th>Ideal para</th><th>Costo</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>Git + GitHub</strong></td><td>Versionado de código, colaboración, código abierto</td><td>Gratis</td></tr>
+        <tr><td><strong>Git LFS</strong></td><td>Archivos binarios grandes (arte, audio) en Git</td><td>Gratis (con límites)</td></tr>
+        <tr><td><strong>Perforce (Helix Core)</strong></td><td>Equipos grandes, proyectos con muchos archivos binarios</td><td>Gratis hasta 5 usuarios</td></tr>
+      </tbody>
+    </table>
+
+    <h2>Seguimiento de tareas y proyectos</h2>
+    <ul>
+      <li><strong>Trello</strong>: tableros Kanban simples; ideal para devs que trabajan solos y equipos pequeños.</li>
+      <li><strong>Notion</strong>: espacio de trabajo todo en uno para documentos, tareas y wikis.</li>
+      <li><strong>GitHub Issues + Projects</strong>: los issues (tareas y errores reportados) viven junto a tu código; gratis y potente.</li>
+      <li><strong>HacknPlan</strong>: creado específicamente para gestionar proyectos de videojuegos.</li>
+    </ul>
+
+    <h2>Comunicación</h2>
+    <ul>
+      <li><strong>Discord</strong>: chat de equipo, voz y gestión de comunidad.</li>
+      <li><strong>Slack</strong>: comunicación profesional de equipo.</li>
+    </ul>
+
+    <div class="callout callout-info">
+      <strong>Ruta de costo cero si trabajas solo:</strong> Git + GitHub para guardar versiones
+      y GitHub Issues + Projects para seguir tareas. Ambas opciones figuran como gratis en esta
+      página.
+    </div>
+
+    <div class="callout callout-warning">
+      <strong>⚠️ Consejo:</strong> Aunque trabajes solo, el control de versiones sigue siendo esencial. Un solo <code>git commit</code> (guardar una versión de tu trabajo en el historial) puede salvarte de perder horas de trabajo por un cierre inesperado o una mala edición.
+    </div>
+  </WikiLayout>
+</BaseLayout>
