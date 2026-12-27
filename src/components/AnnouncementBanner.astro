@@ -7,13 +7,23 @@
  * Content lives in src/data/banners.ts.
  */
 import { activeBanners } from '../data/banners';
+import { localeFromPath, type Locale } from '../i18n';
+interface Props { lang?: Locale }
+const lang = Astro.props.lang ?? localeFromPath(Astro.url.pathname);
+const featuredLabel = lang === 'es' ? 'Destacado' : 'Featured';
+const prevLabel = lang === 'es' ? 'Banner anterior' : 'Previous banner';
+const nextLabel = lang === 'es' ? 'Banner siguiente' : 'Next banner';
+const chooseLabel = lang === 'es' ? 'Elegir banner' : 'Choose banner';
+const bannerWord = lang === 'es' ? 'Banner' : 'Banner';
+const ofWord = lang === 'es' ? 'de' : 'of';
+const learnMore = lang === 'es' ? 'Ver más' : 'Learn more';
 const base = import.meta.env.BASE_URL;
 const withBase = (u: string) => (u.startsWith('/') && !u.startsWith('//') ? `${base}${u.slice(1)}` : u);
-const banners = activeBanners.map((b) => ({ ...b, imageUrl: b.imageUrl ? withBase(b.imageUrl) : '', badge: b.badge ? withBase(b.badge) : '', linkUrl: withBase(b.linkUrl) }));
+const banners = activeBanners.map((b) => ({ ...b, ...(lang === 'es' && b.es ? b.es : {}), imageUrl: b.imageUrl ? withBase(b.imageUrl) : '', badge: b.badge ? withBase(b.badge) : '', linkUrl: withBase(b.linkUrl) }));
 const external = (u: string) => /^https?:/.test(u) && !u.includes('readydevstart');
 ---
 {banners.length > 0 && (
-  <section class="rds-banners" aria-roledescription="carousel" aria-label="Featured">
+  <section class="rds-banners" aria-roledescription="carousel" aria-label={featuredLabel}>
     <div class="rds-banners__inner">
       <div class="rds-banners__track" tabindex="0">
         {banners.map((b, i) => (
@@ -33,7 +43,7 @@ const external = (u: string) => /^https?:/.test(u) && !u.includes('readydevstart
                 <span class="rds-slide__copy">
                   <span class="rds-slide__eyebrow">{b.eyebrow}</span>
                   <span class="rds-slide__title">{b.title}</span>
-                  <span class="rds-slide__cta">{b.cta || 'Learn more'} →</span>
+                  <span class="rds-slide__cta">{b.cta || learnMore} →</span>
                 </span>
                 {b.badge && <img class="rds-slide__badge" src={b.badge} alt="" width="138" height="120" decoding="async" loading={i < 2 ? "eager" : "lazy"} />}
               </>
@@ -43,14 +53,14 @@ const external = (u: string) => /^https?:/.test(u) && !u.includes('readydevstart
           </a>
         ))}
       </div>
-      <button type="button" class="rds-banners__nav rds-banners__nav--prev" aria-label="Previous banner" hidden>‹</button>
-      <button type="button" class="rds-banners__nav rds-banners__nav--next" aria-label="Next banner" hidden>›</button>
+      <button type="button" class="rds-banners__nav rds-banners__nav--prev" aria-label={prevLabel} hidden>‹</button>
+      <button type="button" class="rds-banners__nav rds-banners__nav--next" aria-label={nextLabel} hidden>›</button>
     </div>
-    <div class="rds-banners__dots" role="group" aria-label="Choose banner"></div>
+    <div class="rds-banners__dots" role="group" aria-label={chooseLabel}></div>
   </section>
 )}
 
-<script is:inline>
+<script is:inline define:vars={{ bannerWord, ofWord }}>
   (function () {
     var root = document.querySelector('.rds-banners');
     if (!root) return;

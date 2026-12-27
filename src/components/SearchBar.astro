@@ -1,9 +1,30 @@
 ---
-import { searchItems } from '../data/searchData';
+import { searchItems, searchItemsEs } from '../data/searchData';
+import { localeFromPath, type Locale } from '../i18n';
+interface Props { lang?: Locale }
+const lang = Astro.props.lang ?? localeFromPath(Astro.url.pathname);
+const es = lang === 'es';
+const S = es ? {
+  open: 'Abrir el buscador (Cmd+K o Ctrl+K)', placeholder: 'Buscar guías, herramientas, roles...',
+  dialog: 'Buscar en Ready Dev Start', input: 'Escribe para buscar (ej. GDD, Godot, publicar, trabajo)...',
+  clear: 'Borrar la búsqueda', close: 'Cerrar el buscador', all: 'Todo',
+  cats: ['Guías', 'Herramientas', 'Plantillas', 'Carreras'],
+  emptyTitle: 'No encontramos guías ni herramientas con eso',
+  emptySub: 'Prueba con palabras como "GDD", "Godot", "publicar" o "trabajo".',
+  navigate: 'para moverte', select: 'para elegir', exit: 'para salir',
+} : {
+  open: 'Open search dialog (Press Cmd+K or Ctrl+K)', placeholder: 'Search guide, tools, roles...',
+  dialog: 'Search Ready Dev Start', input: 'Type to search (e.g. GDD, Unity, Sound Designer, Job Boards)...',
+  clear: 'Clear search query', close: 'Close search modal', all: 'All',
+  cats: ['Quest Logs', 'Equipment', 'Blueprints', 'Career Roles', 'Job Boards'],
+  emptyTitle: 'No matching guides or tools found',
+  emptySub: 'Try searching for keywords like "GDD", "Unity", "Sound Designer", or "Job Boards".',
+  navigate: 'to navigate', select: 'to select', exit: 'to exit',
+};
 const base = import.meta.env.BASE_URL;
 
 // Format items with resolved base URL
-const items = searchItems.map(item => ({
+const items = (es ? searchItemsEs : searchItems).map(item => ({
   ...item,
   url: item.url.startsWith('/') ? `${base}${item.url.slice(1)}` : `${base}${item.url}`
 }));
@@ -11,18 +32,18 @@ const items = searchItems.map(item => ({
 
 <!-- Header Search Trigger Button -->
 <div class="search-trigger-container">
-  <button id="searchTrigger" class="search-trigger-btn" aria-label="Open search dialog (Press Cmd+K or Ctrl+K)">
+  <button id="searchTrigger" class="search-trigger-btn" aria-label={S.open}>
     <svg class="search-icon" viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
       <circle cx="11" cy="11" r="8"></circle>
       <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
     </svg>
-    <span class="search-placeholder">Search guide, tools, roles...</span>
+    <span class="search-placeholder">{S.placeholder}</span>
     <kbd class="search-kbd"><span class="kbd-cmd">⌘</span>K</kbd>
   </button>
 </div>
 
 <!-- Global Search Modal Overlay -->
-<div id="searchModal" class="search-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Search Ready Dev Start">
+<div id="searchModal" class="search-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-label={S.dialog}>
   <div class="search-modal-backdrop" id="searchBackdrop"></div>
   <div class="search-modal-card">
     <!-- Search Input Bar -->
@@ -35,22 +56,18 @@ const items = searchItems.map(item => ({
         type="search" 
         id="searchInput" 
         class="search-input" 
-        placeholder="Type to search (e.g. GDD, Unity, Sound Designer, Job Boards)..." 
+        placeholder={S.input} 
         autocomplete="off" 
         spellcheck="false"
       />
-      <button id="searchClearBtn" class="search-clear-btn" aria-label="Clear search query" style="display: none;">&times;</button>
-      <button id="searchCloseBtn" class="search-close-btn" aria-label="Close search modal">Esc</button>
+      <button id="searchClearBtn" class="search-clear-btn" aria-label={S.clear} style="display: none;">&times;</button>
+      <button id="searchCloseBtn" class="search-close-btn" aria-label={S.close}>Esc</button>
     </div>
 
     <!-- Category Filter Pills -->
     <div class="search-categories">
-      <button class="cat-pill active" data-cat="ALL">All</button>
-      <button class="cat-pill" data-cat="Quest Logs">Quest Logs</button>
-      <button class="cat-pill" data-cat="Equipment">Equipment</button>
-      <button class="cat-pill" data-cat="Blueprints">Blueprints</button>
-      <button class="cat-pill" data-cat="Career Roles">Career Roles</button>
-      <button class="cat-pill" data-cat="Job Boards">Job Boards</button>
+      <button class="cat-pill active" data-cat="ALL">{S.all}</button>
+      {S.cats.map((c) => <button class="cat-pill" data-cat={c}>{c}</button>)}
     </div>
 
     <!-- Results Container -->
@@ -60,14 +77,14 @@ const items = searchItems.map(item => ({
 
     <!-- Modal Footer Hints -->
     <div class="search-modal-footer">
-      <span><kbd>↑</kbd> <kbd>↓</kbd> to navigate</span>
-      <span><kbd>↵</kbd> to select</span>
-      <span><kbd>ESC</kbd> to exit</span>
+      <span><kbd>↑</kbd> <kbd>↓</kbd> {S.navigate}</span>
+      <span><kbd>↵</kbd> {S.select}</span>
+      <span><kbd>ESC</kbd> {S.exit}</span>
     </div>
   </div>
 </div>
 
-<script is:inline define:vars={{ searchDataItems: items }}>
+<script is:inline define:vars={{ searchDataItems: items, emptyTitle: S.emptyTitle, emptySub: S.emptySub }}>
   (function() {
     let modal, trigger, backdrop, input, clearBtn, closeBtn, resultsContainer, categoryPills;
     let selectedCategory = 'ALL';
@@ -183,7 +200,7 @@ const items = searchItems.map(item => ({
         resultsContainer.innerHTML = `
           <div class="search-empty">
             <div class="search-empty-icon">🔍</div>
-            <p class="search-empty-title">No matching guides or tools found</p>
+            <p class="search-empty-title">${emptyTitle}</p>
             <p class="search-empty-sub">Try searching for keywords like "GDD", "Unity", "Sound Designer", or "Job Boards".</p>
           </div>
         `;

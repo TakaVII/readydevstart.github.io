@@ -25,6 +25,8 @@ export interface Banner {
   cta?: string;
   /** Text banners: small image on the right (e.g. a Level badge). */
   badge?: string;
+  /** Spanish copy for /es/ pages. Falls back to English when absent. */
+  es?: { title: string; eyebrow?: string; cta?: string; altText?: string };
   until?: string;
   /** Shows only after this day ends (EST). */
   after?: string;
@@ -41,7 +43,8 @@ export const defaultBanners: Banner[] = [
     title: 'Build a 3D platformer in Unreal, live',
     cta: 'See Level 2',
     badge: '/assets/banners/level-2-badge.webp',
-    linkUrl: track(iga.level2, 'l2-holiday', 'header-banner')
+    linkUrl: track(iga.level2, 'l2-holiday', 'header-banner'),
+    es: { eyebrow: 'Level 2 · empieza el 19 de enero · $449 hasta el 31 de diciembre', title: 'Haz un juego de plataformas 3D en Unreal, en vivo', cta: 'Ver Level 2' }
   },
   {
     id: 'banner-l2-jan',
@@ -52,13 +55,15 @@ export const defaultBanners: Banner[] = [
     title: 'Build a 3D platformer in Unreal, live',
     cta: 'See Level 2',
     badge: '/assets/banners/level-2-badge.webp',
-    linkUrl: track(iga.level2, 'l2-jan', 'header-banner')
+    linkUrl: track(iga.level2, 'l2-jan', 'header-banner'),
+    es: { eyebrow: 'Level 2 · empieza el 19 de enero', title: 'Haz un juego de plataformas 3D en Unreal, en vivo', cta: 'Ver Level 2' }
   },
   {
     id: 'banner-dotr',
     title: 'Daughter of the Rift - Play it on Steam',
     imageUrl: '/assets/banners/dotr.webp',
     altText: 'Daughter of the Rift - Play it on Steam',
+    es: { title: 'Daughter of the Rift: juégalo en Steam', altText: 'Daughter of the Rift: juégalo en Steam' },
     linkUrl: `https://store.steampowered.com/app/3588170/Daughter_of_the_Rift/?${steamUtm}`
   },
   {
@@ -66,6 +71,7 @@ export const defaultBanners: Banner[] = [
     title: 'Whiskers, Wizards and Wands - Play it on Steam',
     imageUrl: '/assets/banners/www.webp',
     altText: 'Whiskers, Wizards and Wands - Play it on Steam',
+    es: { title: 'Whiskers, Wizards and Wands: juégalo en Steam', altText: 'Whiskers, Wizards and Wands: juégalo en Steam' },
     linkUrl: `https://store.steampowered.com/app/3588160/Whiskers_Wizards_and_Wands/?${steamUtm}`
   },
   {
@@ -73,6 +79,7 @@ export const defaultBanners: Banner[] = [
     title: 'The Box is Alive - Play it on Steam',
     imageUrl: '/assets/banners/tbia.webp',
     altText: 'The Box is Alive - Play it on Steam',
+    es: { title: 'The Box is Alive: juégalo en Steam', altText: 'The Box is Alive: juégalo en Steam' },
     linkUrl: `https://store.steampowered.com/app/3961120/The_Box_is_Alive/?${steamUtm}`
   }
 ];

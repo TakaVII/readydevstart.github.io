@@ -1,0 +1,123 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { iga, track } from "../../data/promos";
+import RdsEmailForm from "../../components/RdsEmailForm.astro";
+const disciplines = [
+  { slug: "animation", label: "Animación" },
+  { slug: "art", label: "Arte" },
+  { slug: "audio", label: "Audio" },
+  { slug: "business", label: "Negocios" },
+  { slug: "design", label: "Diseño" },
+  { slug: "infrastructure", label: "Infraestructura" },
+  { slug: "marketing", label: "Marketing" },
+  { slug: "production", label: "Producción" },
+  { slug: "programming", label: "Programación" },
+  { slug: "qa", label: "QA (pruebas de calidad)" },
+];
+/* Misma lógica de fechas que la home en inglés: Level 2 mientras corre la
+   oferta, tarjeta evergreen después. */
+const live = [
+  { until: "2026-12-31", eyebrow: "Empieza el 19 de enero de 2027 · $449 hasta el 31 de diciembre (luego $599)", title: "Level 2: haz un juego de plataformas 3D en Unreal", text: "Haz un juego de plataformas 3D (platformer) en Unreal con Blueprints y algo de código, en vivo con profesores y un grupo de estudiantes.", facts: ["Empieza el 19 de enero de 2027", "Martes y jueves, 6:30 a 8:30 pm EST (hora del este de EE. UU.), 4 semanas", "$449 hasta el 31 de diciembre, luego $599", "$99 reserva tu cupo y cuenta como parte del precio"], cta: "Ver Level 2", href: track(iga.level2, "l2-holiday", "home-es") },
+  { until: "2027-01-18", after: "2026-12-31", eyebrow: "Empieza el 19 de enero de 2027", title: "Level 2: haz un juego de plataformas 3D en Unreal", text: "Haz un juego de plataformas 3D (platformer) en Unreal con Blueprints y algo de código, en vivo con profesores y un grupo de estudiantes.", facts: ["Empieza el 19 de enero de 2027", "Martes y jueves, 6:30 a 8:30 pm EST (hora del este de EE. UU.), 4 semanas", "$599", "$99 reserva tu cupo y cuenta como parte del precio"], cta: "Ver Level 2", href: track(iga.level2, "l2-jan", "home-es") },
+  { after: "2027-01-18", eyebrow: "Clases en vivo por internet", title: "Aprende en vivo con Indie Game Academy", text: "Cuando quieras profesores, fechas de entrega y un equipo, mira qué clases abren pronto.", cta: "Ver clases en vivo", href: track(iga.programs, "classes-evergreen", "home-es") },
+];
+const endOf = (d: string) => new Date(`${d}T23:59:59-05:00`).getTime();
+const liveNow = live.filter((c) => !c.until || endOf(c.until) > Date.now());
+const waiting = (c: { after?: string }) => !!c.after && endOf(c.after) > Date.now();
+const base = import.meta.env.BASE_URL;
+const enNote = "En inglés por ahora.";
+---
+
+<BaseLayout
+  title="Ready Dev Start: wiki gratuita de desarrollo de videojuegos para desarrolladores indie"
+  description="Wiki gratuita de Indie Game Academy para aprender a hacer videojuegos: guías para empezar, comparativa de motores, plantillas de GDD y pitch deck, y guía de carreras con 67 roles de la industria."
+  activeNav="home"
+  lang="es"
+>
+  <section class="hero">
+    <h1>Ready. Dev. <span class="hero-accent">Start!</span></h1>
+    <p>
+      Una wiki gratuita para aprender cómo se hacen los videojuegos: guías, herramientas,
+      plantillas y caminos profesionales, creada por Indie Game Academy para quienes están empezando.
+    </p>
+    <p>
+      La traducción al español va por partes. Esta página ya está en español y las secciones
+      se irán traduciendo; lo que sigue en inglés está marcado.
+    </p>
+    <div class="hero-search-wrapper">
+      <button type="button" onclick="document.getElementById('searchTrigger')?.click()" class="hero-search-btn" aria-label="Buscar en Ready Dev Start">
+        <svg viewBox="0 0 24 24" width="22" height="22" stroke="#f3d73e" stroke-width="2" fill="none" aria-hidden="true">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <span>Buscar guías, herramientas, plantillas y 67 roles...</span>
+        <kbd>⌘K</kbd>
+      </button>
+    </div>
+    <div class="cta-group">
+      <a href={`${base}quest-logs/getting-started/`} class="btn btn-pink">Empieza por las guías</a>
+      <a href={`${base}equipment/game-engines/`} class="btn btn-gold">Ver motores de juego</a>
+      <a href={`${base}blueprints/studio-template/`} class="btn btn-blue">Ver plantillas</a>
+    </div>
+  </section>
+
+  <div class="main-area home-shell">
+    <main class="content home-content">
+      <h2>¿Qué quieres aprender?</h2>
+      <div class="card-grid home-path-grid">
+        <a href={`${base}quest-logs/`} class="card">
+          <div class="card-icon">🗺️</div>
+          <h3>Guías paso a paso (Quest Logs)</h3>
+          <p>Los fundamentos del desarrollo de videojuegos, de tu primer prototipo a publicar en tiendas. {enNote}</p>
+        </a>
+
+        <a href={`${base}equipment/`} class="card">
+          <div class="card-icon">⚔️</div>
+          <h3>Herramientas</h3>
+          <p>Motores, herramientas de arte, software de audio y gestión de proyectos, comparados entre sí. {enNote}</p>
+        </a>
+
+        <a href={`${base}blueprints/`} class="card">
+          <div class="card-icon">📐</div>
+          <h3>Plantillas</h3>
+          <p>Plantillas listas para completar: documento de diseño de juego (GDD), resumen de una página (one-pager), presentación para publishers (pitch deck), kit de prensa (press kit) y cómo crear tu estudio. {enNote}</p>
+        </a>
+
+        <a href={`${base}career-guide/`} class="card">
+          <div class="card-icon">🎯</div>
+          <h3>Guía de carreras</h3>
+          <p>67 roles de la industria, las páginas de empleo donde se publican y recursos para prepararte para cada uno. {enNote}</p>
+        </a>
+      </div>
+
+      <h2 style="margin-top:3rem;">67 roles, por disciplina</h2>
+      <p>Elige una disciplina para ver qué hace cada rol, qué aprender y qué poner en tu portafolio. {enNote}</p>
+      <nav class="home-chips" aria-label="Disciplinas de la guía de carreras">
+        {disciplines.map((d) => <a href={`${base}career-guide/roles/${d.slug}/`}>{d.label}</a>)}
+      </nav>
+
+      <section class="home-iga" aria-labelledby="home-iga-title">
+        <h2 id="home-iga-title">Aprende en vivo con Indie Game Academy</h2>
+        <p>Esta wiki la hace <a href={track(iga.home, "home", "home-intro-es")} target="_blank" rel="noopener" data-cta="home-iga-es">Indie Game Academy</a>, la escuela en línea de desarrollo de videojuegos con clases en vivo. Leer ayuda, pero tiene un límite: las clases en vivo agregan profesores, fechas de entrega y un equipo.</p>
+        <div class="home-iga__grid">
+          {liveNow.map((c) => (
+            <a href={c.href} class="card home-iga__card home-iga__card--main" data-until={c.until} data-after={c.after} hidden={waiting(c)} target="_blank" rel="noopener" data-cta={`home-es-${c.title.slice(0, 7)}`}>
+              <p class="home-iga__eyebrow">{c.eyebrow}</p>
+              <h3>{c.title}</h3>
+              <p>{c.text}</p>
+              {c.facts && <ul class="home-iga__facts">{c.facts.map((f) => <li>{f}</li>)}</ul>}
+              <span class="btn btn-gold">{c.cta}</span>
+            </a>
+          ))}
+          <div class="card home-iga__card home-iga__card--email">
+            <p class="home-iga__eyebrow">Correo mensual</p>
+            <h3>Novedades de Ready Dev Start</h3>
+            <p>Un correo al mes cuando salga una guía o plantilla nueva. Solo novedades de Ready Dev Start, sin publicidad de cursos.</p>
+            <RdsEmailForm id="rds-email-home-es" lang="es" />
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+</BaseLayout>

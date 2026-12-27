@@ -1,5 +1,6 @@
 ---
 import IgaPromo from "../components/IgaPromo.astro";
+import { localeFromPath, localizedHref, hasTranslation, ui, type Locale } from "../i18n";
 export interface Props {
   title: string;
   description?: string;
@@ -8,6 +9,7 @@ export interface Props {
   summary?: string;
   activeNav?: string;
   activeSidebar?: string;
+  lang?: Locale;
 }
 
 const {
@@ -18,6 +20,29 @@ const {
   activeSidebar = "",
 } = Astro.props;
 const base = import.meta.env.BASE_URL;
+const lang: Locale = Astro.props.lang ?? localeFromPath(Astro.url.pathname);
+const t = ui[lang];
+const href = (path: string) => localizedHref(path, lang);
+const note = (path: string) => (lang === "es" && !hasTranslation(path) ? ` (${t.inEnglish})` : "");
+const L = lang === "es" ? {
+  sections: "Secciones de la wiki", gettingStarted: "Primeros pasos", gameDesign101: "Diseño de juegos 101",
+  yourFirstGame: "Tu primer juego", publishing: "Guía para publicar", equipment: "Herramientas",
+  engines: "Motores de juego", artTools: "Herramientas de arte y diseño", audioTools: "Herramientas de audio",
+  projectManagement: "Gestión de proyectos", planning: "Planificación", launch: "Lanzamiento y marketing",
+  auditor: "Auditor de página y wishlists de Steam", popularTools: "Herramientas populares",
+  blueprints: "Plantillas", studio: "Plantilla de estudio", gdd: "Documento de diseño de juego",
+  onePager: "One-pager", pitch: "Pitch deck", pressKit: "Press kit", career: "Guía de carreras",
+  roles: "Roles", jobBoards: "Bolsas de trabajo", resources: "Lista de recursos",
+} : {
+  sections: "Wiki sections", gettingStarted: "Getting Started", gameDesign101: "Game Design 101",
+  yourFirstGame: "Your First Game", publishing: "Publishing Guide", equipment: "Equipment",
+  engines: "Game Engines", artTools: "Art & Design Tools", audioTools: "Audio Tools",
+  projectManagement: "Project Management", planning: "Planning", launch: "Launch & Marketing",
+  auditor: "Steam Page & Wishlist Auditor", popularTools: "Popular Tools",
+  blueprints: "Blueprints", studio: "Studio Template", gdd: "Game Design Doc",
+  onePager: "One Pager", pitch: "Pitch Deck", pressKit: "Press Kit", career: "Career Guide",
+  roles: "Roles", jobBoards: "Job Boards", resources: "Resource List",
+};
 ---
 
 <style>
@@ -29,47 +54,47 @@ const base = import.meta.env.BASE_URL;
 
   <div class="main-area">
     <!-- ===== Sidebar ===== -->
-    <aside class="sidebar" id="sidebar" aria-label="Wiki sections">
+    <aside class="sidebar" id="sidebar" aria-label={L.sections}>
       <p class="sidebar-heading">🗺️ Quest Logs</p>
       <ul>
-        <li><a href={`${base}quest-logs/getting-started/`} class:list={[{ active: activeSidebar === "getting-started" }]}>Getting Started</a></li>
-        <li><a href={`${base}quest-logs/game-design-101/`} class:list={[{ active: activeSidebar === "game-design-101" }]}>Game Design 101</a></li>
-        <li><a href={`${base}quest-logs/your-first-game/`} class:list={[{ active: activeSidebar === "your-first-game" }]}>Your First Game</a></li>
-        <li><a href={`${base}quest-logs/publishing-guide/`} class:list={[{ active: activeSidebar === "publishing-guide" }]}>Publishing Guide</a></li>
+        <li><a href={href("/quest-logs/getting-started/")} class:list={[{ active: activeSidebar === "getting-started" }]}>{L.gettingStarted}{note("/quest-logs/getting-started/")}</a></li>
+        <li><a href={href("/quest-logs/game-design-101/")} class:list={[{ active: activeSidebar === "game-design-101" }]}>{L.gameDesign101}{note("/quest-logs/game-design-101/")}</a></li>
+        <li><a href={href("/quest-logs/your-first-game/")} class:list={[{ active: activeSidebar === "your-first-game" }]}>{L.yourFirstGame}{note("/quest-logs/your-first-game/")}</a></li>
+        <li><a href={href("/quest-logs/publishing-guide/")} class:list={[{ active: activeSidebar === "publishing-guide" }]}>{L.publishing}{note("/quest-logs/publishing-guide/")}</a></li>
       </ul>
 
-      <p class="sidebar-heading">⚔️ Equipment</p>
+      <p class="sidebar-heading">⚔️ {L.equipment}</p>
       <ul>
-        <li><a href={`${base}equipment/game-engines/`} class:list={[{ active: activeSidebar === "game-engines" }]}>Game Engines</a></li>
-        <li><a href={`${base}equipment/art-tools/`} class:list={[{ active: activeSidebar === "art-tools" }]}>Art &amp; Design Tools</a></li>
-        <li><a href={`${base}equipment/audio-tools/`} class:list={[{ active: activeSidebar === "audio-tools" }]}>Audio Tools</a></li>
-        <li><a href={`${base}equipment/project-management/`} class:list={[{ active: activeSidebar === "project-management" }]}>Project Management</a></li>
-        <li><a href={`${base}equipment/project-management/planning/`} class:list={[{ active: activeSidebar === "planning" }]}>Planning</a></li>
+        <li><a href={href("/equipment/game-engines/")} class:list={[{ active: activeSidebar === "game-engines" }]}>{L.engines}{note("/equipment/game-engines/")}</a></li>
+        <li><a href={href("/equipment/art-tools/")} class:list={[{ active: activeSidebar === "art-tools" }]}>{L.artTools}{note("/equipment/art-tools/")}</a></li>
+        <li><a href={href("/equipment/audio-tools/")} class:list={[{ active: activeSidebar === "audio-tools" }]}>{L.audioTools}{note("/equipment/audio-tools/")}</a></li>
+        <li><a href={href("/equipment/project-management/")} class:list={[{ active: activeSidebar === "project-management" }]}>{L.projectManagement}{note("/equipment/project-management/")}</a></li>
+        <li><a href={href("/equipment/project-management/planning/")} class:list={[{ active: activeSidebar === "planning" }]}>{L.planning}{note("/equipment/project-management/planning/")}</a></li>
       </ul>
 
-      <h3>🚀 Launch &amp; Marketing</h3>
+      <h3>🚀 {L.launch}</h3>
       <ul>
-        <li><a href={`${base}tools/steam-auditor/`} class:list={[{ active: activeSidebar === "steam-auditor" }]}>Steam Page &amp; Wishlist Auditor</a></li>
-        <li><a href={`${base}tools/`} class:list={[{ active: activeSidebar === "popular-tools" }]}>Popular Tools</a></li>
+        <li><a href={href("/tools/steam-auditor/")} class:list={[{ active: activeSidebar === "steam-auditor" }]}>{L.auditor}{note("/tools/steam-auditor/")}</a></li>
+        <li><a href={href("/tools/")} class:list={[{ active: activeSidebar === "popular-tools" }]}>{L.popularTools}{note("/tools/")}</a></li>
       </ul>
 
-      <p class="sidebar-heading">📐 Blueprints</p>
+      <p class="sidebar-heading">📐 {L.blueprints}</p>
       <ul>
-        <li><a href={`${base}blueprints/studio-template/`} class:list={[{ active: activeSidebar === "studio-template" }]}>Studio Template</a></li>
-        <li><a href={`${base}blueprints/game-design-doc/`} class:list={[{ active: activeSidebar === "game-design-doc" }]}>Game Design Doc</a></li>
-        <li><a href={`${base}blueprints/one-pager/`} class:list={[{ active: activeSidebar === "one-pager" }]}>One Pager</a></li>
-        <li><a href={`${base}blueprints/pitch-deck/`} class:list={[{ active: activeSidebar === "pitch-deck" }]}>Pitch Deck</a></li>
-        <li><a href={`${base}blueprints/press-kit/`} class:list={[{ active: activeSidebar === "press-kit" }]}>Press Kit</a></li>
+        <li><a href={href("/blueprints/studio-template/")} class:list={[{ active: activeSidebar === "studio-template" }]}>{L.studio}{note("/blueprints/studio-template/")}</a></li>
+        <li><a href={href("/blueprints/game-design-doc/")} class:list={[{ active: activeSidebar === "game-design-doc" }]}>{L.gdd}{note("/blueprints/game-design-doc/")}</a></li>
+        <li><a href={href("/blueprints/one-pager/")} class:list={[{ active: activeSidebar === "one-pager" }]}>{L.onePager}{note("/blueprints/one-pager/")}</a></li>
+        <li><a href={href("/blueprints/pitch-deck/")} class:list={[{ active: activeSidebar === "pitch-deck" }]}>{L.pitch}{note("/blueprints/pitch-deck/")}</a></li>
+        <li><a href={href("/blueprints/press-kit/")} class:list={[{ active: activeSidebar === "press-kit" }]}>{L.pressKit}{note("/blueprints/press-kit/")}</a></li>
       </ul>
 
-      <p class="sidebar-heading">🎯 Career Guide</p>
+      <p class="sidebar-heading">🎯 {L.career}</p>
       <ul>
-        <li><a href={`${base}career-guide/roles/`} class:list={[{ active: activeSidebar === "roles" }]}>Roles</a></li>
-        <li><a href={`${base}career-guide/job-boards/`} class:list={[{ active: activeSidebar === "job-boards" }]}>Job Boards</a></li>
-        <li><a href={`${base}career-guide/resources/`} class:list={[{ active: activeSidebar === "resources" }]}>Resource List</a></li>
+        <li><a href={href("/career-guide/roles/")} class:list={[{ active: activeSidebar === "roles" }]}>{L.roles}{note("/career-guide/roles/")}</a></li>
+        <li><a href={href("/career-guide/job-boards/")} class:list={[{ active: activeSidebar === "job-boards" }]}>{L.jobBoards}{note("/career-guide/job-boards/")}</a></li>
+        <li><a href={href("/career-guide/resources/")} class:list={[{ active: activeSidebar === "resources" }]}>{L.resources}{note("/career-guide/resources/")}</a></li>
       </ul>
 
-      <IgaPromo placement="sidebar" />
+      <IgaPromo placement="sidebar" lang={lang} />
     </aside>
 
     <!-- ===== Main Content ===== -->
@@ -77,7 +102,7 @@ const base = import.meta.env.BASE_URL;
       <h1>{title}</h1>
       {summary && <p class="guide-summary">{summary}</p>}
       <slot />
-      <IgaPromo placement="page-end" />
+      <IgaPromo placement="page-end" lang={lang} />
     </main>
   </div>
 </div>

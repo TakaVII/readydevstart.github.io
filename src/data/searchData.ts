@@ -1,7 +1,7 @@
 export interface SearchItem {
   id: string;
   title: string;
-  category: 'Quest Logs' | 'Equipment' | 'Blueprints' | 'Career Roles' | 'Job Boards' | 'General';
+  category: string;
   description: string;
   url: string;
   icon: string;
@@ -336,3 +336,27 @@ export const searchItems: SearchItem[] = [
   }
 ];
 
+
+/**
+ * Spanish search index (Oleada 0). Only the home page is published in Spanish
+ * so far, so entries for untranslated sections say so and link to the English
+ * page. As each wave publishes, point the entry at /es/... and drop the note.
+ * Keep this list in Spanish: titles, descriptions and tags are what a reader
+ * who does not speak English will type.
+ */
+export const searchItemsEs: SearchItem[] = [
+  { id: 'es-home', title: 'Ready Dev Start en español', category: 'General', description: 'Wiki gratuita para aprender a hacer videojuegos: guías, herramientas, plantillas y guía de carreras.', url: 'es/', icon: '🏠', tags: ['inicio', 'wiki', 'aprender', 'videojuegos', 'empezar'] },
+  { id: 'es-quest-logs', title: 'Guías para empezar (Quest Logs)', category: 'Guías', description: 'Guías paso a paso de los fundamentos, de tu primer prototipo a publicar. En inglés por ahora.', url: 'quest-logs/', icon: '🗺️', tags: ['guías', 'aprender', 'tutoriales', 'fundamentos', 'empezar'] },
+  { id: 'es-getting-started', title: 'Primeros pasos en desarrollo de videojuegos', category: 'Guías', description: 'Roles, métricas realistas, cómo elegir motor y cómo terminar tu primer proyecto. En inglés por ahora.', url: 'quest-logs/getting-started/', icon: '🚀', tags: ['empezar', 'principiante', 'primer juego', 'motor'] },
+  { id: 'es-first-game', title: 'Cómo hacer tu primer juego', category: 'Guías', description: 'Planifica y termina tu primer videojuego sin quemarte en el intento. En inglés por ahora.', url: 'quest-logs/your-first-game/', icon: '🕹️', tags: ['primer juego', 'prototipo', 'alcance', 'terminar'] },
+  { id: 'es-publishing', title: 'Cómo publicar tu juego indie', category: 'Guías', description: 'Steam, itch.io, consolas y móvil: qué pide cada plataforma. En inglés por ahora.', url: 'quest-logs/publishing-guide/', icon: '📦', tags: ['publicar', 'steam', 'itch.io', 'lanzamiento', 'vender'] },
+  { id: 'es-engines', title: 'Motores de juego comparados', category: 'Herramientas', description: 'Unity, Godot, Unreal y GameMaker: ventajas, costos y cuál te conviene. En inglés por ahora.', url: 'equipment/game-engines/', icon: '⚙️', tags: ['motor', 'unity', 'godot', 'unreal', 'gamemaker', 'engine'] },
+  { id: 'es-equipment', title: 'Herramientas de desarrollo', category: 'Herramientas', description: 'Motores, arte, audio y gestión de proyectos comparados. En inglés por ahora.', url: 'equipment/', icon: '⚔️', tags: ['herramientas', 'software', 'arte', 'audio', 'equipo'] },
+  { id: 'es-blueprints', title: 'Plantillas gratuitas', category: 'Plantillas', description: 'Documento de diseño de juego (GDD), one-pager, pitch deck, press kit y estudio. En inglés por ahora.', url: 'blueprints/', icon: '📐', tags: ['plantillas', 'gdd', 'pitch', 'press kit', 'descargar'] },
+  { id: 'es-gdd', title: 'Plantilla de documento de diseño de juego (GDD)', category: 'Plantillas', description: 'Plantilla gratuita de GDD con qué va en cada sección. En inglés por ahora.', url: 'blueprints/game-design-doc/', icon: '📄', tags: ['gdd', 'documento de diseño', 'plantilla', 'descargar'] },
+  { id: 'es-career', title: 'Guía de carreras: 67 roles', category: 'Carreras', description: 'Qué hace cada rol de la industria, qué aprender y qué poner en tu portafolio. En inglés por ahora.', url: 'career-guide/', icon: '🎯', tags: ['trabajo', 'empleo', 'roles', 'carrera', 'portafolio'] },
+  { id: 'es-job-boards', title: 'Bolsas de trabajo de videojuegos', category: 'Carreras', description: 'Dónde se publican los empleos de la industria, incluidos remotos. En inglés por ahora.', url: 'career-guide/job-boards/', icon: '💼', tags: ['trabajo', 'empleo', 'vacantes', 'remoto', 'bolsas'] },
+  { id: 'es-auditor', title: 'Auditor de página y wishlists de Steam', category: 'Herramientas', description: 'Revisa tu página de Steam y qué mejorar antes del lanzamiento. En inglés por ahora.', url: 'tools/steam-auditor/', icon: '🚀', tags: ['steam', 'wishlists', 'página', 'marketing', 'auditor'] },
+  { id: 'es-tools', title: 'Herramientas populares', category: 'Herramientas', description: 'Herramientas gratuitas para devs indie. En inglés por ahora.', url: 'tools/', icon: '🧰', tags: ['herramientas', 'gratis', 'utilidades'] },
+  { id: 'es-about', title: 'Acerca de Ready Dev Start', category: 'General', description: 'Qué es esta wiki y quién la hace. En inglés por ahora.', url: 'about/', icon: '💡', tags: ['acerca de', 'indie game academy', 'iga', 'comunidad'] },
+];

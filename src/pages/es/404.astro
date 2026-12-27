@@ -1,0 +1,41 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+const base = import.meta.env.BASE_URL;
+---
+
+<BaseLayout
+  title="Página no encontrada"
+  description="Esa página no está en Ready Dev Start. Empieza por las guías, las plantillas, las herramientas o la guía de carreras con 67 roles de la industria."
+  noindex
+  lang="es"
+>
+  <div class="main-area home-shell">
+    <main class="content home-content">
+      <h1>Página no encontrada</h1>
+      <p class="guide-summary">
+        Esa página no está en Ready Dev Start. Puede que se haya movido cuando se rehízo la wiki,
+        o que todavía no esté traducida al español. Las guías, plantillas y roles de abajo cubren
+        casi todo lo que la gente viene a buscar aquí, por ahora en inglés.
+      </p>
+      <div class="card-grid">
+        <a href={`${base}quest-logs/`} class="card">
+          <h2 class="card-heading">Guías para empezar (Quest Logs)</h2>
+          <p>Guías paso a paso de los fundamentos del desarrollo de videojuegos, de tu primer prototipo a publicar en tiendas. En inglés por ahora.</p>
+        </a>
+        <a href={`${base}blueprints/`} class="card">
+          <h2 class="card-heading">Plantillas</h2>
+          <p>Plantillas listas para completar: documento de diseño de juego, one-pager, pitch deck, press kit y cómo crear tu estudio. En inglés por ahora.</p>
+        </a>
+        <a href={`${base}equipment/game-engines/`} class="card">
+          <h2 class="card-heading">Motores de juego</h2>
+          <p>Compara motores para devs indie, entre ellos Unity, Godot, Unreal y GameMaker. En inglés por ahora.</p>
+        </a>
+        <a href={`${base}career-guide/`} class="card">
+          <h2 class="card-heading">Guía de carreras</h2>
+          <p>67 roles de la industria, las páginas de empleo donde se publican y recursos para prepararte para cada uno. En inglés por ahora.</p>
+        </a>
+      </div>
+      <p><a href={`${base}es/`}>Volver a la página de inicio de Ready Dev Start en español</a></p>
+    </main>
+  </div>
+</BaseLayout>
