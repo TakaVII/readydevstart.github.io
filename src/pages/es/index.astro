@@ -25,7 +25,6 @@ const endOf = (d: string) => new Date(`${d}T23:59:59-05:00`).getTime();
 const liveNow = live.filter((c) => !c.until || endOf(c.until) > Date.now());
 const waiting = (c: { after?: string }) => !!c.after && endOf(c.after) > Date.now();
 const base = import.meta.env.BASE_URL;
-const enNote = "En inglés por ahora.";
 ---
 
 <BaseLayout
@@ -41,8 +40,9 @@ const enNote = "En inglés por ahora.";
       plantillas y caminos profesionales, creada por Indie Game Academy para quienes están empezando.
     </p>
     <p>
-      Las guías, herramientas, plantillas y el auditor de Steam ya están en español.
-      La guía de carreras sigue en inglés por ahora y está marcada.
+      Las guías, herramientas, plantillas, el auditor de Steam y la guía de
+      carreras ya están en español. Las páginas de cada rol siguen en inglés
+      por ahora y están marcadas.
     </p>
     <div class="hero-search-wrapper">
       <button type="button" onclick="document.getElementById('searchTrigger')?.click()" class="hero-search-btn" aria-label="Buscar en Ready Dev Start">
@@ -83,17 +83,17 @@ const enNote = "En inglés por ahora.";
           <p>Plantillas listas para completar: documento de diseño de juego (GDD), resumen de una página (one-pager), presentación para publishers (pitch deck), kit de prensa (press kit) y cómo crear tu estudio.</p>
         </a>
 
-        <a href={`${base}career-guide/`} class="card">
+        <a href={`${base}es/career-guide/`} class="card">
           <div class="card-icon">🎯</div>
           <h3>Guía de carreras</h3>
-          <p>67 roles de la industria, las páginas de empleo donde se publican y recursos para prepararte para cada uno. {enNote}</p>
+          <p>67 roles de la industria, las páginas de empleo donde se publican y recursos para prepararte para cada uno.</p>
         </a>
       </div>
 
       <h2 style="margin-top:3rem;">67 roles, por disciplina</h2>
-      <p>Elige una disciplina para ver qué hace cada rol, qué aprender y qué poner en tu portafolio. {enNote}</p>
+      <p>Elige una disciplina para ver qué hace cada rol, qué aprender y qué poner en tu portafolio. Las páginas de cada rol siguen en inglés por ahora.</p>
       <nav class="home-chips" aria-label="Disciplinas de la guía de carreras">
-        {disciplines.map((d) => <a href={`${base}career-guide/roles/${d.slug}/`}>{d.label}</a>)}
+        {disciplines.map((d) => <a href={`${base}es/career-guide/roles/${d.slug}/`}>{d.label}</a>)}
       </nav>
 
       <section class="home-iga" aria-labelledby="home-iga-title">

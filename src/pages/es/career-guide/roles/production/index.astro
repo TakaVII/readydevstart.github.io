@@ -1,0 +1,113 @@
+---
+import BaseLayout from "../../../../../layouts/BaseLayout.astro";
+import WikiLayout from "../../../../../layouts/WikiLayout.astro";
+const base = import.meta.env.BASE_URL;
+
+const roles = [
+  { name: "Game Producer", slug: "game-producer", es: "productor de juegos", description: "Los productores de videojuegos responden por el cronograma, el alcance y la comunicación del equipo, para que un equipo pueda entregar y lanzar el juego." },
+  { name: "Executive Producer", slug: "executive-producer", es: "productor ejecutivo", description: "Los productores ejecutivos responden por el presupuesto y la dirección de un juego o de un portafolio de juegos." },
+  { name: "Publishing Manager/Producer", slug: "publishing-manager", description: "Los equipos de publishing, en la empresa que publica (y a veces financia) juegos, ayudan a los desarrolladores a llevar sus juegos a los jugadores: los financian, les hacen marketing y los lanzan." },
+  { name: "Project Manager", slug: "project-manager", es: "gerente de proyecto", description: "Los gerentes de proyecto (project managers) siguen tareas, riesgos y fechas límite en todo un equipo." },
+  { name: "Operations Manager", slug: "operations-manager", es: "gerente de operaciones", description: "Casi siempre es un rol de operaciones en vivo del juego ya lanzado (LiveOps): el gerente de operaciones mantiene funcionando sin problemas un juego ya lanzado." }
+];
+
+const skills = [
+  "Gestión de proyectos",
+  "Asignación de recursos",
+  "Cronogramas y planificación",
+  "Presupuesto y gestión de costos",
+  "Evaluación y mitigación de riesgos",
+  "Coordinación de equipo",
+  "Colaboración con otros equipos",
+  "Gestión de proveedores",
+  "Control de calidad",
+  "Mejora de procesos",
+  "Gestión de plazos",
+  "Comunicación y documentación",
+  "Resolución de problemas",
+  "Toma de decisiones",
+  "Elaboración de briefs creativos (instrucciones para crear una pieza)",
+  "Gestión del flujo de trabajo de producción",
+  "Gestión de las partes interesadas (socios, clientes y equipo)",
+  "Resolución de conflictos",
+  "Liderazgo",
+  "Adaptabilidad y flexibilidad"
+];
+
+const courses = [
+  { name: "Getting into Game Production (Part 1), de Game Developer", url: "https://www.gamedeveloper.com/production/getting-into-game-production-part-1" },
+  { name: "Awesome Game Production: lista seleccionada de libros, artículos y herramientas de producción", url: "https://github.com/vhladiienko/awesome-game-production" },
+  { name: "Atlassian Agile Coach (guías gratuitas de metodologías ágiles: Agile, Scrum y Kanban)", url: "https://www.atlassian.com/agile" },
+  { name: "Entry Level Skills Hub, de Into Games", url: "https://entrylevel.games/" }
+];
+---
+
+<BaseLayout title="Producción de videojuegos: roles de productor" description="Conoce los roles de producción de videojuegos: productor de videojuegos, productor ejecutivo, gerente de proyecto, gerente de operaciones y publishing manager." activeNav="career-guide" lang="es">
+  <WikiLayout title="Roles de producción" activeNav="career-guide" activeSidebar="roles" lang="es">
+    <p>Los productores mantienen un juego dentro de las fechas acordadas y dentro del presupuesto. El game producer (productor de videojuegos) planifica los hitos (milestones), resuelve lo que está frenando al equipo y rechaza el alcance extra (scope: todo el trabajo que entra en el proyecto)  que el equipo no puede entregar. Cada rol de abajo cubre un nivel de ese trabajo y cómo entra la gente a él.</p>
+
+    <div class="career-layout">
+      <aside class="career-sidebar">
+        <h2 class="card-heading">Roles de producción</h2>
+        {roles.map((r) => (
+          <a href={`${base}career-guide/roles/production/${r.slug}/`} class="card" style="padding: 0.75rem; margin-bottom: 0.5rem; text-decoration: none; display: block;">
+            <strong style="font-size: 0.9rem;">{r.name} (en inglés por ahora)</strong>
+          </a>
+        ))}
+        <div style="margin-top: 1rem;">
+          <a href={`${base}es/career-guide/roles/`} class="btn btn-gold" style="font-size: 0.8rem; padding: 0.4rem 0.8rem;">&larr; Todos los roles</a>
+        </div>
+      </aside>
+
+      <div class="career-main">
+        <div class="card-grid">
+          {roles.map((role) => (
+            <a href={`${base}career-guide/roles/production/${role.slug}/`} class="card" style="text-decoration:none;">
+              <h2 class="card-heading">{role.name}</h2>
+              <p>{role.description}</p>
+              <span class="btn btn-pink" style="font-size: 0.8rem; padding: 0.3rem 0.6rem; margin-top: 0.5rem; display: inline-block;">Ver rol (en inglés por ahora) &rarr;</span>
+            </a>
+          ))}
+        </div>
+
+        <div class="card" style="margin-top: 1.5rem;">
+          <h2 class="card-heading">Habilidades necesarias</h2>
+          <p style="font-size:0.9rem;">Lista completa de la disciplina, no un orden de aprendizaje: empieza por las que ya usas en tus proyectos y suma el resto según el rol que busques.</p>
+          <div style="display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.75rem;">
+            {skills.map((s) => (
+              <span style="background: var(--color-bg); border: 1px solid var(--color-dark); border-radius: 4px; padding: 0.3rem 0.6rem; font-size: 0.85rem;">{s}</span>
+            ))}
+          </div>
+        </div>
+
+        <div class="card" style="margin-top: 1.5rem;">
+          <h2 class="card-heading">Cursos y recursos</h2>
+          <ul>
+            {courses.map((c) => (
+              <li><a href={c.url} target="_blank" rel="noopener noreferrer">{c.name}</a></li>
+            ))}
+          </ul>
+        </div>
+      </div>
+
+      <aside class="career-sidebar">
+        <h2 class="card-heading">Relacionado</h2>
+        <div class="card" style="padding: 1rem; margin-bottom: 0.75rem;">
+          <p style="font-size: 0.85rem;">
+            <a href={`${base}es/career-guide/roles/marketing/`}>📣 Roles de marketing &rarr;</a>
+          </p>
+        </div>
+        <div class="card" style="padding: 1rem; margin-bottom: 0.75rem;">
+          <p style="font-size: 0.85rem;">
+            <a href={`${base}es/career-guide/roles/qa/`}>🔍 Roles de QA (pruebas de calidad) &rarr;</a>
+          </p>
+        </div>
+        <div class="card" style="padding: 1rem;">
+          <p style="font-size: 0.85rem;">
+            <a href={`${base}es/career-guide/job-boards/`}>Páginas de empleo &rarr;</a>
+          </p>
+        </div>
+      </aside>
+    </div>
+  </WikiLayout>
+</BaseLayout>

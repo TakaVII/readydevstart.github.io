@@ -39,6 +39,20 @@ export const translatedPairs: TranslatedPair[] = [
   { en: "/equipment/project-management/planning/", es: "/es/equipment/project-management/planning/" },
   { en: "/tools/", es: "/es/tools/" },
   { en: "/tools/steam-auditor/", es: "/es/tools/steam-auditor/" },
+  { en: "/career-guide/", es: "/es/career-guide/" },
+  { en: "/career-guide/roles/", es: "/es/career-guide/roles/" },
+  { en: "/career-guide/job-boards/", es: "/es/career-guide/job-boards/" },
+  { en: "/career-guide/resources/", es: "/es/career-guide/resources/" },
+  { en: "/career-guide/roles/animation/", es: "/es/career-guide/roles/animation/" },
+  { en: "/career-guide/roles/art/", es: "/es/career-guide/roles/art/" },
+  { en: "/career-guide/roles/audio/", es: "/es/career-guide/roles/audio/" },
+  { en: "/career-guide/roles/business/", es: "/es/career-guide/roles/business/" },
+  { en: "/career-guide/roles/design/", es: "/es/career-guide/roles/design/" },
+  { en: "/career-guide/roles/infrastructure/", es: "/es/career-guide/roles/infrastructure/" },
+  { en: "/career-guide/roles/marketing/", es: "/es/career-guide/roles/marketing/" },
+  { en: "/career-guide/roles/production/", es: "/es/career-guide/roles/production/" },
+  { en: "/career-guide/roles/programming/", es: "/es/career-guide/roles/programming/" },
+  { en: "/career-guide/roles/qa/", es: "/es/career-guide/roles/qa/" },
 ];
 
 export function localeFromPath(pathname: string): Locale {
@@ -115,9 +129,9 @@ export const ui = {
     inEnglish: "inglés por ahora",
     footerBy: "una wiki gratuita de",
     footerSchool: "la escuela en línea de desarrollo de videojuegos con clases en vivo",
-    footerLevel2: "Level 2: platformer 3D en Unreal",
+    footerLevel2: "Level 2: juego de plataformas 3D en Unreal",
     footerEmailList: "Lista de correo de Ready Dev Start",
-    footerAuditor: "Auditor de página y wishlists de Steam",
+    footerAuditor: "Auditor de tu página de Steam y su lista de deseos",
     defaultDescription:
       "Ready Dev Start: wiki gratuita de desarrollo de videojuegos para devs indie, hecha por Indie Game Academy.",
     imageAlt: "Ready Dev Start: wiki gratuita de desarrollo de videojuegos para devs indie",

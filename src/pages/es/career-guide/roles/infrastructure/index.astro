@@ -1,0 +1,94 @@
+---
+import BaseLayout from "../../../../../layouts/BaseLayout.astro";
+import WikiLayout from "../../../../../layouts/WikiLayout.astro";
+const base = import.meta.env.BASE_URL;
+
+const roles = [
+  { name: "LiveOps Engineer", slug: "liveops-engineer", es: "ingeniero de operación de juegos en vivo", description: "Los ingenieros de LiveOps operan eventos, actualizaciones y correcciones de un juego después del lanzamiento." },
+  { name: "Data Analyst", slug: "data-analyst", es: "analista de datos", description: "Los analistas de datos (data analysts) convierten los datos de los jugadores en respuestas claras para el equipo: qué funciona, qué no y dónde se van los jugadores." },
+  { name: "Customer Support Specialist", slug: "customer-support-specialist", es: "especialista en atención al cliente", description: "Los especialistas en soporte al cliente responden a los jugadores y pasan los problemas reales al equipo." },
+  { name: "Data Scientist", slug: "data-scientist", es: "científico de datos", description: "Los científicos de datos (data scientists) usan modelos matemáticos y estadística avanzada para predecir el abandono del juego (churn), el gasto y los problemas de equilibrio (dificultad, economía o personajes demasiado fuertes)." }
+];
+
+const skills = [
+  "Computación en la nube (cloud)",
+  "DevOps (publicación y operación automatizadas del juego)",
+  "Gestión de servidores",
+  "Gestión de incidentes",
+  "Monitoreo de infraestructura",
+  "Gestión de lanzamientos y actualizaciones",
+  "Configuración remota y eventos en vivo",
+  "Optimización de rendimiento",
+  "Automatización y scripts (programas cortos que automatizan tareas)",
+  "SQL (lenguaje para consultar bases de datos)",
+  "Métricas del juego: retención, participación (engagement) y monetización",
+  "Visualización de datos y paneles (dashboards)",
+  "Estadística y pruebas A/B (comparar dos versiones)",
+  "Aprendizaje automático (machine learning)",
+  "Soporte a jugadores y tickets (casos de soporte)",
+  "Diagnóstico y solución de problemas",
+  "Comunicación escrita clara",
+  "Documentación y gestión del conocimiento"
+];
+---
+
+<BaseLayout title="Infraestructura y LiveOps en videojuegos: roles" description="Conoce los roles de infraestructura y de operaciones en vivo del juego ya lanzado (LiveOps) en videojuegos: ingeniero de LiveOps, analista de datos, científico de datos y soporte al cliente." activeNav="career-guide" lang="es">
+  <WikiLayout title="Roles de infraestructura y LiveOps" activeNav="career-guide" activeSidebar="roles" lang="es">
+    <p>Los roles de infraestructura y de operaciones en vivo del juego ya lanzado (LiveOps) mantienen funcionando un juego después de su lanzamiento. El LiveOps engineer (ingeniero de operaciones en vivo) publica actualizaciones y mantiene los servicios funcionando, los analistas y científicos de datos estudian cómo se comportan los jugadores, y los especialistas en soporte al cliente ayudan a los jugadores cuando algo sale mal.</p>
+
+    <div class="career-layout">
+      <aside class="career-sidebar">
+        <h2 class="card-heading">Roles de infraestructura y LiveOps</h2>
+        {roles.map((r) => (
+          <a href={`${base}career-guide/roles/infrastructure/${r.slug}/`} class="card" style="padding: 0.75rem; margin-bottom: 0.5rem; text-decoration: none; display: block;">
+            <strong style="font-size: 0.9rem;">{r.name} (en inglés por ahora)</strong>
+          </a>
+        ))}
+        <div style="margin-top: 1rem;">
+          <a href={`${base}es/career-guide/roles/`} class="btn btn-gold" style="font-size: 0.8rem; padding: 0.4rem 0.8rem;">&larr; Todos los roles</a>
+        </div>
+      </aside>
+
+      <div class="career-main">
+        <div class="card-grid">
+          {roles.map((role) => (
+            <a href={`${base}career-guide/roles/infrastructure/${role.slug}/`} class="card" style="text-decoration:none;">
+              <h2 class="card-heading">{role.name}</h2>
+              <p>{role.description}</p>
+              <span class="btn btn-pink" style="font-size: 0.8rem; padding: 0.3rem 0.6rem; margin-top: 0.5rem; display: inline-block;">Ver rol (en inglés por ahora) &rarr;</span>
+            </a>
+          ))}
+        </div>
+
+        <div class="card" style="margin-top: 1.5rem;">
+          <h2 class="card-heading">Habilidades necesarias</h2>
+          <p style="font-size:0.9rem;">Lista completa de la disciplina, no un orden de aprendizaje: empieza por las que ya usas en tus proyectos y suma el resto según el rol que busques.</p>
+          <div style="display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.75rem;">
+            {skills.map((s) => (
+              <span style="background: var(--color-bg); border: 1px solid var(--color-dark); border-radius: 4px; padding: 0.3rem 0.6rem; font-size: 0.85rem;">{s}</span>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      <aside class="career-sidebar">
+        <h2 class="card-heading">Relacionado</h2>
+        <div class="card" style="padding: 1rem; margin-bottom: 0.75rem;">
+          <p style="font-size: 0.85rem;">
+            <a href={`${base}es/career-guide/roles/design/`}>🧩 Roles de diseño de juegos &rarr;</a>
+          </p>
+        </div>
+        <div class="card" style="padding: 1rem; margin-bottom: 0.75rem;">
+          <p style="font-size: 0.85rem;">
+            <a href={`${base}es/career-guide/roles/marketing/`}>📣 Roles de marketing &rarr;</a>
+          </p>
+        </div>
+        <div class="card" style="padding: 1rem;">
+          <p style="font-size: 0.85rem;">
+            <a href={`${base}es/career-guide/job-boards/`}>Páginas de empleo &rarr;</a>
+          </p>
+        </div>
+      </aside>
+    </div>
+  </WikiLayout>
+</BaseLayout>

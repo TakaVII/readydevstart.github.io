@@ -1,0 +1,83 @@
+---
+import BaseLayout from "../../../../layouts/BaseLayout.astro";
+import WikiLayout from "../../../../layouts/WikiLayout.astro";
+const base = import.meta.env.BASE_URL;
+
+const boards = [
+  { name: "Work With Indies", url: "https://www.workwithindies.com/", description: "Página de empleo enfocada en equipos indie (independientes), con ofertas aptas para trabajo remoto en todas las disciplinas." },
+  { name: "Remote Game Jobs", url: "https://remotegamejobs.com/", description: "Ofertas remotas seleccionadas en la industria de los videojuegos." },
+  { name: "Hitmarker", url: "https://hitmarker.net/", description: "Página de empleo de videojuegos y esports (deportes electrónicos), con ofertas de estudios de todo el mundo." },
+  { name: "GameJobs.co", url: "https://gamejobs.co/", description: "Reúne empleos de la industria de estudios grandes e indie." },
+  { name: "GameJobs.com", url: "https://jobs.gamejobs.com/jobs", description: "Plataforma de ofertas de empleo para profesionales de la industria de los videojuegos." },
+  { name: "Game Dev Jobs", url: "https://gamedevjobs.com/", description: "Página de empleo dedicada a puestos de desarrollo de videojuegos." },
+  { name: "GamesIndustry.biz", url: "https://jobs.gamesindustry.biz/", description: "Ofertas de empleo de un medio importante de noticias de la industria de los videojuegos." },
+  { name: "IGDA Careers", url: "https://careers.igda.org/", description: "Centro de carreras y página de empleo de la International Game Developers Association (asociación internacional de desarrolladores de juegos)." },
+  { name: "Games Jobs Direct", url: "https://www.gamesjobsdirect.com/", description: "Ofertas publicadas directamente por estudios de videojuegos de todo el mundo." },
+  { name: "InGame Job", url: "https://ingamejob.com/", description: "Ofertas de la industria con datos de salarios y perfiles de empresas." },
+  { name: "XP Game Jobs", url: "https://xpgamejobs.com/", description: "Ofertas seleccionadas de la industria para profesionales con experiencia." },
+  { name: "Grackle HQ", url: "https://gracklehq.com/jobs", description: "Página de empleo impulsada por la comunidad de la industria." },
+  { name: "TEN.gg", url: "https://ten.gg/jobs", description: "Página de empleo y plataforma para crear contactos profesionales (networking) en la industria." },
+  { name: "Itch Jobs", url: "https://itch.io/jobs", description: "Ofertas de empleo en la popular plataforma de juegos indie." },
+  { name: "Artstation", url: "https://www.artstation.com/jobs/all", description: "Página de empleo enfocada en arte, ideal para artistas de videojuegos y roles visuales." },
+  { name: "WriteFinder", url: "https://www.writefinder.com/#jobs", description: "Ofertas para diseñadores narrativos, guionistas y creadores de contenido en videojuegos." },
+  { name: "LinkedIn", url: "https://www.linkedin.com/jobs/", description: "Filtra la enorme base de empleos de LinkedIn para ver solo roles de videojuegos." },
+  { name: "Glassdoor", url: "https://www.glassdoor.com/Job/index.htm", description: "Ofertas de empleo con reseñas de empresas e información de salarios." },
+  { name: "Indeed", url: "https://www.indeed.com/worldwide", description: "Buscador amplio de empleo con muchas ofertas de desarrollo de videojuegos en todo el mundo." },
+];
+---
+
+<BaseLayout title="Dónde buscar trabajo en videojuegos: páginas de empleo" description="Páginas de empleo especializadas en roles de desarrollo de videojuegos, desde estudios AAA (los estudios grandes) hasta equipos indie y empleos remotos." activeNav="career-guide" lang="es">
+  <WikiLayout title="Páginas de empleo en videojuegos" activeNav="career-guide" activeSidebar="job-boards" lang="es">
+    <p>
+      ¿Quieres conseguir tu primer trabajo en la industria de los videojuegos, o el siguiente?
+      Estas páginas de empleo se especializan en puestos de desarrollo de videojuegos, desde
+      estudios AAA (los estudios grandes) hasta equipos indie (independientes).
+    </p>
+    <p>La mayoría de las ofertas están en inglés y cada una dice si es remota, desde qué países contrata y qué nivel pide: revisa eso antes de postularte. LinkedIn e Indeed tienen interfaz en español.</p>
+
+    <div class="career-layout">
+      <aside class="career-sidebar">
+        <h2 class="card-heading">Navegación rápida</h2>
+        <div class="card" style="padding: 1rem; margin-bottom: 0.75rem;">
+          <p style="font-size: 0.85rem;">
+            <a href={`${base}es/career-guide/roles/`}>← Ver roles</a>
+          </p>
+        </div>
+        <div class="card" style="padding: 1rem;">
+          <p style="font-size: 0.85rem;">
+            <a href={`${base}es/career-guide/resources/`}>Lista de recursos →</a>
+          </p>
+        </div>
+      </aside>
+
+      <div class="career-main">
+        <div class="card-grid" style="grid-template-columns: 1fr;">
+          {boards.map((board) => (
+            <div class="card">
+              <h2 class="card-heading">
+                <a href={board.url} target="_blank" rel="noopener noreferrer">{board.name} ↗</a>
+              </h2>
+              <p>{board.description}</p>
+            </div>
+          ))}
+        </div>
+
+        <div class="callout callout-tip" style="margin-top: 1.5rem;">
+          <strong>💡 Consejo:</strong> Activa alertas de empleo en varias páginas y adapta tu currículum
+          a cada postulación. Muchos estudios también publican sus vacantes en su propio sitio web antes
+          que en otros lugares.
+        </div>
+      </div>
+
+      <aside class="career-sidebar">
+        <h2 class="card-heading">Consejos</h2>
+        <div class="card" style="padding: 1rem;">
+          <strong>📝 El portafolio primero</strong>
+          <p style="font-size: 0.85rem; margin-top: 0.35rem;">
+            La mayoría de los roles en videojuegos valora un portafolio sólido por encima de las credenciales formales. Empieza a crear el tuyo hoy.
+          </p>
+        </div>
+      </aside>
+    </div>
+  </WikiLayout>
+</BaseLayout>

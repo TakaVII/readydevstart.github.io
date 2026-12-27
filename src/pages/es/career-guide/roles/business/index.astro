@@ -1,0 +1,116 @@
+---
+import BaseLayout from "../../../../../layouts/BaseLayout.astro";
+import WikiLayout from "../../../../../layouts/WikiLayout.astro";
+const base = import.meta.env.BASE_URL;
+
+const roles = [
+  { name: "Product Manager", slug: "product-manager", es: "gerente de producto", description: "Los product managers deciden qué se crea después en un juego ya lanzado, usando datos de jugadores e ingresos." },
+  { name: "Business Development Executive", slug: "business-development-executive", es: "ejecutivo de desarrollo de negocios", description: "Business development consigue socios, plataformas y acuerdos que le dan dinero o más audiencia a un juego." },
+  { name: "User Acquisition Specialist", slug: "user-acquisition-specialist", es: "especialista en conseguir jugadores nuevos", description: "Consiguen jugadores nuevos con anuncios: prueban qué anuncio trae jugadores que se quedan, al menor costo posible." },
+  { name: "Specialist Lawyer", slug: "specialist-lawyer", es: "abogado especializado en videojuegos", description: "Los abogados de videojuegos se encargan de la propiedad intelectual (derechos sobre el juego y sus contenidos), los contratos, la privacidad y las reglas de las plataformas, para que un estudio pueda lanzar su juego sin problemas legales." },
+  { name: "Human Resources Specialist", slug: "human-resources-specialist", es: "especialista en recursos humanos", description: "Los especialistas en recursos humanos contratan, incorporan a quienes entran (onboarding) y cuidan a las personas de un equipo." },
+  { name: "Financial Specialist", slug: "financial-specialist", es: "especialista en finanzas", description: "Los especialistas financieros llevan presupuestos, pronósticos y flujo de efectivo para que un estudio no se quede sin dinero." },
+  { name: "Office/Studio Manager", slug: "office-studio-manager", es: "gerente de oficina o estudio", description: "Los gerentes de estudio mantienen funcionando la oficina, el equipamiento y la operación diaria." }
+];
+
+const skills = [
+  "Trabajo ágil (Agile)",
+  "Habilidades analíticas",
+  "Construcción de marca (branding)",
+  "Presupuestos",
+  "Comunicación empresarial",
+  "Resolución de conflictos",
+  "Comunicación corporativa",
+  "Instrucciones creativas (briefs: qué pieza crear, para quién y con qué mensaje)",
+  "Marketing digital",
+  "Gestión de eventos",
+  "Análisis financiero",
+  "Trato y comunicación con personas",
+  "Investigación de mercado",
+  "Estrategia de medios",
+  "Negociación",
+  "Habilidades de presentación",
+  "Gestión de programas (varios proyectos a la vez)",
+  "Gestión de proyectos",
+  "Gestión de las partes interesadas (socios, clientes y equipo)",
+  "Narrativa",
+  "Comunicación escrita"
+];
+
+const courses = [
+  { name: "The GameDev Business Handbook", url: "https://www.gamedevbizbook.com/" },
+  { name: "Naavik: análisis del negocio de videojuegos, boletín por correo y podcast", url: "https://naavik.co/" },
+  { name: "GameDiscoverCo Newsletter, de Simon Carless (nivel gratuito)", url: "https://newsletter.gamediscover.co/" },
+  { name: "Deconstructor of Fun: análisis de juegos gratuitos con compras dentro del juego (free-to-play) y podcast", url: "https://www.deconstructoroffun.com/" }
+];
+---
+
+<BaseLayout title="Negocios en videojuegos: roles comerciales y de gestión" description="Conoce los roles de negocios en videojuegos: product manager (gerente de producto), desarrollo de negocios, captación de usuarios, finanzas, recursos humanos, legal y gestión de estudio." activeNav="career-guide" lang="es">
+  <WikiLayout title="Roles de negocios" activeNav="career-guide" activeSidebar="roles" lang="es">
+    <p>Los roles de negocios mantienen un estudio financiado, dentro de la ley y con el personal necesario. El product manager (gerente de producto) decide qué entra en el juego y revisa si los jugadores lo usan y si da ingresos, business development (desarrollo de negocios) crea alianzas, user acquisition (conseguir jugadores nuevos con anuncios), y abogados, finanzas, recursos humanos y gerentes de estudio se encargan del resto. Cada rol de abajo explica el trabajo y cómo entra la gente a él.</p>
+
+    <div class="career-layout">
+      <aside class="career-sidebar">
+        <h2 class="card-heading">Roles de negocios</h2>
+        {roles.map((r) => (
+          <a href={`${base}career-guide/roles/business/${r.slug}/`} class="card" style="padding: 0.75rem; margin-bottom: 0.5rem; text-decoration: none; display: block;">
+            <strong style="font-size: 0.9rem;">{r.name} (en inglés por ahora)</strong>
+          </a>
+        ))}
+        <div style="margin-top: 1rem;">
+          <a href={`${base}es/career-guide/roles/`} class="btn btn-gold" style="font-size: 0.8rem; padding: 0.4rem 0.8rem;">&larr; Todos los roles</a>
+        </div>
+      </aside>
+
+      <div class="career-main">
+        <div class="card-grid">
+          {roles.map((role) => (
+            <a href={`${base}career-guide/roles/business/${role.slug}/`} class="card" style="text-decoration:none;">
+              <h2 class="card-heading">{role.name}</h2>
+              <p>{role.description}</p>
+              <span class="btn btn-pink" style="font-size: 0.8rem; padding: 0.3rem 0.6rem; margin-top: 0.5rem; display: inline-block;">Ver rol (en inglés por ahora) &rarr;</span>
+            </a>
+          ))}
+        </div>
+
+        <div class="card" style="margin-top: 1.5rem;">
+          <h2 class="card-heading">Habilidades necesarias</h2>
+          <p style="font-size:0.9rem;">Lista completa de la disciplina, no un orden de aprendizaje: empieza por las que ya usas en tus proyectos y suma el resto según el rol que busques.</p>
+          <div style="display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.75rem;">
+            {skills.map((s) => (
+              <span style="background: var(--color-bg); border: 1px solid var(--color-dark); border-radius: 4px; padding: 0.3rem 0.6rem; font-size: 0.85rem;">{s}</span>
+            ))}
+          </div>
+        </div>
+
+        <div class="card" style="margin-top: 1.5rem;">
+          <h2 class="card-heading">Cursos y recursos</h2>
+          <ul>
+            {courses.map((c) => (
+              <li><a href={c.url} target="_blank" rel="noopener noreferrer">{c.name}</a></li>
+            ))}
+          </ul>
+        </div>
+      </div>
+
+      <aside class="career-sidebar">
+        <h2 class="card-heading">Relacionado</h2>
+        <div class="card" style="padding: 1rem; margin-bottom: 0.75rem;">
+          <p style="font-size: 0.85rem;">
+            <a href={`${base}es/career-guide/roles/audio/`}>🎵 Roles de audio y música &rarr;</a>
+          </p>
+        </div>
+        <div class="card" style="padding: 1rem; margin-bottom: 0.75rem;">
+          <p style="font-size: 0.85rem;">
+            <a href={`${base}es/career-guide/roles/programming/`}>💻 Roles de ingeniería y programación &rarr;</a>
+          </p>
+        </div>
+        <div class="card" style="padding: 1rem;">
+          <p style="font-size: 0.85rem;">
+            <a href={`${base}es/career-guide/job-boards/`}>Páginas de empleo &rarr;</a>
+          </p>
+        </div>
+      </aside>
+    </div>
+  </WikiLayout>
+</BaseLayout>

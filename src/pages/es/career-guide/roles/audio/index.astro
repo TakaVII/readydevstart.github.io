@@ -1,0 +1,120 @@
+---
+import BaseLayout from "../../../../../layouts/BaseLayout.astro";
+import WikiLayout from "../../../../../layouts/WikiLayout.astro";
+const base = import.meta.env.BASE_URL;
+
+const roles = [
+  { name: "Audio Programmer", slug: "audio-programmer", es: "programador de audio", description: "Construye los sistemas que reproducen, mezclan y cambian el sonido dentro del juego." },
+  { name: "Audio Producer", slug: "audio-producer", es: "productor de audio", description: "Dirige el equipo de audio: presupuesto, cronograma, selección de voces y entrega." },
+  { name: "Composer", slug: "composer", es: "compositor", description: "Escribe la música y define cómo cambia mientras juegas." },
+  { name: "Foley Artist", slug: "foley-artist", es: "artista de efectos de sonido grabados en estudio", description: "Crea sonidos cotidianos con objetos reales en un estudio, la técnica llamada foley: pasos, tela, puertas e impactos." },
+  { name: "Sound Designer", slug: "sound-designer", es: "diseñador de sonido", description: "El sound designer, o diseñador de sonido, crea e implementa los sonidos que escucha el jugador: armas, interfaz (UI), ambiente y criaturas." },
+  { name: "Voiceover Artist", slug: "voiceover-artist", es: "actor o actriz de voz", description: "Interpreta a los personajes con su voz: diálogo, sonidos de esfuerzo, frases cortas de combate (barks) y narración." }
+];
+
+const skills = [
+  "Edición de audio",
+  "Herramientas de edición de audio",
+  "Ingeniería de audio",
+  "Implementación de audio",
+  "Localización de audio",
+  "Mezcla de audio",
+  "Procesamiento de audio",
+  "Producción de audio",
+  "Programación de audio",
+  "Grabación de audio",
+  "Creatividad",
+  "Foley (sonidos grabados a mano)",
+  "Teoría musical",
+  "Resolución de problemas",
+  "Escribir código que controla el comportamiento del juego (scripting)",
+  "Sound design (diseño de sonido)",
+  "Efectos de sonido",
+  "Reconocimiento de voz"
+];
+
+const courses = [
+  { name: "Game Audio Learning - Community Resources", url: "https://www.gameaudiolearning.com/resources" },
+  { name: "Wwise-101 - Free Wwise course by Audiokinetic", url: "https://www.audiokinetic.com/en/courses/wwise101/" },
+  { name: "FMOD Learning Resources - Free docs and video tutorials", url: "https://www.fmod.com/learn" },
+  { name: "Game Audio Network Guild (G.A.N.G.) - Game audio community", url: "https://www.audiogang.org/" },
+  { name: "Game Audio Resource -Implementation Guides & SFX Libraries", url: "https://gameaudioresource.com/" },
+  { name: "jsfxr - Free 8-bit sound maker and sfx generator", url: "https://sfxr.me/" },
+  { name: "Beepbox - Free online tool for sketching and sharing instrumental music", url: "https://www.beepbox.co/#9n31s0k0l00e03t2ma7g0fj07r1i0o432T1v1uc0f10l7q011d23A4F3B5Q0506Pd474E361963279T6v1u74f10q8q00d03W4E122T7v1u21f30j61552n8q011d07H_SJ5JJFAAAkAAAh8IcE0T2v1u15f10w4qw02d03w0E0b4h400000000h4g000000014h000000004h400000000p16000000" },
+  { name: "ChipTone - Free tool for generating sfx", url: "https://sfbgames.itch.io/chiptone" }
+];
+
+const description = "Trabajos de audio y música en videojuegos: los roles de diseñador de sonido, compositor, foley, productor de audio, actor o actriz de voz y programador de audio, con habilidades y recursos.";
+---
+
+<BaseLayout title="Trabajos de audio y música en videojuegos: roles y habilidades" description={description} activeNav="career-guide" lang="es">
+  <WikiLayout title="Roles de audio y música" activeNav="career-guide" activeSidebar="roles" summary={description} lang="es">
+    <p>Los roles de audio hacen todo lo que escucha el jugador: la música, los efectos de sonido, las voces y los sistemas que los reproducen dentro del juego. Cada rol de abajo cubre una parte de ese trabajo y cómo armar un video o audio de muestra de tu trabajo (demo reel) para ese rol. Los nombres de rol quedan en inglés porque así aparecen en las ofertas de empleo.</p>
+
+    <div class="career-layout">
+      <aside class="career-sidebar">
+        <h2 class="card-heading">Roles de audio y música</h2>
+        <p style="font-size: 0.85rem;">Las guías de cada rol están en inglés por ahora.</p>
+        {roles.map((r) => (
+          <a href={`${base}career-guide/roles/audio/${r.slug}/`} class="card" style="padding: 0.75rem; margin-bottom: 0.5rem; text-decoration: none; display: block;">
+            <strong style="font-size: 0.9rem;">{r.name}</strong>{r.es && <span style="display:block; font-size:0.8rem; opacity:0.8;">{r.es}</span>}
+          </a>
+        ))}
+        <div style="margin-top: 1rem;">
+          <a href={`${base}es/career-guide/roles/`} class="btn btn-gold" style="font-size: 0.8rem; padding: 0.4rem 0.8rem;">&larr; Todos los roles</a>
+        </div>
+      </aside>
+
+      <div class="career-main">
+        <div class="card-grid">
+          {roles.map((role) => (
+            <a href={`${base}career-guide/roles/audio/${role.slug}/`} class="card" style="text-decoration:none;">
+              <h2 class="card-heading">{role.name}</h2>
+              <p>{role.description}</p>
+              <span class="btn btn-pink" style="font-size: 0.8rem; padding: 0.3rem 0.6rem; margin-top: 0.5rem; display: inline-block;">Ver rol (en inglés por ahora) &rarr;</span>
+            </a>
+          ))}
+        </div>
+
+        <div class="card" style="margin-top: 1.5rem;">
+          <h2 class="card-heading">Habilidades que se usan</h2>
+          <p style="font-size:0.9rem;">Lista completa de la disciplina, no un orden de aprendizaje: empieza por las que ya usas en tus proyectos y suma el resto según el rol que busques.</p>
+          <div style="display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.75rem;">
+            {skills.map((s) => (
+              <span style="background: var(--color-bg); border: 1px solid var(--color-dark); border-radius: 4px; padding: 0.3rem 0.6rem; font-size: 0.85rem;">{s}</span>
+            ))}
+          </div>
+        </div>
+
+        <div class="card" style="margin-top: 1.5rem;">
+          <h2 class="card-heading">Cursos y recursos</h2>
+          <p>Recursos externos, en inglés por ahora.</p>
+          <ul>
+            {courses.map((c) => (
+              <li><a href={c.url} target="_blank" rel="noopener noreferrer">{c.name}</a></li>
+            ))}
+          </ul>
+        </div>
+      </div>
+
+      <aside class="career-sidebar">
+        <h2 class="card-heading">Relacionados</h2>
+        <div class="card" style="padding: 1rem; margin-bottom: 0.75rem;">
+          <p style="font-size: 0.85rem;">
+            <a href={`${base}es/career-guide/roles/art/`}>🎨 Roles de arte &rarr;</a>
+          </p>
+        </div>
+        <div class="card" style="padding: 1rem; margin-bottom: 0.75rem;">
+          <p style="font-size: 0.85rem;">
+            <a href={`${base}es/career-guide/roles/business/`}>💼 Roles de negocios &rarr;</a>
+          </p>
+        </div>
+        <div class="card" style="padding: 1rem;">
+          <p style="font-size: 0.85rem;">
+            <a href={`${base}es/career-guide/job-boards/`}>Páginas de empleo &rarr;</a>
+          </p>
+        </div>
+      </aside>
+    </div>
+  </WikiLayout>
+</BaseLayout>

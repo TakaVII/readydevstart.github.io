@@ -338,9 +338,10 @@ export const searchItems: SearchItem[] = [
 
 
 /**
- * Spanish search index (Oleada 1). Quest Logs, Blueprints, Equipment, Tools
- * and About are published in Spanish and link to /es/...; the Career Guide
- * is still English and says so. Keep titles, descriptions and tags in the
+ * Spanish search index (Oleadas 1-2). Quest Logs, Blueprints, Equipment,
+ * Tools, About and the Career Guide hubs are published in Spanish and link
+ * to /es/...; individual role pages are still English and say so. Keep
+ * titles, descriptions and tags in the
  * Spanish a reader who does not speak English will type.
  */
 export const searchItemsEs: SearchItem[] = [
@@ -365,6 +366,18 @@ export const searchItemsEs: SearchItem[] = [
   { id: 'es-tools', title: 'Herramientas populares gratuitas', category: 'Herramientas', description: 'Herramientas y plantillas gratuitas para crear, planificar y lanzar tu juego.', url: 'es/tools/', icon: '🧰', tags: ['herramientas', 'gratis', 'utilidades'] },
   { id: 'es-auditor', title: 'Auditor de página y wishlists de Steam', category: 'Herramientas', description: 'Revisa tu página de Steam: puntaje, percentil de género y qué mejorar antes del lanzamiento.', url: 'es/tools/steam-auditor/', icon: '🚀', tags: ['steam', 'wishlists', 'página', 'marketing', 'auditor'] },
   { id: 'es-about', title: 'Acerca de Ready Dev Start', category: 'General', description: 'Qué es esta wiki gratuita y quién la hace.', url: 'es/about/', icon: '💡', tags: ['acerca de', 'indie game academy', 'iga', 'comunidad'] },
-  { id: 'es-career', title: 'Guía de carreras: 67 roles', category: 'Carreras', description: 'Qué hace cada rol de la industria, qué aprender y qué poner en tu portafolio. En inglés por ahora.', url: 'career-guide/', icon: '🎯', tags: ['trabajo', 'empleo', 'roles', 'carrera', 'portafolio'] },
-  { id: 'es-job-boards', title: 'Páginas de empleo de videojuegos', category: 'Carreras', description: 'Dónde se publican los empleos de la industria, incluidos remotos. En inglés por ahora.', url: 'career-guide/job-boards/', icon: '💼', tags: ['trabajo', 'empleo', 'vacantes', 'remoto'] },
+  { id: 'es-career', title: 'Cómo conseguir trabajo en videojuegos: guía de carreras', category: 'Carreras', description: '67 roles en 10 disciplinas, páginas de empleo y recursos para prepararte.', url: 'es/career-guide/', icon: '🎯', tags: ['trabajo', 'empleo', 'roles', 'carrera', 'portafolio', 'cómo conseguir trabajo'] },
+  { id: 'es-roles', title: 'Trabajos en videojuegos: los 67 roles por disciplina', category: 'Carreras', description: 'Qué hace cada rol, qué aprender primero y cómo entrar a la industria.', url: 'es/career-guide/roles/', icon: '🎭', tags: ['roles', 'trabajos', 'disciplinas', 'empleo'] },
+  { id: 'es-job-boards', title: 'Dónde buscar trabajo en videojuegos: páginas de empleo', category: 'Carreras', description: 'Dónde se publican los empleos de la industria, incluidos remotos.', url: 'es/career-guide/job-boards/', icon: '💼', tags: ['trabajo', 'empleo', 'vacantes', 'remoto', 'buscar trabajo'] },
+  { id: 'es-career-resources', title: 'Recursos gratuitos para trabajar en videojuegos', category: 'Carreras', description: 'Contactos, mentorías, portafolio y consejos para buscar empleo en la industria.', url: 'es/career-guide/resources/', icon: '📚', tags: ['recursos', 'mentoría', 'portafolio', 'contactos', 'networking'] },
+  { id: 'es-roles-design', title: 'Cómo ser diseñador de videojuegos', category: 'Carreras', description: 'Roles de diseño: game designer, level designer, narrativa, sistemas y UX/UI.', url: 'es/career-guide/roles/design/', icon: '🧩', tags: ['diseñador', 'game designer', 'diseño', 'niveles'] },
+  { id: 'es-roles-programming', title: 'Cómo ser programador de videojuegos', category: 'Carreras', description: 'Roles de programación: gameplay, motor, gráficos, red, herramientas e IA.', url: 'es/career-guide/roles/programming/', icon: '💻', tags: ['programador', 'programación', 'código', 'gameplay programmer'] },
+  { id: 'es-roles-art', title: 'Trabajos de arte en videojuegos', category: 'Carreras', description: 'Roles de artista: concepto, personajes, entornos, iluminación, texturas y VFX.', url: 'es/career-guide/roles/art/', icon: '🎨', tags: ['arte', 'artista', 'concept artist', '3d'] },
+  { id: 'es-roles-animation', title: 'Cómo ser animador de videojuegos', category: 'Carreras', description: 'Roles de animación: personajes, cinemáticas, captura de movimiento y rigging.', url: 'es/career-guide/roles/animation/', icon: '🎬', tags: ['animador', 'animación', 'rigging', 'mocap'] },
+  { id: 'es-roles-audio', title: 'Trabajos de audio y música en videojuegos', category: 'Carreras', description: 'Composición, diseño de sonido, voces y programación de audio.', url: 'es/career-guide/roles/audio/', icon: '🎵', tags: ['audio', 'música', 'sonido', 'compositor'] },
+  { id: 'es-roles-marketing', title: 'Marketing de videojuegos: roles', category: 'Carreras', description: 'Comunidad, redes sociales, contenido, campañas y relaciones públicas.', url: 'es/career-guide/roles/marketing/', icon: '📣', tags: ['marketing', 'community manager', 'redes sociales'] },
+  { id: 'es-roles-production', title: 'Producción de videojuegos: roles de productor', category: 'Carreras', description: 'Productores y gestión de proyectos: cronogramas, presupuestos y equipos.', url: 'es/career-guide/roles/production/', icon: '📊', tags: ['productor', 'producción', 'proyectos'] },
+  { id: 'es-roles-qa', title: 'Cómo trabajar en QA de videojuegos', category: 'Carreras', description: 'Pruebas de calidad: playtester, QA analyst, QA engineer y localización.', url: 'es/career-guide/roles/qa/', icon: '🔍', tags: ['qa', 'pruebas', 'tester', 'calidad'] },
+  { id: 'es-roles-business', title: 'Negocios en videojuegos: roles comerciales', category: 'Carreras', description: 'Producto, desarrollo de negocios, finanzas, legal y recursos humanos.', url: 'es/career-guide/roles/business/', icon: '💼', tags: ['negocios', 'producto', 'finanzas', 'legal'] },
+  { id: 'es-roles-infrastructure', title: 'Infraestructura y LiveOps en videojuegos', category: 'Carreras', description: 'Juegos en vivo tras el lanzamiento: servidores, datos y soporte.', url: 'es/career-guide/roles/infrastructure/', icon: '🖧', tags: ['liveops', 'datos', 'servidores', 'soporte'] },
 ];

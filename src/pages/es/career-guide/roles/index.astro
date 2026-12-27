@@ -1,0 +1,133 @@
+---
+import BaseLayout from "../../../../layouts/BaseLayout.astro";
+import WikiLayout from "../../../../layouts/WikiLayout.astro";
+const base = import.meta.env.BASE_URL;
+
+const roleDisciplines = [
+  {
+    name: "Animación",
+    icon: "🎬",
+    href: `${base}es/career-guide/roles/animation/`,
+    description: "Haz que los personajes y las criaturas se muevan: fotogramas clave (keyframes), captura de movimiento (mocap), esqueletos digitales para animar (rigs) y efectos.",
+    roles: ["Character Animator (animador de personajes)", "Cinematic Animator (animador de escenas cinemáticas)", "Motion Capture Artist (artista de captura de movimiento)", "Technical Animator (animador técnico)", "UX/UI Animator (animador de experiencia e interfaz de usuario)", "VFX Animator (animador de efectos visuales)", "Rigging Artist (artista que crea los esqueletos digitales para animar)"],
+  },
+  {
+    name: "Arte",
+    icon: "🎨",
+    href: `${base}es/career-guide/roles/art/`,
+    description: "Crea lo que ve el jugador: arte conceptual, personajes, entornos, iluminación e interfaz de usuario (UI).",
+    roles: ["3D Modeling Artist (artista de modelado 3D)", "Concept Artist (artista conceptual)", "Character Artist (artista de personajes)", "Environment Artist (artista de entornos)", "Lighting Artist (artista de iluminación)", "Storyboard Artist (artista de viñetas del guion gráfico (storyboard))", "Texture Artist (artista de texturas)", "Technical Artist (artista técnico)", "VFX Artist (artista de efectos visuales)", "UX/UI Artist (artista de experiencia e interfaz de usuario)"],
+  },
+  {
+    name: "Audio y música",
+    icon: "🎵",
+    href: `${base}es/career-guide/roles/audio/`,
+    description: "Música, efectos de sonido, voces y el código que los reproduce.",
+    roles: ["Audio Programmer (programador de audio)", "Audio Producer (productor de audio)", "Composer (compositor)", "Foley Artist (artista de efectos de sonido grabados en estudio)", "Sound Designer (diseñador de sonido)", "Voiceover Artist (actor o actriz de voz)"],
+  },
+  {
+    name: "Negocios",
+    icon: "💼",
+    href: `${base}es/career-guide/roles/business/`,
+    description: "Dinero, contratación, contratos, alianzas y el funcionamiento diario del estudio.",
+    roles: ["Product Manager (gerente de producto)", "Business Development Executive (ejecutivo de desarrollo de negocios)", "User Acquisition Specialist (especialista en conseguir jugadores nuevos)", "Specialist Lawyer (abogado especializado en videojuegos)", "Human Resources Specialist (especialista en recursos humanos)", "Financial Specialist (especialista en finanzas)", "Office/Studio Manager (gerente de oficina o estudio)"],
+  },
+  {
+    name: "Diseño de juegos",
+    icon: "🧩",
+    href: `${base}es/career-guide/roles/design/`,
+    description: "Reglas, sistemas, niveles e historias: decide qué hace el jugador y por qué.",
+    roles: ["Game Designer (diseñador de juegos)", "Level Designer (diseñador de niveles)", "Narrative Designer/Writer (diseñador narrativo y guionista)", "Gameplay Designer (diseñador de jugabilidad)", "System Designer (diseñador de sistemas)", "UX/UI Designer (diseñador de experiencia e interfaz de usuario)", "Technical Designer (diseñador técnico)"],
+  },
+  {
+    name: "Programación",
+    icon: "💻",
+    href: `${base}es/career-guide/roles/programming/`,
+    description: "Crea los sistemas y la tecnología que hacen que los juegos funcionen.",
+    roles: ["AI Programmer (programador de inteligencia artificial)", "Gameplay Programmer (programador de jugabilidad)", "Generalist Programmer (programador generalista)", "VR Programmer (programador de realidad virtual)", "Tools Programmer (programador de herramientas)", "Network Engineer (ingeniero de redes)", "Engine Programmer (programador del motor de juego)", "Graphics Programmer (programador de gráficos)", "Audio Programmer (programador de audio)", "UX/UI Programmer (programador de experiencia e interfaz de usuario)", "Physics Programmer (programador de física)"],
+  },
+  {
+    name: "Infraestructura y LiveOps",
+    icon: "🖧",
+    href: `${base}es/career-guide/roles/infrastructure/`,
+    description: "LiveOps es operar un juego después del lanzamiento: servidores, datos, eventos y soporte a jugadores.",
+    roles: ["LiveOps Engineer (ingeniero de operación de juegos en vivo)", "Data Analyst (analista de datos)", "Customer Support Specialist (especialista en atención al cliente)", "Data Scientist (científico de datos)"],
+  },
+  {
+    name: "Marketing",
+    icon: "📣",
+    href: `${base}es/career-guide/roles/marketing/`,
+    description: "Haz que los jugadores descubran un juego, lo compren y se queden.",
+    roles: ["Social Media Specialist (especialista en redes sociales)", "Community Manager (gestor de comunidad)", "Influencer Marketer (especialista en campañas con influencers, personas con audiencia en redes)", "Content Marketer (especialista en marketing de contenidos)", "Campaign Specialist (especialista en campañas)", "PR Specialist (especialista en relaciones públicas)", "Performance Marketer (especialista en marketing de resultados, la publicidad que se mide por resultados)"],
+  },
+  {
+    name: "Producción",
+    icon: "📊",
+    href: `${base}es/career-guide/roles/production/`,
+    description: "Cronogramas, presupuestos y equipos: logra que el juego se lance.",
+    roles: ["Game Producer (productor de juegos)", "Executive Producer (productor ejecutivo)", "Publishing Manager/Producer (responsable de la publicación del juego)", "Project Manager (gerente de proyecto)", "Operations Manager (gerente de operaciones)"],
+  },
+  {
+    name: "QA (pruebas de calidad)",
+    icon: "🔍",
+    href: `${base}es/career-guide/roles/qa/`,
+    description: "Encuentra lo que se rompe antes que los jugadores y documéntalo en reportes claros.",
+    roles: ["Playtester (persona que prueba el juego y da su opinión)", "QA Analyst (analista de pruebas de calidad)", "QA Engineer (ingeniero de pruebas de calidad)", "Localization Tester (probador de la versión del juego en otros idiomas)"],
+  },
+];
+const description = "Explora todos los trabajos en videojuegos por disciplina: animación, arte y audio, además de diseño de juegos, programación, producción, QA (pruebas de calidad), marketing y negocios.";
+---
+
+<BaseLayout title="Trabajos en videojuegos: los 67 roles por disciplina" description={description} activeNav="career-guide" lang="es">
+  <WikiLayout title="Trabajos en videojuegos por disciplina" activeNav="career-guide" activeSidebar="roles" summary={description} lang="es">
+    <p>
+      67 roles, 10 disciplinas. Elige una para ver qué hace cada trabajo en el día a día, qué aprender primero y cómo conseguir el primer trabajo en el área. Los nombres de rol quedan en inglés porque así aparecen en las ofertas de empleo; junto a cada uno va su explicación en español.
+    </p>
+
+    <!-- 3-column layout: sidebar | main | sidebar -->
+    <div class="career-layout">
+      <aside class="career-sidebar">
+        <h2 class="card-heading">Disciplinas</h2>
+        {roleDisciplines.map((d) => (
+          <a href={d.href} class="card" style="text-decoration:none; display:block;">
+            <span style="font-size:1.25rem;">{d.icon}</span>
+            <strong>{d.name}</strong>
+          </a>
+        ))}
+      </aside>
+
+      <div class="career-main">
+        <div class="card-grid">
+          {roleDisciplines.map((discipline) => (
+            <a href={discipline.href} class="card" style="text-decoration:none;">
+              <div class="card-icon">{discipline.icon}</div>
+              <h2 class="card-heading">{discipline.name}</h2>
+              <p>{discipline.description}</p>
+              <ul style="margin-top: 0.5rem; font-size: 0.85rem;">
+                {discipline.roles.map((role) => (
+                  <li>{role}</li>
+                ))}
+              </ul>
+            </a>
+          ))}
+        </div>
+      </div>
+
+      <aside class="career-sidebar">
+        <h2 class="card-heading">Enlaces rápidos</h2>
+        <div class="card" style="padding: 1rem; margin-bottom: 0.75rem;">
+          <strong>🎯 ¿No sabes por dónde empezar?</strong>
+          <p style="font-size: 0.85rem; margin-top: 0.35rem;">
+            Mira la <a href={`${base}es/career-guide/resources/`}>lista de recursos</a> para guías de carrera y autoevaluaciones.
+          </p>
+        </div>
+        <div class="card" style="padding: 1rem;">
+          <strong>💼 ¿Ya quieres postularte?</strong>
+          <p style="font-size: 0.85rem; margin-top: 0.35rem;">
+            Revisa nuestro directorio de <a href={`${base}es/career-guide/job-boards/`}>páginas de empleo</a>.
+          </p>
+        </div>
+      </aside>
+    </div>
+  </WikiLayout>
+</BaseLayout>

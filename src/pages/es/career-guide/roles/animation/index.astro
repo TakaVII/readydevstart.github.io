@@ -1,0 +1,134 @@
+---
+import BaseLayout from "../../../../../layouts/BaseLayout.astro";
+import WikiLayout from "../../../../../layouts/WikiLayout.astro";
+const base = import.meta.env.BASE_URL;
+
+const roles = [
+  { name: "Character Animator", slug: "character-animator", es: "animador de personajes", description: "El character animator, o animador de personajes, crea movimientos realistas y expresivos para los personajes del juego." },
+  { name: "Cinematic Animator", slug: "cinematic-animator", es: "animador de escenas cinemáticas", description: "Crea secuencias de animación muy detalladas y guiadas por la historia para las escenas cinematográficas del juego." },
+  { name: "Motion Capture Artist", slug: "motion-capture-artist", es: "artista de captura de movimiento", description: "Trabaja con captura de movimiento (mocap): graba movimiento real y lo limpia para que funcione en un personaje del juego." },
+  { name: "Technical Animator", slug: "technical-animator", es: "animador técnico", description: "Construye los rigs (el esqueleto y los controles con los que se mueve un personaje) y las herramientas que hacen que la animación corra bien en el motor." },
+  { name: "UX/UI Animator", slug: "ux-ui-animator", es: "animador de experiencia e interfaz de usuario", description: "Anima menús, botones y respuestas visuales para que la interfaz se sienta clara y viva." },
+  { name: "VFX Animator", slug: "vfx-animator", es: "animador de efectos visuales", description: "Anima los efectos visuales (VFX) del juego: cómo se mueven y cambian en el tiempo los impactos de hechizos, explosiones, fuego y clima." },
+  { name: "Rigging Artist", slug: "rigging-artist", es: "artista que crea los esqueletos digitales para animar", description: "Hace el rigging: construye el esqueleto y los controles que los animadores usan para mover a un personaje." }
+];
+
+const skills = [
+  "Arte 2D",
+  "Modelado 3D",
+  "Animación",
+  "Composición artística",
+  "Simulaciones de tela, pelo y fluidos",
+  "Teoría del color",
+  "Concept art (arte conceptual)",
+  "Creación de contenido",
+  "Desarrollo de procesos creativos",
+  "Creatividad",
+  "Comunicación entre equipos",
+  "Principios de diseño",
+  "Integración en el motor de juego",
+  "Diseño gráfico",
+  "Ilustración",
+  "Animación dibujada a mano",
+  "Arte dibujado a mano",
+  "Ilustración",
+  "Iluminación",
+  "Renderizado sin tiempo real (imagen por imagen, para video)",
+  "Performance capture (captura de actuación)",
+  "Animación en pixel art",
+  "Pixel art (arte con píxeles)",
+  "Prototipado",
+  "Rigging (crear esqueletos y controles)",
+  "Storyboarding (guion gráfico)",
+  "Texturizado",
+  "Animación vectorial"
+];
+
+const courses = [
+  { name: "12 Principles of Animation (free video series) by Alan Becker", url: "https://www.youtube.com/watch?v=uDqjIdI4bF4" },
+  { name: "The 11 Second Club (free monthly animation contest and critique community)", url: "https://www.11secondclub.com/" },
+  { name: "Game Anim: Jonathan Cooper's Game Animation Site and Book", url: "https://www.gameanim.com/book/" },
+  { name: "Real Time VFX Forum (free community for game effects artists)", url: "https://realtimevfx.com/" },
+  { name: "ScreenSkills’ slides “What jobs are needed to make an animation”", url: "https://www.screenskills.com/media/3359/animation-slides-240120.pdf" },
+  { name: "Fundamentals of Animation Course by Aaron Blaise", url: "https://creatureartteacher.com/product/fundamentals-of-animation/" },
+  { name: "Creature of Art’s Animation Tutorials", url: "https://creatureartteacher.com/product-category/tutorials-lessons/animation-tutorials/" },
+  { name: "3D Animation & VFX Course by Vancouver Film School", url: "https://vfs.edu/programs/3D-animation-vfx" },
+  { name: "CGSpectrum Courses", url: "https://www.cgspectrum.com/" },
+  { name: "Animation/VFX Game Industry Job Postings by Chris Mayne", url: "https://docs.google.com/spreadsheets/d/1eR2oAXOuflr8CZeGoz3JTrsgNj3KuefbdXJOmNtjEVM/edit#gid=0" },
+  { name: "Into Games’ Junior Animator Database", url: "https://entrylevel.games/database/junior-animator" }
+];
+
+const description = "Cómo ser animador de videojuegos: los roles de animación, desde animador de personajes y cinemáticas hasta rigging, captura de movimiento y VFX, con habilidades y recursos para armar tu reel.";
+---
+
+<BaseLayout title="Cómo ser animador de videojuegos: roles de animación" description={description} activeNav="career-guide" lang="es">
+  <WikiLayout title="Roles de animación" activeNav="career-guide" activeSidebar="roles" summary={description} lang="es">
+    <p>Los animadores hacen que los personajes, los objetos y las interfaces se muevan: ciclos de caminata, ataques, expresiones faciales, escenas cinematográficas y movimiento de la interfaz (UI). Cada rol de abajo cubre un tipo de trabajo de animación, las habilidades que pide y cómo armar un video de muestra de tu trabajo (reel) para ese rol. Los nombres de rol quedan en inglés porque así aparecen en las ofertas de empleo.</p>
+
+    <div class="career-layout">
+      <aside class="career-sidebar">
+        <h2 class="card-heading">Roles de animación</h2>
+        <p style="font-size: 0.85rem;">Las guías de cada rol están en inglés por ahora.</p>
+        {roles.map((r) => (
+          <a href={`${base}career-guide/roles/animation/${r.slug}/`} class="card" style="padding: 0.75rem; margin-bottom: 0.5rem; text-decoration: none; display: block;">
+            <strong style="font-size: 0.9rem;">{r.name}</strong>{r.es && <span style="display:block; font-size:0.8rem; opacity:0.8;">{r.es}</span>}
+          </a>
+        ))}
+        <div style="margin-top: 1rem;">
+          <a href={`${base}es/career-guide/roles/`} class="btn btn-gold" style="font-size: 0.8rem; padding: 0.4rem 0.8rem;">&larr; Todos los roles</a>
+        </div>
+      </aside>
+
+      <div class="career-main">
+        <div class="card-grid">
+          {roles.map((role) => (
+            <a href={`${base}career-guide/roles/animation/${role.slug}/`} class="card" style="text-decoration:none;">
+              <h2 class="card-heading">{role.name}</h2>
+              <p>{role.description}</p>
+              <span class="btn btn-pink" style="font-size: 0.8rem; padding: 0.3rem 0.6rem; margin-top: 0.5rem; display: inline-block;">Ver rol (en inglés por ahora) &rarr;</span>
+            </a>
+          ))}
+        </div>
+
+        <div class="card" style="margin-top: 1.5rem;">
+          <h2 class="card-heading">Habilidades que se usan</h2>
+          <p style="font-size:0.9rem;">Lista completa de la disciplina, no un orden de aprendizaje: empieza por las que ya usas en tus proyectos y suma el resto según el rol que busques.</p>
+          <div style="display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.75rem;">
+            {skills.map((s) => (
+              <span style="background: var(--color-bg); border: 1px solid var(--color-dark); border-radius: 4px; padding: 0.3rem 0.6rem; font-size: 0.85rem;">{s}</span>
+            ))}
+          </div>
+        </div>
+
+        <div class="card" style="margin-top: 1.5rem;">
+          <h2 class="card-heading">Cursos y recursos</h2>
+          <p>Recursos externos, en inglés por ahora.</p>
+          <ul>
+            {courses.map((c) => (
+              <li><a href={c.url} target="_blank" rel="noopener noreferrer">{c.name}</a></li>
+            ))}
+          </ul>
+        </div>
+      </div>
+
+      <aside class="career-sidebar">
+        <h2 class="card-heading">Relacionados</h2>
+        <div class="card" style="padding: 1rem; margin-bottom: 0.75rem;">
+          <p style="font-size: 0.85rem;">
+            <a href={`${base}es/career-guide/roles/qa/`}>🔍 Roles de QA (pruebas de calidad) &rarr;</a>
+          </p>
+        </div>
+        <div class="card" style="padding: 1rem; margin-bottom: 0.75rem;">
+          <p style="font-size: 0.85rem;">
+            <a href={`${base}es/career-guide/roles/art/`}>🎨 Roles de arte &rarr;</a>
+          </p>
+        </div>
+        <div class="card" style="padding: 1rem;">
+          <p style="font-size: 0.85rem;">
+            <a href={`${base}es/career-guide/job-boards/`}>Páginas de empleo &rarr;</a>
+          </p>
+        </div>
+      </aside>
+    </div>
+  </WikiLayout>
+</BaseLayout>
