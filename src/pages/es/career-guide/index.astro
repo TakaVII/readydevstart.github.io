@@ -1,0 +1,62 @@
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import WikiLayout from "../../../layouts/WikiLayout.astro";
+const base = import.meta.env.BASE_URL;
+const description = "Cómo conseguir trabajo en la industria de los videojuegos: 67 roles en 10 disciplinas, las páginas de empleo que los publican y recursos gratuitos para prepararte.";
+const disciplines = ["animation", "art", "audio", "business", "design", "infrastructure", "marketing", "production", "programming", "qa"];
+const labels: Record<string, string> = {
+  animation: "Animación",
+  art: "Arte",
+  audio: "Audio y música",
+  business: "Negocios",
+  design: "Diseño de juegos",
+  infrastructure: "Infraestructura y LiveOps (operar un juego ya lanzado)",
+  marketing: "Marketing",
+  production: "Producción",
+  programming: "Programación",
+  qa: "QA (pruebas de calidad)",
+};
+const label = (d: string) => labels[d] ?? d;
+---
+
+<BaseLayout title="Cómo conseguir trabajo en videojuegos: 67 roles y páginas de empleo" description={description} activeNav="career-guide" lang="es" image="/assets/career-guide-og.png" imageAlt="Guía de carreras en videojuegos: el mago de Indie Game Academy leyendo un libro de hechizos, elige tu habilidad">
+  <WikiLayout title="Guía de carreras: cómo conseguir trabajo en videojuegos" activeNav="career-guide" summary={description} lang="es">
+    <figure class="career-hero">
+      <img src={`${base}assets/career-guide-hero.svg`} alt="Guía de carreras en videojuegos: el mago de Indie Game Academy leyendo un libro de hechizos. Elige tu habilidad, mira abajo la lista completa de habilidades" width="3000" height="1400" fetchpriority="high" decoding="async" />
+    </figure>
+    <p>
+      Elige una disciplina abajo para ver sus roles, o ve directo a las páginas
+      de empleo si ya sabes qué trabajo buscas.
+    </p>
+    <nav class="home-chips career-chips" aria-label="Disciplinas de la guía de carreras">
+      {disciplines.map((d) => <a href={`${base}es/career-guide/roles/${d}/`}>{label(d)}</a>)}
+    </nav>
+
+    <p>
+      ¿No sabes qué disciplina te conviene? Empieza por lo que te gusta crear. Dibujar y crear mundos va más con Arte;
+      las reglas y los niveles, a Diseño de juegos; el código, a Programación; el sonido, a Audio y música. Cada página
+      de rol indica qué habilidades aprender primero y qué debe mostrar un portafolio para ese trabajo
+      (las páginas de roles individuales están en inglés por ahora).
+    </p>
+
+    <div class="card-grid">
+      <a href={`${base}es/career-guide/roles/`} class="card">
+        <div class="card-icon">🎭</div>
+        <h2 class="card-heading">Roles</h2>
+        <p>Los 67 roles por disciplina: qué hace cada uno, qué aprender y consejos para tu portafolio.</p>
+      </a>
+
+      <a href={`${base}es/career-guide/job-boards/`} class="card">
+        <div class="card-icon">📋</div>
+        <h2 class="card-heading">Páginas de empleo</h2>
+        <p>Las páginas que de verdad publican empleos en videojuegos, desde estudios AAA (los estudios grandes) hasta equipos indie (independientes).</p>
+      </a>
+
+      <a href={`${base}es/career-guide/resources/`} class="card">
+        <div class="card-icon">📚</div>
+        <h2 class="card-heading">Lista de recursos</h2>
+        <p>Libros, cursos, comunidades y herramientas para prepararte, elegidos por disciplina.</p>
+      </a>
+    </div>
+  </WikiLayout>
+</BaseLayout>

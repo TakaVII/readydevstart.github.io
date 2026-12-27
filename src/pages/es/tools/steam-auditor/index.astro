@@ -470,6 +470,10 @@ const rubric = [
 
   <style>
     .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+    /* ES hero copy is longer than EN: tighter top spacing keeps the
+       search button above the fold at 1920x959. */
+    .hero { padding-top: 3rem; padding-bottom: 2.5rem; }
+    .hero p { margin-bottom: 1.1rem; }
     .auditor-search { display: flex; gap: 0.5rem; justify-content: center; flex-wrap: wrap; margin: 1.5rem auto 0.5rem; max-width: 720px; }
     .auditor-search input { flex: 1 1 320px; padding: 0.8rem 1rem; border-radius: 8px; border: 1px solid var(--color-border, #2a3350); font: inherit; }
     /* :global because the score report and dashboard rows are injected via

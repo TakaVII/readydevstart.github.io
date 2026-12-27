@@ -102,3 +102,36 @@ aparición EN CADA PÁGINA (cada página se lee sola desde búsqueda).
 - dueños estimados -> personas que tienen el juego en su cuenta
 - nada de "lote que corre", "poner en la fila", "datos tal como están":
   son calcos de batch/queue/as is
+
+## Glosario ES: decisiones Oleada 2 (sims MX, CO/AR, VE, España)
+
+- Nombres de rol en inglés con equivalencia ES visible también en listas
+  laterales, no solo en la tarjeta. Siglas que no coinciden con el español
+  se explican: AI es la sigla en inglés de IA, VR de realidad virtual,
+  PR de relaciones públicas. HR/IP/UAT/UI no se dejan como sigla suelta.
+- user acquisition -> conseguir jugadores nuevos con anuncios; se
+  diferencia de performance marketing (ajustar el gasto con datos).
+- LiveOps -> operar un juego ya lanzado (LiveOps); nunca "juegos en vivo"
+  a secas, se lee como transmisiones.
+- dueños del cronograma -> responden por el cronograma. desbloquea al
+  equipo -> resuelve lo que está frenando al equipo. reportes que se
+  aplican -> reportes para reproducir y corregir. servicios sanos ->
+  servicios funcionando. números debajo del juego -> los números del
+  juego. leer el espacio / se lee como -> entender el espacio / parece.
+  graba a mano (foley) -> crea con objetos reales en un estudio.
+- briefs -> instrucciones creativas (briefs); stakeholders y storytelling
+  no quedan como glosa en inglés. tableros (dashboards) -> paneles.
+  flujo de caja -> flujo de efectivo. captación de usuarios -> conseguir
+  jugadores nuevos. relaciones humanas -> trato y comunicación con
+  personas.
+- pipeline -> flujos que llevan el contenido al juego; rig/rigging,
+  mocap -> captura de movimiento, reel -> video de muestra de tu trabajo,
+  props -> objetos del escenario, HUD -> indicadores en pantalla,
+  NPC -> personajes no jugables, lore -> trasfondo del mundo,
+  cutscenes -> escenas cinematográficas, UV -> coordenadas que dicen qué
+  parte de la textura va en cada punto, scripting -> escribir código que
+  controla el comportamiento del juego.
+- Recursos externos con título en inglés llevan explicación corta en
+  español cuando el título no se entiende solo, y se avisa el idioma.
+- Footer ES: juego de plataformas, no platformer a secas; lista de
+  deseos de Steam, no wishlists a secas. Correo: date de baja, no cancela.

@@ -1,0 +1,125 @@
+---
+import BaseLayout from "../../../../../layouts/BaseLayout.astro";
+import WikiLayout from "../../../../../layouts/WikiLayout.astro";
+const base = import.meta.env.BASE_URL;
+
+const roles = [
+  { name: "AI Programmer", slug: "ai-programmer", es: "programador de inteligencia artificial (AI es la sigla en inglés de IA)", description: "Construye cómo los enemigos y los personajes no jugables (NPC) deciden, se mueven y reaccionan." },
+  { name: "Gameplay Programmer", slug: "gameplay-programmer", es: "programador de jugabilidad", description: "El gameplay programmer, o programador de jugabilidad, convierte los conceptos de diseño en el código que mueve a los personajes, hace reaccionar a los objetos y hace que el personaje se mueva y responda bien a los controles." },
+  { name: "Generalist Programmer", slug: "generalist-programmer", es: "programador generalista", description: "Trabaja en varias áreas a la vez: jugabilidad, herramientas y sistemas, donde al equipo le falte gente." },
+  { name: "VR Programmer", slug: "vr-programmer", es: "programador de realidad virtual (VR es la sigla en inglés)", description: "Crea para visores de realidad virtual (VR): comodidad, seguimiento del movimiento, rendimiento e interacción." },
+  { name: "Tools Programmer", slug: "tools-programmer", es: "programador de herramientas", description: "Crea los editores y herramientas internas (pipelines, los flujos que llevan el contenido al juego) para que todo el equipo trabaje más rápido." },
+  { name: "Network Engineer", slug: "network-engineer", es: "ingeniero de redes", description: "También se le llama network programmer o server programmer. Hace que el multijugador funcione: mantiene el estado del juego sincronizado entre jugadores y servidores para que jugar en línea se sienta fluido y justo." },
+  { name: "Engine Programmer", slug: "engine-programmer", es: "programador del motor de juego", description: "Construye y mantiene la tecnología central sobre la que corre el juego: el motor." },
+  { name: "Graphics Programmer", slug: "graphics-programmer", es: "programador de gráficos", description: "Escribe el código de renderizado, el que dibuja las imágenes y decide cómo se ve el juego y qué tan rápido corre." },
+  { name: "Audio Programmer", slug: "audio-programmer", es: "programador de audio", description: "Construye los sistemas que reproducen, mezclan y cambian el sonido dentro del juego." },
+  { name: "UX/UI Programmer", slug: "ux-ui-programmer", es: "programador de experiencia e interfaz de usuario", description: "Implementa en código los menús, los indicadores en pantalla (HUD) y la lógica de la interfaz." },
+  { name: "Physics Programmer", slug: "physics-programmer", es: "programador de física", description: "Simula las leyes del mundo real dentro del motor: el movimiento, la gravedad y las colisiones." }
+];
+
+const skills = [
+  "Lenguajes de programación",
+  "Desarrollo de software",
+  "Arquitectura de sistemas",
+  "Estructuras de datos",
+  "Algoritmos",
+  "Debugging (buscar y corregir errores)",
+  "Control de versiones",
+  "Pruebas y QA (control de calidad)",
+  "Programación orientada a objetos (OOP)",
+  "Matemáticas para juegos (álgebra lineal)",
+  "Desarrollo móvil",
+  "Desarrollo de videojuegos",
+  "Networking (redes y multijugador)",
+  "Optimización de rendimiento",
+  "Inteligencia artificial (IA)",
+  "Diseño UI (interfaz de usuario)",
+  "Diseño UX (experiencia de usuario)",
+  "Desarrollo ágil",
+  "Resolución de problemas",
+  "Trabajo en equipo"
+];
+
+const courses = [
+  { name: "codebar: Free programming workshops for minority groups in tech.", url: "https://codebar.io/" },
+  { name: "Into Games’ Junior Programmer Database", url: "https://entrylevel.games/database/junior-programmer" },
+  { name: "Study Path for a Game Programmer by miloyip", url: "https://github.com/miloyip/game-programmer" },
+  { name: "Game Programming Patterns (free online edition) by Robert Nystrom", url: "https://gameprogrammingpatterns.com/" },
+  { name: "CS50's Introduction to Game Development by Harvard", url: "https://cs50.harvard.edu/games/" },
+  { name: "ID Software GitHub Repository", url: "https://github.com/id-Software" }
+];
+
+const description = "Cómo ser programador de videojuegos: los roles de programación, desde gameplay y motor hasta gráficos, IA, red, física y herramientas, con los lenguajes y habilidades de cada uno.";
+---
+
+<BaseLayout title="Cómo ser programador de videojuegos: roles de programación" description={description} activeNav="career-guide" lang="es">
+  <WikiLayout title="Roles de programación e ingeniería" activeNav="career-guide" activeSidebar="roles" summary={description} lang="es">
+    <p>Los programadores construyen el juego en sí: la jugabilidad, el motor, las herramientas, los gráficos, el audio y los sistemas en línea. Cada rol de abajo cubre una especialidad, los lenguajes y motores que conviene aprender, y qué poner en el portafolio. Los nombres de rol quedan en inglés porque así aparecen en las ofertas de empleo.</p>
+
+    <div class="career-layout">
+      <aside class="career-sidebar">
+        <h2 class="card-heading">Roles de programación e ingeniería</h2>
+        <p style="font-size: 0.85rem;">Las guías de cada rol están en inglés por ahora.</p>
+        {roles.map((r) => (
+          <a href={`${base}career-guide/roles/programming/${r.slug}/`} class="card" style="padding: 0.75rem; margin-bottom: 0.5rem; text-decoration: none; display: block;">
+            <strong style="font-size: 0.9rem;">{r.name}</strong>{r.es && <span style="display:block; font-size:0.8rem; opacity:0.8;">{r.es}</span>}
+          </a>
+        ))}
+        <div style="margin-top: 1rem;">
+          <a href={`${base}es/career-guide/roles/`} class="btn btn-gold" style="font-size: 0.8rem; padding: 0.4rem 0.8rem;">&larr; Todos los roles</a>
+        </div>
+      </aside>
+
+      <div class="career-main">
+        <div class="card-grid">
+          {roles.map((role) => (
+            <a href={`${base}career-guide/roles/programming/${role.slug}/`} class="card" style="text-decoration:none;">
+              <h2 class="card-heading">{role.name}</h2>
+              <p>{role.description}</p>
+              <span class="btn btn-pink" style="font-size: 0.8rem; padding: 0.3rem 0.6rem; margin-top: 0.5rem; display: inline-block;">Ver rol (en inglés por ahora) &rarr;</span>
+            </a>
+          ))}
+        </div>
+
+        <div class="card" style="margin-top: 1.5rem;">
+          <h2 class="card-heading">Habilidades que se usan</h2>
+          <p style="font-size:0.9rem;">Lista completa de la disciplina, no un orden de aprendizaje: empieza por las que ya usas en tus proyectos y suma el resto según el rol que busques.</p>
+          <div style="display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.75rem;">
+            {skills.map((s) => (
+              <span style="background: var(--color-bg); border: 1px solid var(--color-dark); border-radius: 4px; padding: 0.3rem 0.6rem; font-size: 0.85rem;">{s}</span>
+            ))}
+          </div>
+        </div>
+
+        <div class="card" style="margin-top: 1.5rem;">
+          <h2 class="card-heading">Cursos y recursos</h2>
+          <p>Recursos externos, en inglés por ahora.</p>
+          <ul>
+            {courses.map((c) => (
+              <li><a href={c.url} target="_blank" rel="noopener noreferrer">{c.name}</a></li>
+            ))}
+          </ul>
+        </div>
+      </div>
+
+      <aside class="career-sidebar">
+        <h2 class="card-heading">Relacionados</h2>
+        <div class="card" style="padding: 1rem; margin-bottom: 0.75rem;">
+          <p style="font-size: 0.85rem;">
+            <a href={`${base}es/career-guide/roles/business/`}>💼 Roles de negocios &rarr;</a>
+          </p>
+        </div>
+        <div class="card" style="padding: 1rem; margin-bottom: 0.75rem;">
+          <p style="font-size: 0.85rem;">
+            <a href={`${base}es/career-guide/roles/design/`}>🧩 Roles de diseño de videojuegos &rarr;</a>
+          </p>
+        </div>
+        <div class="card" style="padding: 1rem;">
+          <p style="font-size: 0.85rem;">
+            <a href={`${base}es/career-guide/job-boards/`}>Páginas de empleo &rarr;</a>
+          </p>
+        </div>
+      </aside>
+    </div>
+  </WikiLayout>
+</BaseLayout>
