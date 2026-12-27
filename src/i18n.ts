@@ -25,6 +25,8 @@ export const translatedPairs: TranslatedPair[] = [
   { en: "/quest-logs/game-design-101/", es: "/es/quest-logs/game-design-101/" },
   { en: "/quest-logs/your-first-game/", es: "/es/quest-logs/your-first-game/" },
   { en: "/quest-logs/publishing-guide/", es: "/es/quest-logs/publishing-guide/" },
+  { en: "/guides/", es: "/es/guias/" },
+  { en: "/guides/how-to-make-a-2d-platformer/", es: "/es/guias/como-hacer-un-platformer-2d/" },
   { en: "/blueprints/", es: "/es/blueprints/" },
   { en: "/blueprints/game-design-doc/", es: "/es/blueprints/game-design-doc/" },
   { en: "/blueprints/one-pager/", es: "/es/blueprints/one-pager/" },
@@ -152,6 +154,7 @@ export const ui = {
   en: {
     home: "Home",
     questLogs: "Quest Logs",
+    guides: "Genre Guides",
     equipment: "Equipment",
     popularTools: "Popular Tools",
     blueprints: "Blueprints",
@@ -180,6 +183,7 @@ export const ui = {
   es: {
     home: "Inicio",
     questLogs: "Quest Logs",
+    guides: "Guías por género",
     equipment: "Herramientas",
     popularTools: "Herramientas populares",
     blueprints: "Plantillas",

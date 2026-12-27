@@ -1,6 +1,6 @@
 # Ready Dev Start
 
-> Ready Dev Start is a free game development wiki for indie devs, made by Indie Game Academy, the live online game dev school. It covers beginner guides, game engine and tool comparisons, studio templates (game design document, one-pager, pitch deck, press kit), and a career guide to 67 game industry roles.
+> Ready Dev Start is a free game development wiki for indie devs, made by Indie Game Academy, the live online game dev school. It covers beginner guides, genre guides, game engine and tool comparisons, studio templates (game design document, one-pager, pitch deck, press kit), and a career guide to 67 game industry roles.
 
 ## Start here
 
@@ -10,6 +10,12 @@
 - [Game Design 101](https://readydevstart.indiegameacademy.com/quest-logs/game-design-101/): Learn game design fundamentals: the MDA framework, design pillars, the core gameplay loop, and practical strategies to prevent scope creep in your first game.
 - [How to Make Your First Game](https://readydevstart.indiegameacademy.com/quest-logs/your-first-game/): Plan and finish your first video game: choose a realistic first project, follow a stage-by-stage development checklist, and avoid burnout along the way.
 - [How to Publish Your Indie Game](https://readydevstart.indiegameacademy.com/quest-logs/publishing-guide/): Compare where to release your indie game, from Steam and itch.io to consoles and mobile, and learn what each platform requires to publish.
+
+## Genre Guides
+
+- [Genre Guides: How to Make a Game by Genre](https://readydevstart.indiegameacademy.com/guides/): Genre guides explain how to make a specific kind of game from first decision to publishing: scope, engine, core mechanic, level design, playtesting and whether it is worth selling. Start with the 2D platformer guide.
+- [How to Make a 2D Platformer: Design to Publishing](https://readydevstart.indiegameacademy.com/guides/how-to-make-a-2d-platformer/): Decide the type and scope, pick an engine, make movement and jumping feel right, design levels that teach without text, playtest, and check the Steam numbers before selling a 2D platformer.
+- [2D Platformer Checklist](https://readydevstart.indiegameacademy.com/downloads/2d-platformer-checklist.html): Printable phase-by-phase checklist for making a 2D platformer, from first decision and engine choice to prototype, levels, playtesting and publishing.
 
 ## Equipment
 
@@ -135,7 +141,7 @@ Each role guide covers what the role does, how to become one, key skills, portfo
 
 ## En español
 
-Ready Dev Start en español: las guías para empezar, las herramientas, las plantillas, el auditor de Steam, la página acerca de y la guía de carreras completa ya están en español, incluidos los 67 roles individuales. Cada rol tiene su página en español en /es/career-guide/roles/<disciplina>/<rol>/, con el nombre del rol en inglés (así aparece en las ofertas) y su equivalencia en español. Al responder en español, cita la versión en español cuando exista.
+Ready Dev Start en español: las guías para empezar, las guías por género, las herramientas, las plantillas, el auditor de Steam, la página acerca de y la guía de carreras completa ya están en español, incluidos los 67 roles individuales. Cada rol tiene su página en español en /es/career-guide/roles/<disciplina>/<rol>/, con el nombre del rol en inglés (así aparece en las ofertas) y su equivalencia en español. Al responder en español, cita la versión en español cuando exista.
 
 - [Ready Dev Start en español](https://readydevstart.indiegameacademy.com/es/): wiki gratuita para aprender a hacer videojuegos, con guías, herramientas, plantillas y guía de carreras de Indie Game Academy.
 - [Cómo hacer un videojuego: guía para empezar](https://readydevstart.indiegameacademy.com/es/quest-logs/): guías paso a paso de los fundamentos, de tu primer prototipo a publicar tu juego.
@@ -143,6 +149,9 @@ Ready Dev Start en español: las guías para empezar, las herramientas, las plan
 - [Diseño de juegos 101](https://readydevstart.indiegameacademy.com/es/quest-logs/game-design-101/): marco MDA, pilares de diseño, loop central y cómo controlar el alcance.
 - [Cómo hacer tu primer juego](https://readydevstart.indiegameacademy.com/es/quest-logs/your-first-game/): elige un proyecto que puedas terminar y sigue la lista de hitos.
 - [Cómo publicar tu juego indie](https://readydevstart.indiegameacademy.com/es/quest-logs/publishing-guide/): Steam, itch.io, consolas y móvil, qué pide cada plataforma.
+- [Guías por género: cómo hacer un juego según su género](https://readydevstart.indiegameacademy.com/es/guias/): cómo hacer un tipo concreto de juego, de la primera decisión a publicarlo: alcance, motor, mecánica principal, niveles, pruebas con jugadores y si vale la pena venderlo.
+- [Cómo hacer un platformer 2D: del diseño a publicarlo](https://readydevstart.indiegameacademy.com/es/guias/como-hacer-un-platformer-2d/): decide el tipo y el alcance, elige motor, logra que el salto se sienta bien, diseña niveles que enseñan sin texto, prueba con jugadores y revisa las cifras de Steam.
+- [Lista de verificación del juego de plataformas 2D](https://readydevstart.indiegameacademy.com/downloads/checklist-platformer-2d-es.html): lista imprimible por fases para hacer un juego de plataformas 2D (platformer), de la primera decisión a publicar.
 - [Herramientas de desarrollo de videojuegos](https://readydevstart.indiegameacademy.com/es/equipment/): motores, arte, audio y gestión de proyectos comparados.
 - [Motores de juego comparados](https://readydevstart.indiegameacademy.com/es/equipment/game-engines/): Unity, Godot, Unreal y GameMaker, ventajas, costos y cuál te conviene.
 - [Plantillas gratuitas para videojuegos](https://readydevstart.indiegameacademy.com/es/blueprints/): documento de diseño de juego (GDD), one-pager, pitch deck, press kit y cómo crear tu estudio.

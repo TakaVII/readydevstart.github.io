@@ -280,3 +280,22 @@ marca registro, no veta.
   "quita motivos para que una visita se vaya": se reescribe la idea.
 - Precios de cursos en ES con US$ (US$449), porque el $ solo se lee como
   moneda local en buena parte de LatAm. El EN puede quedar con $.
+
+## Glosario ES: decisiones guía platformer 2D (27 dic 2026)
+
+Guía por género "Cómo hacer un juego de plataformas 2D (platformer)"
+(`/es/guias/como-hacer-un-platformer-2d/`). Manda el neutro latino.
+
+- coyote time se queda como término principal en inglés, con glosa en
+  español la primera vez en cada página (saltar un poco después de
+  dejar el borde); no se traduce a "tiempo coyote".
+- checkpoint -> punto de control como término principal.
+- tile -> casilla (la casilla del nivel); tileset -> piezas cuadradas
+  reutilizables para niveles, con glosa.
+- hook -> gancho como término principal (la idea que detiene a
+  desconocidos), con hook solo como glosa si hace falta.
+- break-even -> punto de equilibrio como término principal.
+- wishlist -> lista de deseos (de Steam) como término principal.
+- scope -> alcance como término principal (tamaño del proyecto).
+- build -> versión compilada (y jugable) como término principal; no
+  confundir con builds de personaje.

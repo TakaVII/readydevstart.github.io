@@ -43,7 +43,8 @@ const href = (path: string) => localizedHref(path, lang);
 const note = (path: string) => (lang === "es" && !hasTranslation(path) ? ` (${t.inEnglish})` : "");
 const L = lang === "es" ? {
   sections: "Secciones de la wiki", gettingStarted: "Primeros pasos", gameDesign101: "Diseño de juegos 101",
-  yourFirstGame: "Tu primer juego", publishing: "Guía para publicar", equipment: "Herramientas",
+  yourFirstGame: "Tu primer juego", publishing: "Guía para publicar", guides: "Guías por género",
+  allGuides: "Todas las guías por género", platformerGuide: "Cómo hacer un platformer 2D", equipment: "Herramientas",
   engines: "Motores de juego", artTools: "Herramientas de arte y diseño", audioTools: "Herramientas de audio",
   projectManagement: "Gestión de proyectos", planning: "Planificación", launch: "Lanzamiento y marketing",
   auditor: "Auditor de página y wishlists de Steam", popularTools: "Herramientas populares",
@@ -52,7 +53,8 @@ const L = lang === "es" ? {
   roles: "Roles", jobBoards: "Páginas de empleo", resources: "Lista de recursos",
 } : {
   sections: "Wiki sections", gettingStarted: "Getting Started", gameDesign101: "Game Design 101",
-  yourFirstGame: "Your First Game", publishing: "Publishing Guide", equipment: "Equipment",
+  yourFirstGame: "Your First Game", publishing: "Publishing Guide", guides: "Genre Guides",
+  allGuides: "All genre guides", platformerGuide: "How to Make a 2D Platformer", equipment: "Equipment",
   engines: "Game Engines", artTools: "Art & Design Tools", audioTools: "Audio Tools",
   projectManagement: "Project Management", planning: "Planning", launch: "Launch & Marketing",
   auditor: "Steam Page & Wishlist Auditor", popularTools: "Popular Tools",
@@ -78,6 +80,12 @@ const L = lang === "es" ? {
         <li><a href={href("/quest-logs/game-design-101/")} class:list={[{ active: activeSidebar === "game-design-101" }]}>{L.gameDesign101}{note("/quest-logs/game-design-101/")}</a></li>
         <li><a href={href("/quest-logs/your-first-game/")} class:list={[{ active: activeSidebar === "your-first-game" }]}>{L.yourFirstGame}{note("/quest-logs/your-first-game/")}</a></li>
         <li><a href={href("/quest-logs/publishing-guide/")} class:list={[{ active: activeSidebar === "publishing-guide" }]}>{L.publishing}{note("/quest-logs/publishing-guide/")}</a></li>
+      </ul>
+
+      <p class="sidebar-heading">🎮 {L.guides}</p>
+      <ul>
+        <li><a href={href("/guides/")} class:list={[{ active: activeSidebar === "genre-guides" }]}>{L.allGuides}{note("/guides/")}</a></li>
+        <li><a href={href("/guides/how-to-make-a-2d-platformer/")} class:list={[{ active: activeSidebar === "2d-platformer-guide" }]}>{L.platformerGuide}{note("/guides/how-to-make-a-2d-platformer/")}</a></li>
       </ul>
 
       <p class="sidebar-heading">⚔️ {L.equipment}</p>

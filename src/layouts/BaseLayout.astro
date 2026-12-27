@@ -102,7 +102,7 @@ const homeHref = localizedHref("/", lang);
 const navHref = (path: string) => localizedHref(path, lang);
 
 /* Breadcrumb trail built from the URL, e.g. /career-guide/roles/art/ → Home › Career Guide › Roles › Art */
-const acronyms: Record<string, string> = { ai: "AI", qa: "QA", pr: "PR", vr: "VR", vfx: "VFX", ux: "UX", ui: "UI", "3d": "3D", liveops: "LiveOps" };
+const acronyms: Record<string, string> = { ai: "AI", qa: "QA", pr: "PR", vr: "VR", vfx: "VFX", ux: "UX", ui: "UI", "2d": "2D", "3d": "3D", liveops: "LiveOps" };
 const allSegments = canonicalURL.pathname.split("/").filter(Boolean);
 const segments = lang === "es" && allSegments[0] === "es" ? allSegments.slice(1) : allSegments;
 const segmentNamesEs: Record<string, string> = {
@@ -110,6 +110,7 @@ const segmentNamesEs: Record<string, string> = {
   blueprints: "Plantillas", "career-guide": "Guía de carreras", about: "Acerca de", roles: "Roles",
   "getting-started": "Primeros pasos", "game-design-101": "Diseño de juegos 101",
   "your-first-game": "Tu primer juego", "publishing-guide": "Guía para publicar",
+  guias: "Guías por género", "como-hacer-un-platformer-2d": "Cómo hacer un platformer 2D",
   "game-engines": "Motores de juego", "art-tools": "Herramientas de arte",
   "audio-tools": "Herramientas de audio", "project-management": "Gestión de proyectos",
   planning: "Planificación", "steam-auditor": "Auditor de Steam",
@@ -169,12 +170,14 @@ const websiteSchema = {
    stay WebPage. Only facts already on the page: no invented dates/authors. */
 const isArticle = schemaType ? schemaType === "Article" : segments.length >= 2 && segments[0] !== "about";
 const isSoftware = schemaType === "SoftwareApplication";
-const authorSchema = {
-  "@type": "Organization",
-  "@id": "https://indiegameacademy.com/#organization",
-  name: author ?? "Indie Game Academy",
-  url: "https://indiegameacademy.com/",
-};
+const authorSchema = author
+  ? { "@type": "Person", name: author }
+  : {
+      "@type": "Organization",
+      "@id": "https://indiegameacademy.com/#organization",
+      name: "Indie Game Academy",
+      url: "https://indiegameacademy.com/",
+    };
 const articleSchema = {
   "@context": "https://schema.org",
   "@type": "Article",
@@ -362,6 +365,7 @@ const webPageSchema = {
           <a href={iga.rdsEmail} target="_blank" rel="noopener" data-cta="footer-rds-email">{t.footerEmailList}</a>
         </p>
         <p class="footer-links">
+          <a href={navHref("/guides/")}>{t.guides}</a>
           <a href={navHref("/tools/steam-auditor/")}>{t.footerAuditor}</a>
           <a href={navHref("/tools/")} title={lang === "es" && !hasTranslation("/tools/") ? t.inEnglish : undefined}>{t.popularTools}</a>
           <a href="https://discord.gg/9FR7g72bxj" target="_blank" rel="noopener noreferrer">Discord</a>

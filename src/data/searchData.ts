@@ -56,6 +56,26 @@ export const searchItems: SearchItem[] = [
     tags: ['steam', 'itch.io', 'marketing', 'store page', 'release', 'launch']
   },
 
+  // Genre Guides
+  {
+    id: 'genre-guides',
+    title: 'Genre Guides',
+    category: 'Genre Guides',
+    description: 'How to make a specific kind of game, from first decision to publishing. Start with the 2D platformer guide.',
+    url: 'guides/',
+    icon: '🧭',
+    tags: ['genre guides', 'how to make a game', 'game genre', 'platformer', '2d platformer']
+  },
+  {
+    id: '2d-platformer-guide',
+    title: 'How to Make a 2D Platformer',
+    category: 'Genre Guides',
+    description: 'Scope, engine, jump feel, level design, playtesting and whether a 2D platformer is worth selling on Steam.',
+    url: 'guides/how-to-make-a-2d-platformer/',
+    icon: '🎮',
+    tags: ['2d platformer', 'platformer', 'how to make a platformer', 'jump', 'coyote time', 'level design', 'steam', 'godot']
+  },
+
   // Equipment
   {
     id: 'equipment',
@@ -351,6 +371,8 @@ export const searchItemsEs: SearchItem[] = [
   { id: 'es-game-design-101', title: 'Diseño de juegos 101: fundamentos de game design', category: 'Guías', description: 'El marco MDA, pilares de diseño, el loop central y cómo evitar que el alcance se coma tu juego.', url: 'es/quest-logs/game-design-101/', icon: '🧩', tags: ['diseño', 'game design', 'mecánicas', 'loop', 'mda', 'pilares'] },
   { id: 'es-first-game', title: 'Cómo hacer tu primer juego', category: 'Guías', description: 'Elige un primer proyecto que puedas terminar, sigue la lista de hitos y evita quemarte.', url: 'es/quest-logs/your-first-game/', icon: '🕹️', tags: ['primer juego', 'prototipo', 'alcance', 'terminar', 'hitos'] },
   { id: 'es-publishing', title: 'Cómo publicar tu juego indie', category: 'Guías', description: 'Steam, itch.io, consolas y móvil: qué pide cada plataforma para publicar.', url: 'es/quest-logs/publishing-guide/', icon: '📦', tags: ['publicar', 'steam', 'itch.io', 'lanzamiento', 'vender', 'tiendas'] },
+  { id: 'es-genre-guides', title: 'Guías por género', category: 'Guías por género', description: 'Cómo hacer un tipo concreto de juego, de la primera decisión a publicarlo. Empieza con el juego de plataformas 2D.', url: 'es/guias/', icon: '🧭', tags: ['guías por género', 'cómo hacer un juego', 'género', 'juego de plataformas', 'platformer'] },
+  { id: 'es-2d-platformer-guide', title: 'Cómo hacer un juego de plataformas 2D (platformer)', category: 'Guías por género', description: 'Alcance, motor, salto, diseño de niveles, pruebas con jugadores y si vale la pena venderlo en Steam.', url: 'es/guias/como-hacer-un-platformer-2d/', icon: '🎮', tags: ['juego de plataformas', 'platformer', 'platformer 2d', 'cómo hacer un platformer', 'salto', 'coyote time', 'diseño de niveles', 'steam', 'godot'] },
   { id: 'es-equipment', title: 'Herramientas de desarrollo de videojuegos', category: 'Herramientas', description: 'Motores, arte, audio y gestión de proyectos comparados para devs indie.', url: 'es/equipment/', icon: '⚔️', tags: ['herramientas', 'software', 'arte', 'audio', 'equipo'] },
   { id: 'es-engines', title: 'Motores de juego comparados: Unity, Godot, Unreal', category: 'Herramientas', description: 'Ventajas, costos y qué motor te conviene para 2D, 3D o sin código.', url: 'es/equipment/game-engines/', icon: '⚙️', tags: ['motor', 'unity', 'godot', 'unreal', 'gamemaker', 'engine'] },
   { id: 'es-art-tools', title: 'Herramientas de arte para videojuegos', category: 'Herramientas', description: 'Pixel art, animación, ilustración 2D y modelado 3D: qué usa cada quien y cuánto cuesta.', url: 'es/equipment/art-tools/', icon: '🎨', tags: ['arte', 'pixel art', 'aseprite', 'blender', 'animación', '3d'] },

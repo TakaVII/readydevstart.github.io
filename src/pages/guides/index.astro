@@ -1,0 +1,31 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import WikiLayout from "../../layouts/WikiLayout.astro";
+const base = import.meta.env.BASE_URL;
+const description = "Genre guides explain how to make a specific kind of game from first decision to publishing: scope, engine, core mechanic, level design, playtesting and whether it is worth selling. Start with the 2D platformer guide.";
+---
+
+<BaseLayout title="Genre Guides: How to Make a Game by Genre" description={description} activeNav="guides" author="Ulises Rubino" datePublished="2026-12-27" dateModified="2026-12-27">
+  <WikiLayout title="Genre Guides" activeNav="guides" activeSidebar="genre-guides" summary={description}>
+    <p>
+      Each guide takes one genre and covers the full path: what type to make, how much scope fits your hours, which engine to pick, how to build and test the core mechanic, and what to expect if you publish it. The guides are engine-agnostic and written to be read in any order, one chapter at a time.
+    </p>
+
+    <div class="card-grid">
+      <a href={`${base}guides/how-to-make-a-2d-platformer/`} class="card" style="text-decoration:none;">
+        <div class="card-icon">🎮</div>
+        <h2 class="card-heading">How to Make a 2D Platformer</h2>
+        <p>Decide the type and scope, pick an engine, make movement and jumping feel right, design levels that teach without text, and check the Steam numbers before you commit to selling it.</p>
+      </a>
+    </div>
+
+    <p>
+      Prefer a printable list? Download the <a href={`${base}downloads/2d-platformer-checklist.html`}>2D platformer checklist</a>, a phase-by-phase list from first decision to publishing.
+    </p>
+
+    <h2>More genres over time</h2>
+    <p>
+      New genre guides will be added regularly, each one in English and Spanish at the same time, and listed here when it is published. This section starts with the 2D platformer because it is a common first game and a hard one to sell, so it needs both the design advice and the honest numbers.
+    </p>
+  </WikiLayout>
+</BaseLayout>
