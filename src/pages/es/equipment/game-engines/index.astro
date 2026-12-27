@@ -1,11 +1,48 @@
 ---
 import BaseLayout from "../../../../layouts/BaseLayout.astro";
 import WikiLayout from "../../../../layouts/WikiLayout.astro";
+import FaqSection from "../../../../components/FaqSection.astro";
 const description = "Compara motores de juego para desarrolladores indie, incluidos Unity, Godot, Unreal y GameMaker, con ventajas, desventajas, costos y qué motor encaja con proyectos 2D, 3D o sin código.";
+const faqItems = [
+  {
+    q: "¿Qué motor de juego debería elegir alguien que empieza?",
+    a: "Para un primer juego 2D, elige Godot si estás dispuesto a escribir algo de código: es gratis, de código abierto y no cobra regalías. Si no quieres programar nada, elige GDevelop, que también es gratis y usa eventos visuales en vez de código. Con los dos puedes vender tu juego sin pagar una licencia primero.",
+  },
+  {
+    q: "¿Godot es de verdad gratis para juegos comerciales?",
+    a: "Sí. Godot es gratis y de código abierto con la licencia MIT, sin regalías y sin plan de pago. Puedes vender un juego hecho con Godot y quedarte con todos los ingresos, aparte de la comisión que se lleve la tienda donde lo vendas.",
+  },
+  {
+    q: "¿Cuánto cuesta Unity para un desarrollador indie?",
+    a: "Unity Personal es gratis mientras tus ingresos y tu financiamiento, sumados, se mantengan por debajo de US$200.000 en los 12 meses anteriores: no es US$200.000 de cada uno, es el total de los dos. Por encima de esa línea necesitas Unity Pro; al verificarlo el 27 de diciembre de 2026, Pro cuesta US$210 por licencia por persona al mes. Publicar en consolas y en Apple Vision Pro también son características de Pro.",
+  },
+  {
+    q: "¿Cuándo empiezas a pagar regalías por Unreal Engine?",
+    a: "Unreal Engine es gratis de usar, y Epic cobra una regalía del 5 % solo sobre los ingresos brutos acumulados de un producto que pasen de US$1 millón. El primer US$1 millón por producto no paga regalía, y los ingresos por Epic Games Store tampoco pagan regalía.",
+  },
+  {
+    q: "¿Cuál es el mejor motor de juego sin código?",
+    a: "GDevelop es la opción gratis sin código: su editor y su motor son de código abierto con la licencia MIT, y los planes de pago solo agregan versiones compiladas en la nube y servicios. Construct 3 es la alternativa pulida que funciona en el navegador, pero vender juegos con él exige una suscripción de pago, US$129,99 al año para personas, al verificarlo el 27 de diciembre de 2026.",
+  },
+  {
+    q: "¿Puedo cambiar de motor después si elijo mal?",
+    a: "Puedes, pero cambiar a mitad de proyecto significa rehacer el código, las escenas y los recursos (assets) en el motor nuevo, y eso puede costar semanas. Elige el motor que encaja con tu primer juego pequeño, termina ese juego y vuelve a pensarlo para el proyecto siguiente.",
+  },
+];
 ---
 
-<BaseLayout title="Motores de juego comparados: Unity vs Godot vs Unreal y más" description={description} activeNav="equipment" lang="es">
+<BaseLayout title="Motores de juego comparados: Unity vs Godot vs Unreal y más" description={description} activeNav="equipment" lang="es" dateModified="2026-12-27" verifiedDate="2026-12-27">
   <WikiLayout title="Motores de juego" activeNav="equipment" activeSidebar="game-engines" summary={description} lang="es">
+    <h2>¿Qué motor encaja con tu caso?</h2>
+    <ul>
+      <li><strong>Primer juego 2D, sin presupuesto y algo de código está bien:</strong> Godot. Gratis, de código abierto y sin regalías (sin pagos por porcentaje de tus ventas).</li>
+      <li><strong>Nada de código:</strong> GDevelop, gratis, o Construct 3 si quieres un editor pulido en el navegador y puedes pagar una suscripción para vender.</li>
+      <li><strong>RPG clásico con vista desde arriba:</strong> RPG Maker MZ, un pago único con mapas, eventos y sistemas de combate ya incluidos.</li>
+      <li><strong>Juego 2D que piensas vender, sin suscripción:</strong> GameMaker, con una licencia comercial de pago único.</li>
+      <li><strong>Versiones pequeñas para celular o web:</strong> Defold, gratis y con versiones compiladas y jugables muy pequeñas (builds).</li>
+      <li><strong>Empleo, una tienda de recursos enorme o consolas más adelante:</strong> Unity, gratis hasta que tus ingresos y tu financiamiento, sumados, pasen de US$200.000 en 12 meses. La tienda de recursos (assets) vende arte, sonido y código ya hechos.</li>
+      <li><strong>Gráficos 3D de alta gama:</strong> Unreal Engine 5, gratis hasta que un producto pase de US$1 millón en ingresos brutos acumulados.</li>
+    </ul>
     <p>
       Tu motor de juego es la base de tu proyecto. Crear un videojuego requiere combinar
       varias herramientas en un flujo de desarrollo ordenado. Necesitas software para
@@ -23,53 +60,63 @@ const description = "Compara motores de juego para desarrolladores indie, inclui
     </div>
 
     <h2>Comparativa de motores</h2>
-    <table>
-      <thead>
-        <tr><th>Motor</th><th>Lenguaje</th><th>Puntos fuertes</th><th>Costo</th><th>Ideal para</th></tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td><strong>Godot 4</strong></td>
-          <td>GDScript, C#</td>
-          <td>Pesa poco, código abierto, herramientas 2D dedicadas, arranca rápido</td>
-          <td>Gratis y de código abierto</td>
-          <td>Juegos 2D, proyectos 3D ligeros, prototipos rápidos</td>
-        </tr>
-        <tr>
-          <td><strong>Unity</strong></td>
-          <td>C#</td>
-          <td>Tienda de assets (recursos de arte y sonido) enorme, comunidad muy grande, exporta fácil a casi cualquier dispositivo</td>
-          <td>Plan gratis; planes de pago si tus ingresos crecen</td>
-          <td>Juegos 2D/3D multiplataforma, lanzamientos móviles, desarrollo profesional</td>
-        </tr>
-        <tr>
-          <td><strong>Unreal Engine 5</strong></td>
-          <td>C++, Blueprints</td>
-          <td>Gráficos fotorrealistas de alta gama, geometría virtual (Nanite), iluminación dinámica (Lumen)</td>
-          <td>Gratis; regalía del 5% después de US$1 millón en ventas</td>
-          <td>Juegos de acción 3D de presupuesto alto, visuales de cine, mundos grandes</td>
-        </tr>
-        <tr>
-          <td><strong>GameMaker</strong></td>
-          <td>GML</td>
-          <td>Arrastrar y soltar simple, configuración 2D fácil, manejo rápido de sprites (imágenes 2D de personajes y objetos)</td>
-          <td>Gratis para uso no comercial; suscripción para exportar con fines comerciales</td>
-          <td>Juegos 2D en pixel art, juegos con vista desde arriba, prototipos 2D rápidos</td>
-        </tr>
-        <tr>
-          <td><strong>Defold</strong></td>
-          <td>Lua</td>
-          <td>Builds muy pequeñas (versiones compiladas y jugables del juego), buen rendimiento en móvil, carga rápida</td>
-          <td>Gratis</td>
-          <td>Juegos 2D para móvil, juegos de navegador, títulos ligeros</td>
-        </tr>
-      </tbody>
-    </table>
-
-    <div class="callout callout-info">
-      <strong>Ruta de costo cero si trabajas solo:</strong> en esta tabla, Godot 4 (gratis y de
-      código abierto, fuerte en 2D) o Defold (gratis, pensado para móvil y navegador), según
-      el juego que quieras hacer.
+    <p style="font-size:0.9rem;opacity:0.85;">Precios verificados el 27 de diciembre de 2026 en el sitio oficial de cada motor, enlazado en la columna de costo (sitios oficiales, en inglés). Los precios cambian, así que confírmalos antes de comprar.</p>
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr><th>Motor</th><th>Lenguaje</th><th>Costo (verificado el 27 de diciembre de 2026)</th><th>Ideal para</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Godot 4</strong></td>
+            <td>GDScript, C#</td>
+            <td>Gratis y de código abierto con la licencia MIT, sin regalías (<a href="https://docs.godotengine.org/en/stable/about/introduction.html">documentación de Godot</a>)</td>
+            <td>Juegos 2D, proyectos 3D ligeros, prototipos rápidos</td>
+          </tr>
+          <tr>
+            <td><strong>Unity</strong></td>
+            <td>C#</td>
+            <td>Personal gratis por debajo de US$200.000 en ingresos y financiamiento sumados en los 12 meses anteriores; Pro US$210 por licencia por persona al mes, necesario por encima de esa línea y para consolas (<a href="https://unity.com/products">planes y precios de Unity</a>)</td>
+            <td>Juegos 2D/3D multiplataforma, lanzamientos móviles, desarrollo profesional</td>
+          </tr>
+          <tr>
+            <td><strong>Unreal Engine 5</strong></td>
+            <td>C++, Blueprints (programación visual)</td>
+            <td>Gratis; regalía del 5 % sobre los ingresos brutos acumulados por encima de US$1 millón por producto, y los ingresos por Epic Games Store no pagan regalía (<a href="https://www.unrealengine.com/faq">preguntas frecuentes de Unreal Engine</a>)</td>
+            <td>Juegos de acción 3D de presupuesto alto, visuales de cine, mundos grandes</td>
+          </tr>
+          <tr>
+            <td><strong>GameMaker</strong></td>
+            <td>GML, arrastrar y soltar</td>
+            <td>Gratis para uso no comercial; Professional US$99,99 en pago único para uso comercial; Enterprise US$79,99 al mes o US$799,99 al año para consolas (<a href="https://gamemaker.io/en/help/articles/how-to-upgrade-your-gamemaker-licence">ayuda de licencias de GameMaker</a>)</td>
+            <td>Juegos 2D en pixel art, juegos con vista desde arriba, prototipos 2D rápidos</td>
+          </tr>
+          <tr>
+            <td><strong>Defold</strong></td>
+            <td>Lua</td>
+            <td>Gratis, sin cargos de licencia ni regalías (<a href="https://defold.com/faq/">preguntas frecuentes de Defold</a>)</td>
+            <td>Juegos 2D para móvil, juegos de navegador, títulos ligeros</td>
+          </tr>
+          <tr>
+            <td><strong>GDevelop</strong></td>
+            <td>Eventos visuales, sin código</td>
+            <td>Gratis y de código abierto con la licencia MIT, incluido vender juegos; planes opcionales para versiones compiladas en la nube y servicios: Silver US$7,99 al mes, Gold US$13,99 al mes (agrega publicación en iOS), Pro US$39,99 al mes, obligatorio solo para empresas con más de US$50.000 de ingresos al año; si trabajas como persona, no necesitas Pro para vender tu juego (<a href="https://gdevelop.io/pricing">precios de GDevelop</a>)</td>
+            <td>Primeros juegos sin código, juegos 2D para web, escritorio y móvil</td>
+          </tr>
+          <tr>
+            <td><strong>Construct 3</strong></td>
+            <td>Hojas de eventos, JavaScript opcional</td>
+            <td>Edición gratuita muy limitada, pensada para probar: 50 eventos (las reglas del tipo «cuando pase esto, haz esto otro»; con un juego que crece te quedas sin eventos rápido) y 2 capas, exportación web y sin monetización (no puedes ganar dinero con el juego). Personal US$129,99 al año o US$15,99 al mes para personas; Startup US$234,99 por licencia por persona al año y Business US$469,99 por licencia por persona al año para empresas registradas, sin regalías (<a href="https://www.construct.net/en/make-games/buy-construct">precios de Construct</a>)</td>
+            <td>Juegos 2D sin código en el navegador, prototipos rápidos</td>
+          </tr>
+          <tr>
+            <td><strong>RPG Maker MZ</strong></td>
+            <td>Eventos, JavaScript opcional</td>
+            <td>US$79,99 en pago único, uso comercial incluido (<a href="https://www.rpgmakerweb.com/products">productos de RPG Maker</a>)</td>
+            <td>Juegos de rol clásicos con vista desde arriba y recursos ya hechos</td>
+          </tr>
+        </tbody>
+      </table>
     </div>
 
     <h2>Reglas para elegir motor</h2>
@@ -79,15 +126,18 @@ const description = "Compara motores de juego para desarrolladores indie, inclui
     </p>
     <ul>
       <li><strong>Para juegos 2D:</strong> Godot 4 o GameMaker ofrecen herramientas 2D directas y requisitos de sistema bajos.</li>
+      <li><strong>Para desarrollo sin código:</strong> GDevelop es gratis y de código abierto; Construct 3 cuesta una suscripción cuando quieres vender.</li>
       <li><strong>Para oportunidades laborales y comunidades grandes:</strong> Unity tiene la mayor cantidad de tutoriales y ofertas de empleo de la industria.</li>
       <li><strong>Para gráficos 3D de alta gama:</strong> Unreal Engine 5 incluye herramientas avanzadas de iluminación y renderizado dentro del editor.</li>
       <li><strong>Para juegos móviles o de navegador:</strong> Defold o Unity mantienen las builds pequeñas y optimizan el uso de memoria en el teléfono.</li>
     </ul>
 
     <div class="callout callout-tip">
-      <strong>💡</strong> El mejor motor es el que de verdad aprendes y con el que publicas. No saltes de motor en motor: elige uno y comprométete con él en tu primer proyecto.
+      <strong>💡</strong> El mejor motor es el que de verdad aprendes y con el que publicas. No saltes de motor en motor: elige uno y quédate con ese hasta terminar tu primer proyecto.
 
       Quedarte con un solo motor durante todo el proyecto evita retrasos, porque cambiar de motor a mitad de producción obliga a rehacer código y assets del juego.
     </div>
+
+    <FaqSection items={faqItems} lang="es" />
   </WikiLayout>
 </BaseLayout>

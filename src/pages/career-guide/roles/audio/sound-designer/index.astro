@@ -67,7 +67,7 @@ const tools = [
 ];
 
 const sidebarRoles = [
-  { name: "Audio Programmer", slug: "audio-programmer", current: false },
+  { name: "Audio Programmer", slug: "audio-programmer", discipline: "programming", current: false },
   { name: "Audio Producer", slug: "audio-producer", current: false },
   { name: "Composer", slug: "composer", current: false },
   { name: "Foley Artist", slug: "foley-artist", current: false },
@@ -87,7 +87,7 @@ const sidebarRoles = [
               <strong style="font-size: 0.9rem; color: var(--color-pink);">{r.name}</strong>
             </div>
           ) : (
-            <a href={`${base}career-guide/roles/audio/${r.slug}/`} class="card" style="padding: 0.75rem; margin-bottom: 0.5rem; text-decoration: none; display: block;">
+            <a href={`${base}career-guide/roles/${r.discipline ?? "audio"}/${r.slug}/`} class="card" style="padding: 0.75rem; margin-bottom: 0.5rem; text-decoration: none; display: block;">
               <strong style="font-size: 0.9rem;">{r.name}</strong>
             </a>
           )

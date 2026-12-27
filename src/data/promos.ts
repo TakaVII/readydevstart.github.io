@@ -64,7 +64,7 @@ export const promos: Promo[] = [
     es: {
       eyebrow: "Level 2 empieza el 19 de enero",
       title: "Haz un juego de plataformas 3D en Unreal, en vivo",
-      text: "Cuatro semanas de clases en vivo, martes y jueves de 6:30 a 8:30 pm EST. Haz un juego de plataformas 3D en Unreal con Blueprints y algo de código. $449 hasta el 31 de diciembre (luego $599). $99 reserva tu cupo.",
+      text: "Cuatro semanas de clases en vivo, martes y jueves de 6:30 a 8:30 pm EST. Haz un juego de plataformas 3D en Unreal con Blueprints y algo de código. US$449 hasta el 31 de diciembre (luego US$599). US$99 reserva tu cupo.",
       cta: "Ver Level 2",
     },
   },
@@ -80,7 +80,7 @@ export const promos: Promo[] = [
     es: {
       eyebrow: "Level 2 empieza el 19 de enero",
       title: "Haz un juego de plataformas 3D en Unreal, en vivo",
-      text: "Cuatro semanas de clases en vivo, martes y jueves de 6:30 a 8:30 pm EST. Haz un juego de plataformas 3D en Unreal con Blueprints y algo de código. $599, o $299 con beca. $99 reserva tu cupo.",
+      text: "Cuatro semanas de clases en vivo, martes y jueves de 6:30 a 8:30 pm EST. Haz un juego de plataformas 3D en Unreal con Blueprints y algo de código. US$599, o US$299 con beca. US$99 reserva tu cupo.",
       cta: "Ver Level 2",
     },
   },

@@ -1,6 +1,7 @@
 ---
 import BaseLayout from "../../../layouts/BaseLayout.astro";
 import WikiLayout from "../../../layouts/WikiLayout.astro";
+import FaqSection from "../../../components/FaqSection.astro";
 const base = import.meta.env.BASE_URL;
 const description = "Cómo conseguir trabajo en la industria de los videojuegos: 67 roles en 10 disciplinas, las páginas de empleo que los publican y recursos gratuitos para prepararte.";
 const disciplines = ["animation", "art", "audio", "business", "design", "infrastructure", "marketing", "production", "programming", "qa"];
@@ -17,16 +18,37 @@ const labels: Record<string, string> = {
   qa: "QA (pruebas de calidad)",
 };
 const label = (d: string) => labels[d] ?? d;
+const faqItems = [
+  {
+    q: "¿Cómo consigues trabajo en la industria de los videojuegos?",
+    a: "Elige una disciplina, aprende las habilidades que piden sus roles, crea un portafolio que muestre trabajo terminado en esa disciplina y postúlate por las páginas de empleo que publican trabajos en videojuegos. Esta guía cubre 67 roles en 10 disciplinas, qué hace cada uno, qué aprender primero y qué debe mostrar tu portafolio.",
+  },
+  {
+    q: "¿Necesitas un título universitario para trabajar en videojuegos?",
+    a: "No para la mayoría de los roles. Los estudios contratan primero por el portafolio y las habilidades que puedes demostrar, sobre todo en arte, diseño, programación y QA (pruebas de calidad). Un título puede ayudar en algunos roles de ingeniería y negocios, pero los proyectos terminados, los juegos publicados y las muestras de trabajo relevantes pesan más que el título solo.",
+  },
+  {
+    q: "¿Qué disciplina del desarrollo de videojuegos deberías elegir?",
+    a: "Empieza por lo que te gusta crear. Dibujar y crear mundos va más con Arte; las reglas y los niveles, con Diseño de juegos; el código, con Programación; el sonido, con Audio y música; organizar personas y cronogramas, con Producción; y encontrar errores, con QA (pruebas de calidad). Cada página de rol de esta guía indica qué habilidades aprender primero, para que pruebes una disciplina antes de comprometerte.",
+  },
+  {
+    q: "¿Qué debe mostrar un portafolio para la industria de los videojuegos?",
+    a: "Trabajo terminado y relevante para el rol exacto que quieres: juegos o niveles jugables para diseño, código y proyectos publicados para programación, un video de muestra de tu trabajo (reel) o una galería enfocada para arte y animación. Unas pocas piezas fuertes que encajen con el trabajo valen más que una lista larga de experimentos sin relación.",
+  },
+  {
+    q: "¿Dónde publican los estudios de videojuegos sus empleos?",
+    a: "En páginas de empleo especializadas en videojuegos y también en páginas generales, y muchas veces primero en la página de empleo del propio estudio. Nuestra lista de páginas de empleo reúne las que de verdad publican trabajos en videojuegos, desde estudios AAA (los estudios grandes) hasta equipos indie (independientes), para que las revises en un solo lugar.",
+  },
+];
 ---
 
-<BaseLayout title="Cómo conseguir trabajo en videojuegos: 67 roles y páginas de empleo" description={description} activeNav="career-guide" lang="es" image="/assets/career-guide-og.png" imageAlt="Guía de carreras en videojuegos: el mago de Indie Game Academy leyendo un libro de hechizos, elige tu habilidad">
+<BaseLayout title="Cómo conseguir trabajo en videojuegos: 67 roles y páginas de empleo" description={description} activeNav="career-guide" lang="es" image="/assets/career-guide-og.png" imageAlt="Guía de carreras en videojuegos: el mago de Indie Game Academy leyendo un libro de hechizos, elige tu habilidad" dateModified="2026-12-27">
   <WikiLayout title="Guía de carreras: cómo conseguir trabajo en videojuegos" activeNav="career-guide" summary={description} lang="es">
     <figure class="career-hero">
       <img src={`${base}assets/career-guide-hero.svg`} alt="Guía de carreras en videojuegos: el mago de Indie Game Academy leyendo un libro de hechizos. Elige tu habilidad, mira abajo la lista completa de habilidades" width="3000" height="1400" fetchpriority="high" decoding="async" />
     </figure>
     <p>
-      Elige una disciplina abajo para ver sus roles, o ve directo a las páginas
-      de empleo si ya sabes qué trabajo buscas.
+      Para conseguir trabajo en la industria de los videojuegos, elige una de las 10 disciplinas de abajo, aprende las habilidades que piden sus roles y crea un portafolio de trabajo terminado para el rol que quieres. Esta guía reúne 67 roles, las páginas de empleo que los publican y recursos gratuitos para prepararte. Si ya programas, ve directo a los <a href={`${base}es/career-guide/roles/programming/`}>roles de programación</a>. Una advertencia honesta: muchas ofertas piden inglés, y que un puesto diga remoto no significa que contrate desde cualquier país. Revisa en cada oferta el idioma, los países desde los que contrata y el nivel que pide antes de postularte.
     </p>
     <nav class="home-chips career-chips" aria-label="Disciplinas de la guía de carreras">
       {disciplines.map((d) => <a href={`${base}es/career-guide/roles/${d}/`}>{label(d)}</a>)}
@@ -35,8 +57,7 @@ const label = (d: string) => labels[d] ?? d;
     <p>
       ¿No sabes qué disciplina te conviene? Empieza por lo que te gusta crear. Dibujar y crear mundos va más con Arte;
       las reglas y los niveles, a Diseño de juegos; el código, a Programación; el sonido, a Audio y música. Cada página
-      de rol indica qué habilidades aprender primero y qué debe mostrar un portafolio para ese trabajo
-     .
+      de rol indica qué habilidades aprender primero y qué debe mostrar un portafolio para ese trabajo.
     </p>
 
     <div class="card-grid">
@@ -58,5 +79,7 @@ const label = (d: string) => labels[d] ?? d;
         <p>Libros, cursos, comunidades y herramientas para prepararte, elegidos por disciplina.</p>
       </a>
     </div>
+
+    <FaqSection items={faqItems} lang="es" />
   </WikiLayout>
 </BaseLayout>

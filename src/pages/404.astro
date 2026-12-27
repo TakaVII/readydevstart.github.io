@@ -1,6 +1,14 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 const base = import.meta.env.BASE_URL;
+/*
+ * GitHub Pages serves this single root 404.html (with a 404 status) for
+ * every unknown path, including /es/... ones: there is no per-folder 404.
+ * So this page carries both languages and a small inline script swaps to
+ * the Spanish block when the requested path starts with /es/. Without JS,
+ * the English block shows and links to the Spanish home. The direct
+ * /es/404/ page (src/pages/es/404.astro) stays fully Spanish.
+ */
 ---
 
 <BaseLayout
@@ -10,31 +18,73 @@ const base = import.meta.env.BASE_URL;
 >
   <div class="main-area home-shell">
     <main class="content home-content">
-      <h1>Page not found</h1>
-      <p class="guide-summary">
-        That page is not on Ready Dev Start. It may have moved when the wiki was rebuilt.
-        The guides, templates and career roles below cover most of what people come here for.
-      </p>
-      <div class="card-grid">
-        <a href={`${base}quest-logs/`} class="card">
-          <h2 class="card-heading">Quest Logs</h2>
-          <p>Step-by-step guides covering game development fundamentals, from your first prototype to publishing on storefronts.</p>
-        </a>
-        <a href={`${base}blueprints/`} class="card">
-          <h2 class="card-heading">Blueprints</h2>
-          <p>Fill-in templates: game design doc, one-pager, pitch deck, press kit and studio setup.</p>
-        </a>
-        <a href={`${base}equipment/game-engines/`} class="card">
-          <h2 class="card-heading">Game Engines</h2>
-          <p>Compare game engines for indie developers, including Unity, Godot, Unreal, and GameMaker.</p>
-        </a>
-        <a href={`${base}career-guide/`} class="card">
-          <h2 class="card-heading">Career Guide</h2>
-          <p>67 game industry roles, the job boards that post them, and resources to prepare for each one.</p>
-        </a>
+      <div id="notFoundEn">
+        <h1>Page not found</h1>
+        <p class="guide-summary">
+          That page is not on Ready Dev Start. It may have moved when the wiki was rebuilt.
+          The guides, templates and career roles below cover most of what people come here for.
+        </p>
+        <div class="card-grid">
+          <a href={`${base}quest-logs/`} class="card">
+            <h2 class="card-heading">Quest Logs</h2>
+            <p>Step-by-step guides covering game development fundamentals, from your first prototype to publishing on storefronts.</p>
+          </a>
+          <a href={`${base}blueprints/`} class="card">
+            <h2 class="card-heading">Blueprints</h2>
+            <p>Fill-in templates: game design doc, one-pager, pitch deck, press kit and studio setup.</p>
+          </a>
+          <a href={`${base}equipment/game-engines/`} class="card">
+            <h2 class="card-heading">Game Engines</h2>
+            <p>Compare game engines for indie developers, including Unity, Godot, Unreal, and GameMaker.</p>
+          </a>
+          <a href={`${base}career-guide/`} class="card">
+            <h2 class="card-heading">Career Guide</h2>
+            <p>67 game industry roles, the job boards that post them, and resources to prepare for each one.</p>
+          </a>
+        </div>
+        <p><a href={base}>Back to the Ready Dev Start home page</a></p>
+        <p lang="es">¿Buscabas la versión en español? <a href={`${base}es/`} hreflang="es" lang="es">Ir a Ready Dev Start en español</a>. Esa página no existe o todavía no está traducida.</p>
       </div>
-      <p><a href={base}>Back to the Ready Dev Start home page</a></p>
-      <p lang="es">¿Buscabas la versión en español? <a href={`${base}es/`} hreflang="es" lang="es">Ir a Ready Dev Start en español</a>. Esa página no existe o todavía no está traducida.</p>
+
+      <div id="notFoundEs" lang="es" hidden>
+        <h1>Página no encontrada</h1>
+        <p class="guide-summary">
+          Esa página no está en Ready Dev Start. Puede que se haya movido cuando se rehízo la wiki,
+          o que todavía no exista. Las guías, plantillas, herramientas y la guía de carreras de abajo ya están en español.
+        </p>
+        <div class="card-grid">
+          <a href={`${base}es/quest-logs/`} class="card">
+            <h2 class="card-heading">Guías para empezar (Quest Logs)</h2>
+            <p>Guías paso a paso de los fundamentos del desarrollo de videojuegos, desde tu primer prototipo hasta publicarlo en tiendas.</p>
+          </a>
+          <a href={`${base}es/blueprints/`} class="card">
+            <h2 class="card-heading">Plantillas</h2>
+            <p>Plantillas listas para completar: documento de diseño de juego, one-pager, pitch deck, press kit y cómo crear tu estudio.</p>
+          </a>
+          <a href={`${base}es/equipment/game-engines/`} class="card">
+            <h2 class="card-heading">Motores de juego</h2>
+            <p>Compara motores para devs indie, entre ellos Unity, Godot, Unreal y GameMaker.</p>
+          </a>
+          <a href={`${base}es/career-guide/`} class="card">
+            <h2 class="card-heading">Guía de carreras</h2>
+            <p>67 roles de la industria, las páginas de empleo donde se publican y recursos para prepararte para cada uno.</p>
+          </a>
+        </div>
+        <p><a href={`${base}es/`}>Volver a la página de inicio de Ready Dev Start en español</a></p>
+        <p lang="en">Looking for the English version? <a href={base} hreflang="en" lang="en">Go to Ready Dev Start in English</a>.</p>
+      </div>
     </main>
   </div>
+
+  <script is:inline>
+    // Unknown /es/... paths land on this root 404 (GitHub Pages has a
+    // single 404.html): show the Spanish block for them. Status stays 404
+    // and the page stays noindex; this only swaps visible language.
+    if (/^\/es(\/|$)/.test(location.pathname)) {
+      document.getElementById("notFoundEn").hidden = true;
+      document.getElementById("notFoundEs").hidden = false;
+      document.documentElement.lang = "es";
+      document.title = "Página no encontrada | Ready Dev Start";
+    }
+  </script>
 </BaseLayout>

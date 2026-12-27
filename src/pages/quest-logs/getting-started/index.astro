@@ -10,7 +10,7 @@ const engines = [
   { name: "GameMaker", desc: "A beginner-friendly 2D engine that uses drag-and-drop blocks and its own programming language, GML.", url: "https://gamemaker.io/download" },
   { name: "Construct 3", desc: "A powerful browser-based 2D game engine designed to create games without traditional coding.", url: "https://www.construct.net/" },
   { name: "RPG Maker", desc: "A specialized, tile-based software suite built specifically for making classic top-down role-playing games.", url: "https://www.rpgmakerweb.com/" },
-  { name: "Defold", desc: "A free, lightweight, Lua-based engine built for cross-platform 2D and 3D development [5].", url: "https://defold.com/download/" },
+  { name: "Defold", desc: "A free, lightweight, Lua-based engine built for cross-platform 2D and 3D development.", url: "https://defold.com/download/" },
   { name: "CryEngine", desc: "A 3D engine designed for large environments, detailed lighting, and high-fidelity visual production.", url: "https://www.cryengine.com/" },
   { name: "Open 3D Engine (O3DE)", desc: "An open-source, modular 3D engine maintained by the Linux Foundation.", url: "https://o3de.org/download/" },
   { name: "Phaser", desc: "A fast, free JavaScript framework used to make HTML5 2D games for web browsers.", url: "https://phaser.io/download" },
@@ -29,7 +29,7 @@ const engines = [
 const description = "New to game development? Learn the core gamedev roles, realistic indie success metrics, how to pick a game engine, and how to finish your first tiny project.";
 ---
 
-<BaseLayout title="Getting Started in Game Development: Roles, Engines & Reality" description={description} activeNav="quest-logs">
+<BaseLayout title="Getting Started in Game Development: Roles, Engines & Reality" description={description} activeNav="quest-logs" dateModified="2026-12-27" verifiedDate="2026-12-27">
   <WikiLayout title="Getting Started: How the Game Industry Works" activeNav="quest-logs" activeSidebar="getting-started" summary={description}>
     <div class="callout callout-info">
       <strong>⏱️ Step 1 of 4:</strong> Before diving into game engines and code, it helps to see how the video game industry works, what roles exist, and what commercial reality looks like for indie developers.
@@ -48,104 +48,107 @@ const description = "New to game development? Learn the core gamedev roles, real
 
     <h2>Realistic Industry Success Metrics</h2>
     <p>
-      Understanding industry data helps set real-world expectations. The global indie game market was valued at $4.85 billion in 2025, reaching $5.54 billion in 2026, and is projected to hit $10.83 billion by 2031
+      Understanding industry data helps set real-world expectations. Steam does not publish sales per game, so the figures below are estimates from named data firms, with the source and year next to each one. Read them as orders of magnitude, not promises.
+    </p>
     <p>
-      Indie games made up 99% of all Steam releases in 2024 and captured 48% of total platform sales revenue. However, revenue distribution is top-heavy, meaning a small group of smash hit games earns most of the total money, while thousands of smaller games earn much less.
+      Indie games are most of Steam by volume and close to half of it by money. Video Game Insights estimated that from January to September 2024, indie games were 98.9% of the 13,007 games released on Steam in that period and generated nearly $4 billion in gross full-game revenue, 48% of Steam's $8.3 billion full-game total (full-game sales only, in-game spending excluded). That revenue is top-heavy: a small group of hit games earns most of it, while thousands of smaller games earn much less.
     </p>
 
-    <!-- Table 1: Market Metrics -->
     <div class="table-wrapper">
       <table>
         <thead>
           <tr>
             <th>Market Metric</th>
             <th>Value</th>
-            <th>Industry Context</th>
+            <th>Source</th>
           </tr>
         </thead>
         <tbody>
           <tr>
-            <td><strong>Global Indie Market (2026)</strong></td>
-            <td>$5.54 Billion</td>
-            <td>Total projected value across PC, mobile, and console</td>
+            <td><strong>Indie share of Steam releases (Jan to Sep 2024)</strong></td>
+            <td>98.9% of 13,007 releases</td>
+            <td>Video Game Insights, Global Indie Games Market Report 2024</td>
           </tr>
           <tr>
-            <td><strong>Annual Steam Indie Releases (2025)</strong></td>
-            <td>20,017 Games</td>
-            <td>Roughly 55 new indie titles launched per day</td>
+            <td><strong>Indie share of Steam full-game revenue (Jan to Sep 2024)</strong></td>
+            <td>48%, nearly $4 billion gross</td>
+            <td>Video Game Insights, Global Indie Games Market Report 2024</td>
           </tr>
           <tr>
-            <td><strong>Median Lifetime Gross Revenue</strong></td>
-            <td>$5,000 – $15,000</td>
-            <td>The middle earning point for catalog games on Steam</td>
+            <td><strong>Games released on Steam in 2025</strong></td>
+            <td>20,282</td>
+            <td>How To Market A Game (Chris Zukowski), January 2026, on Video Game Insights data sampled January 4, 2026</td>
           </tr>
           <tr>
-            <td><strong>Developer Take-Home Pay</strong></td>
-            <td>$3,500 – $10,500</td>
-            <td>Earnings left after Steam's 30% platform cut</td>
+            <td><strong>2025 releases that reached 1,000 reviews</strong></td>
+            <td>608 games, 2.99%</td>
+            <td>How To Market A Game, January 2026. Zukowski ties 1,000 reviews to roughly $150,000 or more in revenue</td>
           </tr>
           <tr>
-            <td><strong>Games Grossing Under $5,000</strong></td>
-            <td>~50%</td>
-            <td>Half of all indie games on Steam earn under $5,000 total</td>
+            <td><strong>Median gross revenue, paid games released in the 3 years before Sep 2023</strong></td>
+            <td>About $700</td>
+            <td>Gamalytic, Steam games market report, September 2023</td>
           </tr>
           <tr>
-            <td><strong>Top 5% Lifetime Revenue</strong></td>
-            <td>$1,000,000+</td>
-            <td>High-performing hit games on Steam</td>
+            <td><strong>Median gross revenue, games priced over $5 / over $10</strong></td>
+            <td>About $4,000 / about $17,000</td>
+            <td>Gamalytic, September 2023, same sample as above</td>
           </tr>
           <tr>
-            <td><strong>Cost Recovery Rate</strong></td>
-            <td>10% – 20%</td>
-            <td>Share of small teams earning back $30k–$50k budgets</td>
+            <td><strong>Top 5% of that sample</strong></td>
+            <td>More than $200,000 gross</td>
+            <td>Gamalytic, September 2023</td>
+          </tr>
+          <tr>
+            <td><strong>Steam revenue share</strong></td>
+            <td>Valve keeps 30% of net revenue, 25% on revenue above $10 million per game and 20% above $50 million</td>
+            <td>Valve, Steamworks documentation</td>
           </tr>
         </tbody>
       </table>
     </div>
 
     <p>
-      Genre selection strongly impacts sales performance. Games built around deep systems and mechanical replayability tend to earn higher median revenues than simple platforming games.
+      Two cautions on the medians. First, Gamalytic also classified more than 70% of recent releases as hobby projects with no publisher, which pulls the median down; pricing above $10 filters most of those out, which is why that median is far higher. Second, gross revenue is before Steam's share, taxes, refunds, and discounts, so the developer keeps less than the gross figure.
     </p>
 
-    <!-- Table 2: Genre Performance -->
+    <p>
+      Genre selection strongly impacts the odds. Gamalytic's 2023 report found that deep, complex genres such as 4X strategy, management, and survival-craft tend to earn higher median revenues. The 2025 release data shows the same pattern as a hit rate: the share of each genre's 2025 releases that reached 1,000 reviews by January 2026. Genre totals come from Steam tags, so they are approximate.
+    </p>
+
     <div class="table-wrapper">
       <table>
         <thead>
           <tr>
-            <th>Genre Category</th>
-            <th>Median Gross Revenue (100+ Reviews)</th>
-            <th>Market Characteristics</th>
+            <th>Genre (2025 Steam releases)</th>
+            <th>Released</th>
+            <th>Reached 1,000 reviews</th>
           </tr>
         </thead>
         <tbody>
-          <tr>
-            <td><strong>Factory / Automation</strong></td>
-            <td>$200,000 – $500,000+</td>
-            <td>Strong player demand, deep systems, lower competition</td>
-          </tr>
-          <tr>
-            <td><strong>Colony Simulator</strong></td>
-            <td>$100,000 – $300,000</td>
-            <td>High average playtime, loyal fanbase</td>
-          </tr>
-          <tr>
-            <td><strong>Roguelite / Survival</strong></td>
-            <td>$25,000 – $100,000</td>
-            <td>Strong streamer visibility, high replay value</td>
-          </tr>
-          <tr>
-            <td><strong>Metroidvania</strong></td>
-            <td>$10,000 – $40,000</td>
-            <td>Dedicated players, high requirement for art polish</td>
-          </tr>
-          <tr>
-            <td><strong>2D Platformer</strong></td>
-            <td>$5,000 – $20,000</td>
-            <td>High market saturation, harder to gain visibility</td>
-          </tr>
+          <tr><td><strong>Open World Survival Craft</strong></td><td>72</td><td>15 (20.8%)</td></tr>
+          <tr><td><strong>Roguelike Deckbuilder</strong></td><td>212</td><td>11 (5.1%)</td></tr>
+          <tr><td><strong>Simulation</strong></td><td>1,048</td><td>43 (4.1%)</td></tr>
+          <tr><td><strong>Horror</strong></td><td>1,208</td><td>39 (3.2%)</td></tr>
+          <tr><td><strong>RPG</strong></td><td>1,158</td><td>28 (2.4%)</td></tr>
+          <tr><td><strong>Metroidvania</strong></td><td>269</td><td>3 (1.1%)</td></tr>
+          <tr><td><strong>Puzzle</strong></td><td>4,022</td><td>14 (0.34%)</td></tr>
+          <tr><td><strong>2D Platformer</strong></td><td>1,658</td><td>3 (0.18%)</td></tr>
         </tbody>
       </table>
     </div>
+    <p style="font-size:0.9rem;opacity:0.85;">
+      Genre table source: How To Market A Game, "What the hell happened in 2025?" (January 2026), counting 2025 releases on Video Game Insights data. A high hit rate in a small genre does not make it easy: open world survival craft games are also among the most expensive to build.
+    </p>
+
+    <h3>Sources</h3>
+    <ul>
+      <li>Video Game Insights (2024), <a href="https://www.investgame.net/wp-content/uploads/2024/10/VGI_Global_Indie_Games_Market_Report_2024.pdf">Global Indie Games Market Report 2024</a> (PDF). Indie share of Steam releases and full-game revenue, January to September 2024.</li>
+      <li>Chris Zukowski, How To Market A Game (2026), <a href="https://howtomarketagame.com/2026/01/27/what-the-hell-happened-in-2025/">What the hell happened in 2025?</a> 2025 release count and 1,000-review hit rates by genre, sampled January 4, 2026.</li>
+      <li>Gamalytic (2023), <a href="https://gamalytic.com/blog/steam-revenue-infographic">Steam video game market report</a>. Median gross revenue by price band for games released in the 3 years before September 2023.</li>
+      <li>Valve, <a href="https://partner.steamgames.com/doc/finance/payments_salesreporting/faq">Steamworks payments and sales reporting FAQ</a>. Revenue share tiers.</li>
+    </ul>
+    <p style="font-size:0.9rem;opacity:0.85;">Figures checked against these sources on December 27, 2026.</p>
 
     <h2>Picking a Game Engine</h2>
     <p>

@@ -1,20 +1,42 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import WikiLayout from "../../layouts/WikiLayout.astro";
+import FaqSection from "../../components/FaqSection.astro";
 const base = import.meta.env.BASE_URL;
 const description = "How to get a job in the game industry: 67 game development roles across 10 disciplines, the job boards that post them, and free career resources.";
 const disciplines = ["animation", "art", "audio", "business", "design", "infrastructure", "marketing", "production", "programming", "qa"];
 const label = (d: string) => (d === "qa" ? "QA" : d.charAt(0).toUpperCase() + d.slice(1));
+const faqItems = [
+  {
+    q: "How do you get a job in the game industry?",
+    a: "Pick a discipline, learn the skills its roles ask for, build a portfolio that shows finished work in that discipline, and apply through the job boards that list game jobs. This guide covers 67 roles across 10 disciplines, what each one does, what to learn first, and what its portfolio should show.",
+  },
+  {
+    q: "Do you need a degree to work in games?",
+    a: "Not for most roles. Studios hire on portfolio and demonstrable skill first, especially in art, design, programming, and QA. A degree can help for some engineering and business roles, but finished projects, shipped games, and relevant work samples carry more weight than the credential alone.",
+  },
+  {
+    q: "Which game development discipline should you choose?",
+    a: "Start from what you like making. Drawing and worlds point to Art, rules and levels to Design, code to Programming, sound to Audio, organising people and schedules to Production, and finding bugs to QA. Each role page in this guide lists the skills to learn first, so you can test a discipline before committing.",
+  },
+  {
+    q: "What should a game industry portfolio show?",
+    a: "Finished, relevant work for the exact role you want: playable games or levels for design, code and shipped projects for programming, a focused reel or gallery for art and animation. A few strong pieces that match the job beat a long list of unrelated experiments.",
+  },
+  {
+    q: "Where do game studios post jobs?",
+    a: "On specialised game job boards as well as general ones, and often on the studio's own careers page first. Our job boards list collects the boards that actually list game jobs, from AAA studios to indie teams, so you can check them in one pass.",
+  },
+];
 ---
 
-<BaseLayout title="Game Industry Career Guide: Roles, Job Boards & Resources" description={description} activeNav="career-guide" image="/assets/career-guide-og.png" imageAlt="Gamedev Careers Guide: the Indie Game Academy wizard reading a spell book, choose your skill">
+<BaseLayout title="Game Industry Career Guide: Roles, Job Boards & Resources" description={description} activeNav="career-guide" image="/assets/career-guide-og.png" imageAlt="Gamedev Careers Guide: the Indie Game Academy wizard reading a spell book, choose your skill" dateModified="2026-12-27">
   <WikiLayout title="Career Guide" activeNav="career-guide" summary={description}>
     <figure class="career-hero">
       <img src={`${base}assets/career-guide-hero.svg`} alt="Gamedev Careers Guide: the Indie Game Academy wizard reading a spell book. Choose your skill, see below for a full list of skills" width="3000" height="1400" fetchpriority="high" decoding="async" />
     </figure>
     <p>
-      How to get a job in the game industry: 67 roles across 10 disciplines,
-      the job boards worth checking, and resources to prepare with.
+      To get a job in the game industry, choose one of the 10 disciplines below, learn the skills its roles require, and build a portfolio of finished work for the role you want. This guide maps 67 roles, the job boards that post them, and free resources to prepare with.
     </p>
     <nav class="home-chips career-chips" aria-label="Career disciplines">
       {disciplines.map((d) => <a href={`${base}career-guide/roles/${d}/`}>{label(d)}</a>)}
@@ -45,5 +67,7 @@ const label = (d: string) => (d === "qa" ? "QA" : d.charAt(0).toUpperCase() + d.
         <p>Books, courses, communities and tools to prepare with, picked by discipline.</p>
       </a>
     </div>
+
+    <FaqSection items={faqItems} lang="en" />
   </WikiLayout>
 </BaseLayout>

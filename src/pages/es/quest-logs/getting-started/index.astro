@@ -10,7 +10,7 @@ const engines = [
   { name: "GameMaker", desc: "Un motor 2D amigable para principiantes, con bloques de arrastrar y soltar y su propio lenguaje de programación, GML.", url: "https://gamemaker.io/download" },
   { name: "Construct 3", desc: "Un motor 2D potente que funciona en el navegador, pensado para crear juegos sin programar de forma tradicional.", url: "https://www.construct.net/" },
   { name: "RPG Maker", desc: "Un conjunto de programas especializado, basado en mosaicos (tiles), hecho para crear juegos de rol clásicos con vista desde arriba.", url: "https://www.rpgmakerweb.com/" },
-  { name: "Defold", desc: "Un motor gratuito y liviano, basado en Lua, hecho para desarrollo 2D y 3D multiplataforma [5].", url: "https://defold.com/download/" },
+  { name: "Defold", desc: "Un motor gratuito y liviano, basado en Lua, hecho para desarrollo 2D y 3D multiplataforma.", url: "https://defold.com/download/" },
   { name: "CryEngine", desc: "Un motor 3D pensado para entornos grandes, iluminación detallada y producción visual de alta fidelidad.", url: "https://www.cryengine.com/" },
   { name: "Open 3D Engine (O3DE)", desc: "Un motor 3D modular y de código abierto, mantenido por la Linux Foundation.", url: "https://o3de.org/download/" },
   { name: "Phaser", desc: "Un framework (base de código) de JavaScript rápido y gratuito, usado para hacer juegos 2D en HTML5 para navegadores web.", url: "https://phaser.io/download" },
@@ -29,7 +29,7 @@ const engines = [
 const description = "¿Empiezas en el desarrollo de videojuegos? Aprende los roles principales, cifras realistas de éxito de los juegos indie (independientes), cómo elegir un motor de juego y cómo terminar tu primer proyecto pequeño.";
 ---
 
-<BaseLayout title="Cómo empezar a desarrollar videojuegos: roles, motores y realidad" description={description} activeNav="quest-logs" lang="es">
+<BaseLayout title="Cómo empezar a desarrollar videojuegos: roles, motores y realidad" description={description} activeNav="quest-logs" lang="es" dateModified="2026-12-27" verifiedDate="2026-12-27">
   <WikiLayout title="Primeros pasos: cómo funciona la industria de los videojuegos" activeNav="quest-logs" activeSidebar="getting-started" summary={description} lang="es">
     <div class="callout callout-info">
       <strong>⏱️ Paso 1 de 4:</strong> Antes de entrar en motores y código, ayuda a ver cómo funciona la industria de los videojuegos, qué roles existen y cómo se ve la realidad comercial para los desarrolladores indie.
@@ -48,105 +48,107 @@ const description = "¿Empiezas en el desarrollo de videojuegos? Aprende los rol
 
     <h2>Cifras realistas de éxito en la industria</h2>
     <p>
-      Entender los datos de la industria ayuda a tener expectativas reales. El mercado global de juegos indie valía US$4.850 millones en 2025 (cuatro mil ochocientos cincuenta millones de dólares), llegó a US$5.540 millones en 2026 y se proyecta que alcance US$10.830 millones en 2031.
+      Entender los datos de la industria ayuda a tener expectativas reales. Steam no publica las ventas de cada juego, así que las cifras de abajo son estimaciones de fuentes identificadas, con el nombre de la fuente y el año junto a cada cifra. Léelas como una referencia de escala, no como promesas.
     </p>
     <p>
-      Los juegos indie fueron el 99 % de todos los lanzamientos en Steam en 2024 y se llevaron el 48 % de los ingresos totales por ventas de la plataforma. Sin embargo, los ingresos se concentran arriba: un grupo pequeño de juegos muy exitosos gana la mayor parte del dinero, mientras miles de juegos más pequeños ganan mucho menos.
+      Los juegos indie (independientes) son la mayoría de Steam en cantidad y cerca de la mitad en dinero. Video Game Insights estimó que, de enero a septiembre de 2024, los juegos indie fueron el 98,9 % de los 13.007 juegos lanzados en Steam en ese periodo y generaron casi US$4.000 millones en ingresos brutos por vender el juego base, el 48 % de los US$8.300 millones que Steam generó por ese mismo concepto (sin contar las compras dentro del juego). Esos ingresos se concentran arriba: un grupo pequeño de juegos muy exitosos gana la mayor parte, mientras miles de juegos más pequeños ganan mucho menos.
     </p>
 
-    <!-- Table 1: Market Metrics -->
     <div class="table-wrapper">
       <table>
         <thead>
           <tr>
             <th>Métrica del mercado</th>
             <th>Valor</th>
-            <th>Contexto de la industria</th>
+            <th>Fuente</th>
           </tr>
         </thead>
         <tbody>
           <tr>
-            <td><strong>Mercado indie global (2026)</strong></td>
-            <td>US$5.540 millones</td>
-            <td>Valor total proyectado en PC, celular y consola</td>
+            <td><strong>Parte indie de los lanzamientos en Steam (enero a septiembre de 2024)</strong></td>
+            <td>98,9 % de 13.007 lanzamientos</td>
+            <td>Video Game Insights, Global Indie Games Market Report 2024</td>
           </tr>
           <tr>
-            <td><strong>Lanzamientos indie anuales en Steam (2025)</strong></td>
-            <td>20.017 juegos</td>
-            <td>Unos 55 títulos indie nuevos lanzados por día</td>
+            <td><strong>Parte indie de los ingresos de Steam por vender el juego base (enero a septiembre de 2024)</strong></td>
+            <td>48 %, casi US$4.000 millones brutos</td>
+            <td>Video Game Insights, Global Indie Games Market Report 2024</td>
           </tr>
           <tr>
-            <td><strong>Ingresos brutos medianos durante su vida comercial</strong></td>
-            <td>US$5.000 a US$15.000</td>
-            <td>El punto medio de ingresos de los juegos del catálogo de Steam</td>
+            <td><strong>Juegos lanzados en Steam en 2025</strong></td>
+            <td>20.282</td>
+            <td>How To Market A Game (Chris Zukowski), enero de 2026, con datos de Video Game Insights tomados el 4 de enero de 2026</td>
           </tr>
           <tr>
-            <td><strong>Lo que le queda al desarrollador</strong></td>
-            <td>US$3.500 a US$10.500</td>
-            <td>Ingresos que quedan después del 30 % que se lleva Steam</td>
+            <td><strong>Lanzamientos de 2025 que llegaron a 1.000 reseñas</strong></td>
+            <td>608 juegos, 2,99 %</td>
+            <td>How To Market A Game, enero de 2026. Zukowski relaciona las 1.000 reseñas con unos US$150.000 o más en ingresos</td>
           </tr>
           <tr>
-            <td><strong>Juegos que recaudan menos de US$5.000</strong></td>
-            <td>~50 %</td>
-            <td>La mitad de los juegos indie en Steam gana menos de US$5.000 en total</td>
+            <td><strong>Ingresos brutos medianos de los juegos de pago lanzados en los 3 años anteriores a septiembre de 2023</strong> (la mediana es el punto medio: la mitad de los juegos ganó más que esa cifra y la mitad ganó menos)</td>
+            <td>Unos US$700</td>
+            <td>Gamalytic, informe del mercado de juegos en Steam, septiembre de 2023</td>
           </tr>
           <tr>
-            <td><strong>Ingresos durante su vida comercial del 5 % superior</strong></td>
-            <td>Más de US$1.000.000</td>
-            <td>Juegos exitosos de alto rendimiento en Steam</td>
+            <td><strong>Ingresos brutos medianos de los juegos con precio mayor a US$5 / mayor a US$10</strong></td>
+            <td>Unos US$4.000 / unos US$17.000. Ojo con la segunda cifra: al mirar solo juegos de más de US$10, dejas fuera a la mayoría de los proyectos de aficionados, así que la mediana sube por esa selección de juegos. No es una receta: poner tu juego a más de US$10 no hace que gane eso</td>
+            <td>Gamalytic, septiembre de 2023, la misma muestra de arriba</td>
           </tr>
           <tr>
-            <td><strong>Tasa de recuperación de costos</strong></td>
-            <td>10 % a 20 %</td>
-            <td>Proporción de equipos pequeños que recupera presupuestos de US$30.000 a US$50.000</td>
+            <td><strong>El 5 % superior de esa muestra</strong></td>
+            <td>Más de US$200.000 brutos</td>
+            <td>Gamalytic, septiembre de 2023</td>
+          </tr>
+          <tr>
+            <td><strong>Comisión de Steam sobre los ingresos</strong></td>
+            <td>Valve se queda con el 30 % de los ingresos netos de cada juego. Si un juego pasa de US$10 millones en ingresos netos, la comisión baja al 25 % solo sobre la parte que pase de ese monto, y al 20 % solo sobre la parte que pase de US$50 millones. Ingresos netos, para Valve, es lo que queda del bruto después de restar impuestos, reembolsos y contracargos (pagos revertidos por el banco); el bruto es todo lo que pagaron los compradores</td>
+            <td>Valve, documentación de Steamworks</td>
           </tr>
         </tbody>
       </table>
     </div>
 
     <p>
-      La elección del género afecta mucho las ventas. Los juegos con sistemas profundos y mucha rejugabilidad mecánica tienden a tener ingresos medianos más altos que los juegos de plataformas simples.
+      Dos advertencias sobre estas medianas. Primero, Gamalytic también clasificó más del 70 % de los lanzamientos recientes como proyectos de aficionados sin una empresa que los publique (publisher), y eso baja la mediana general de unos US$700; la de más de US$10 es mucho más alta porque esa cuenta deja fuera a la mayoría de esos proyectos, no porque el precio por sí solo venda más. Segundo, las cifras brutas son antes de restar la comisión de Steam, los impuestos y los reembolsos, así que quien desarrolla se queda con menos que la cifra bruta.
     </p>
 
-    <!-- Table 2: Genre Performance -->
+    <p>
+      La elección del género afecta mucho las probabilidades. El informe de Gamalytic de 2023 encontró que los géneros profundos y complejos, como la estrategia 4X (explorar, expandirse, explotar recursos y enfrentar a los rivales), la gestión y la supervivencia con creación, tienden a tener ingresos medianos más altos. Los datos de lanzamientos de 2025 muestran el mismo patrón como tasa de éxito: qué porcentaje de los lanzamientos de 2025 de cada género llegó a 1.000 reseñas para enero de 2026. Los totales por género salen de las etiquetas de Steam, así que son aproximados.
+    </p>
+
     <div class="table-wrapper">
       <table>
         <thead>
           <tr>
-            <th>Categoría de género</th>
-            <th>Ingresos brutos medianos (más de 100 reseñas)</th>
-            <th>Características del mercado</th>
+            <th>Género (lanzamientos en Steam en 2025)</th>
+            <th>Lanzados</th>
+            <th>Llegaron a 1.000 reseñas</th>
           </tr>
         </thead>
         <tbody>
-          <tr>
-            <td><strong>Fábricas / automatización</strong></td>
-            <td>US$200.000 a más de US$500.000</td>
-            <td>Demanda fuerte de los jugadores, sistemas profundos, menos competencia</td>
-          </tr>
-          <tr>
-            <td><strong>Simulador de colonias</strong></td>
-            <td>US$100.000 a US$300.000</td>
-            <td>Tiempo de juego promedio alto, comunidad leal</td>
-          </tr>
-          <tr>
-            <td><strong>Roguelite / supervivencia</strong></td>
-            <td>US$25.000 a US$100.000</td>
-            <td>Partidas cortas que se repiten, con mejoras que se conservan; buena visibilidad con streamers y mucha rejugabilidad</td>
-          </tr>
-          <tr>
-            <td><strong>Metroidvania</strong></td>
-            <td>US$10.000 a US$40.000</td>
-            <td>Exploración con zonas que se abren al ganar habilidades nuevas; jugadores dedicados y exigencia alta de pulido en el arte</td>
-          </tr>
-          <tr>
-            <td><strong>Platformer 2D (juego de plataformas)</strong></td>
-            <td>US$5.000 a US$20.000</td>
-            <td>Mercado muy saturado, más difícil ganar visibilidad</td>
-          </tr>
+          <tr><td><strong>Supervivencia y creación en mundo abierto (Open World Survival Craft)</strong></td><td>72</td><td>15 (20,8 %)</td></tr>
+          <tr><td><strong>Roguelike de cartas (Roguelike Deckbuilder)</strong></td><td>212</td><td>11 (5,1 %)</td></tr>
+          <tr><td><strong>Simulación</strong></td><td>1.048</td><td>43 (4,1 %)</td></tr>
+          <tr><td><strong>Terror (Horror)</strong></td><td>1.208</td><td>39 (3,2 %)</td></tr>
+          <tr><td><strong>RPG (juego de rol)</strong></td><td>1.158</td><td>28 (2,4 %)</td></tr>
+          <tr><td><strong>Metroidvania</strong></td><td>269</td><td>3 (1,1 %)</td></tr>
+          <tr><td><strong>Rompecabezas (Puzzle)</strong></td><td>4.022</td><td>14 (0,34 %)</td></tr>
+          <tr><td><strong>Juego de plataformas 2D (2D Platformer)</strong></td><td>1.658</td><td>3 (0,18 %)</td></tr>
         </tbody>
       </table>
     </div>
+    <p style="font-size:0.9rem;opacity:0.85;">
+      Fuente de la tabla de géneros: How To Market A Game, «What the hell happened in 2025?» (enero de 2026), que cuenta los lanzamientos de 2025 con datos de Video Game Insights. Una tasa de éxito alta en un género con pocos lanzamientos no lo vuelve fácil ni viable para un equipo chico: en supervivencia y creación en mundo abierto solo hubo 72 lanzamientos y 15 llegaron a 1.000 reseñas, así que unos pocos éxitos mueven mucho el porcentaje. Además, esos juegos están entre los más caros de construir. No elijas un género solo por esta tasa.
+    </p>
+
+    <h3>Fuentes</h3>
+    <ul>
+      <li>Video Game Insights (2024), <a href="https://www.investgame.net/wp-content/uploads/2024/10/VGI_Global_Indie_Games_Market_Report_2024.pdf">Global Indie Games Market Report 2024</a> (PDF, en inglés). Parte indie de los lanzamientos en Steam y de los ingresos por vender el juego base, de enero a septiembre de 2024.</li>
+      <li>Chris Zukowski, How To Market A Game (2026), <a href="https://howtomarketagame.com/2026/01/27/what-the-hell-happened-in-2025/">What the hell happened in 2025?</a> (en inglés). Cantidad de lanzamientos de 2025 y tasas de llegada a 1.000 reseñas por género, con datos tomados el 4 de enero de 2026.</li>
+      <li>Gamalytic (2023), <a href="https://gamalytic.com/blog/steam-revenue-infographic">Steam video game market report</a> (informe del mercado de videojuegos en Steam, en inglés). Ingresos brutos medianos por rango de precio, para juegos lanzados en los 3 años anteriores a septiembre de 2023.</li>
+      <li>Valve, <a href="https://partner.steamgames.com/doc/finance/payments_salesreporting/faq">Steamworks payments and sales reporting FAQ</a> (preguntas frecuentes de pagos e informes de ventas de Steamworks, en inglés). Niveles de la comisión sobre los ingresos.</li>
+    </ul>
+    <p style="font-size:0.9rem;opacity:0.85;">Cifras verificadas contra estas fuentes el 27 de diciembre de 2026.</p>
 
     <h2>Cómo elegir un motor de juego</h2>
     <p>

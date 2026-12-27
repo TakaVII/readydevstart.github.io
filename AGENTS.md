@@ -228,3 +228,55 @@ aparición EN CADA PÁGINA (cada página se lee sola desde búsqueda).
   estudio; roles senior (executive producer, business development,
   campaign/performance) se marcan como no primer puesto sin inventar
   ruta junior.
+
+## Glosario ES: decisiones SEO 27 dic 2026 (sims MX, CO/AR, VE, España)
+
+Bloques nuevos de getting-started, game-engines, game-design-doc, hubs de
+Quest Logs y Career Guide y Steam Auditor. Manda el neutro latino; España
+marca registro, no veta.
+
+- mediana se explica en su primera aparición por página: el punto medio,
+  la mitad ganó más y la mitad ganó menos. Una mediana por rango de precio
+  lleva el efecto de selección junto a la cifra (mirar solo juegos de más
+  de US$10 deja fuera a la mayoría de proyectos de aficionados; no es una
+  receta de precio). Una tasa alta en un género con pocos lanzamientos
+  (72) se advierte como muestra chica: unos pocos éxitos mueven el
+  porcentaje, no empujar ese género como viable para un equipo chico.
+- full-game revenue -> ingresos por vender el juego base (sin compras
+  dentro del juego), una sola vez y sin repetir la frase. named data
+  firms -> fuentes identificadas, con nombre y año junto a cada cifra.
+  Dos cuidados -> dos advertencias. qué parte -> qué porcentaje.
+- Comisión de Steam: los tramos 25 % y 20 % aplican solo sobre la parte
+  que pase de US$10 millones y US$50 millones. Ingresos netos de Valve =
+  bruto menos impuestos, reembolsos y contracargos; bruto = todo lo que
+  pagaron los compradores. Decirlo en llano, no solo "netos".
+- Unity: el umbral de Personal es ingresos y financiamiento sumados
+  (Total Finances), no US$200.000 de cada uno. seat -> licencia por
+  persona, nunca "puesto". GDevelop Pro: obligatorio solo para empresas
+  sobre el umbral; como persona no hace falta para vender. Construct:
+  evento se glosa como regla «cuando pase esto, haz esto otro» y el
+  límite gratis se marca como de prueba, sin inventar escala.
+  comprométete con él -> quédate con ese hasta terminar. Sin "recién
+  para" (registro rioplatense).
+- GDD: decir qué formato elegir y por qué (PDF para leer o imprimir,
+  Google Docs editable con cuenta de Google, copiar texto plano sin
+  cuenta y liviano con conexión justa). Queda fuera, no "fuera de forma
+  explícita". capture su esencia, no "su onda". cozy -> tranquilo y
+  acogedor (cozy) la primera vez y luego solo acogedor. mouse, no
+  ratón. puzzle -> rompecabezas. en una sola sesión, no "en una
+  sentada". fotogramas por segundo (FPS), no tasa de cuadros.
+- MDA lleva glosa llana en el hub (mecánicas, dinámicas y estética: las
+  reglas, lo que pasa al jugarlas y lo que siente el jugador). supera el
+  día de salida -> prepárate para el lanzamiento.
+- Career hub: mapea -> reúne; en una sola pasada -> en un solo lugar.
+  Honestidad sin prometer empleo LatAm: muchas ofertas piden inglés y
+  remoto no significa contratar desde cualquier país, revisar cada
+  oferta (igual que job-boards ES). Atajo visible si ya programas:
+  roles de programación.
+- Auditor: feature categories -> categorías de características (feature
+  es característica, nunca función; también en el texto visible que
+  genera el JS, sin tocar claves ni datos). free to play (gratis para
+  jugar) en la rúbrica visible. pulsa/casilla -> toca/cuadro. Nada de
+  "quita motivos para que una visita se vaya": se reescribe la idea.
+- Precios de cursos en ES con US$ (US$449), porque el $ solo se lee como
+  moneda local en buena parte de LatAm. El EN puede quedar con $.

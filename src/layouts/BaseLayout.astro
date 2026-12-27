@@ -8,6 +8,11 @@ import DatedContent from "../components/DatedContent.astro";
 import { iga, track } from "../data/promos";
 import { ui, localeFromPath, pairFor, localizedHref, hasTranslation, type Locale } from "../i18n";
 
+export interface FaqItem {
+  q: string;
+  a: string;
+}
+
 export interface Props {
   title: string;
   description?: string;
@@ -22,6 +27,32 @@ export interface Props {
   noindex?: boolean;
   /** Page language. Defaults to the URL: /es/... is Spanish, the rest English. */
   lang?: Locale;
+  /** Display author for the visible byline and Article schema. Defaults to
+      the Indie Game Academy team (localized). No invented people. */
+  author?: string;
+  /** ISO date first published, e.g. "2026-12-27". Only set when known:
+      schema omits datePublished otherwise, never invent one. */
+  datePublished?: string;
+  /** ISO date the page content last changed. Defaults to 2026-12-27, the
+      template-wide byline/schema change that touched every page. Pass the
+      real date whenever page content changes; do not bump it blindly. */
+  dateModified?: string;
+  /** ISO date facts/prices on the page were checked. The visible
+      "facts checked" claim only renders when this is set. */
+  verifiedDate?: string;
+  /** Main schema type. Defaults to Article below a section hub, WebPage
+      otherwise. Use "SoftwareApplication" for tool pages (Steam Auditor). */
+  schemaType?: "Article" | "WebPage" | "SoftwareApplication";
+  /** FAQ items for FAQPage schema. Only pass these when the page renders
+      the FAQ markup itself; if it uses <FaqSection>, that component emits
+      the schema from the same items, so passing faqItems too would
+      duplicate it. */
+  faqItems?: FaqItem[];
+  /** SoftwareApplication only: schema.org applicationCategory. */
+  applicationCategory?: string;
+  /** SoftwareApplication only: price as a string, e.g. "0" for a free
+      tool. The offers block only renders when this is set. */
+  softwarePrice?: string;
 }
 
 const lang: Locale = Astro.props.lang ?? localeFromPath(Astro.url.pathname);
@@ -34,7 +65,18 @@ const {
   image = "/og-image.png",
   imageAlt = t.imageAlt,
   noindex = false,
+  author,
+  datePublished,
+  dateModified = "2026-12-27",
+  verifiedDate,
+  schemaType,
+  faqItems,
+  applicationCategory = "EducationalApplication",
+  softwarePrice,
 } = Astro.props;
+/* WikiLayout renders the visible byline under the H1; hand it the same
+   values so a page only passes them once, here. */
+(Astro.locals as Record<string, unknown>).rdsByline = { author, dateModified, verifiedDate };
 const base = import.meta.env.BASE_URL;
 const canonicalURL = new URL(canonicalPath ?? Astro.url.pathname, Astro.site);
 const ogImageURL = new URL(image, Astro.site).href;
@@ -66,6 +108,17 @@ const segments = lang === "es" && allSegments[0] === "es" ? allSegments.slice(1)
 const segmentNamesEs: Record<string, string> = {
   "quest-logs": "Quest Logs", equipment: "Herramientas", tools: "Herramientas populares",
   blueprints: "Plantillas", "career-guide": "Guía de carreras", about: "Acerca de", roles: "Roles",
+  "getting-started": "Primeros pasos", "game-design-101": "Diseño de juegos 101",
+  "your-first-game": "Tu primer juego", "publishing-guide": "Guía para publicar",
+  "game-engines": "Motores de juego", "art-tools": "Herramientas de arte",
+  "audio-tools": "Herramientas de audio", "project-management": "Gestión de proyectos",
+  planning: "Planificación", "steam-auditor": "Auditor de Steam",
+  "studio-template": "Plantilla de estudio", "game-design-doc": "Documento de diseño de juego",
+  "one-pager": "One-pager", "pitch-deck": "Pitch deck", "press-kit": "Press kit",
+  "job-boards": "Páginas de empleo", resources: "Recursos",
+  animation: "Animación", art: "Arte", audio: "Audio", business: "Negocios",
+  design: "Diseño", infrastructure: "Infraestructura", marketing: "Marketing",
+  production: "Producción", programming: "Programación", qa: "QA",
 };
 const breadcrumbSchema = {
   "@context": "https://schema.org",
@@ -114,7 +167,14 @@ const websiteSchema = {
 
 /* Guide pages (anything below a section hub) are Articles; hubs and About
    stay WebPage. Only facts already on the page: no invented dates/authors. */
-const isArticle = segments.length >= 2 && segments[0] !== "about";
+const isArticle = schemaType ? schemaType === "Article" : segments.length >= 2 && segments[0] !== "about";
+const isSoftware = schemaType === "SoftwareApplication";
+const authorSchema = {
+  "@type": "Organization",
+  "@id": "https://indiegameacademy.com/#organization",
+  name: author ?? "Indie Game Academy",
+  url: "https://indiegameacademy.com/",
+};
 const articleSchema = {
   "@context": "https://schema.org",
   "@type": "Article",
@@ -124,10 +184,53 @@ const articleSchema = {
   url: canonicalURL.href,
   inLanguage: lang,
   mainEntityOfPage: { "@type": "WebPage", "@id": canonicalURL.href },
-  author: { "@type": "Organization", "@id": "https://indiegameacademy.com/#organization", name: "Indie Game Academy", url: "https://indiegameacademy.com/" },
+  author: authorSchema,
   publisher: { "@type": "Organization", "@id": "https://indiegameacademy.com/#organization", name: "Indie Game Academy", url: "https://indiegameacademy.com/" },
+  ...(datePublished ? { datePublished } : {}),
+  dateModified,
   isPartOf: { "@id": "https://readydevstart.indiegameacademy.com/#website" },
 };
+
+/* Tool pages (Steam Auditor): schemaType="SoftwareApplication". Free tools
+   pass softwarePrice="0" so the offers block is a fact, not a default. */
+const softwareSchema = {
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  name: title,
+  description,
+  image: ogImageURL,
+  url: canonicalURL.href,
+  inLanguage: lang,
+  applicationCategory,
+  operatingSystem: "Web",
+  author: authorSchema,
+  publisher: { "@id": "https://indiegameacademy.com/#organization" },
+  ...(datePublished ? { datePublished } : {}),
+  dateModified,
+  ...(softwarePrice !== undefined
+    ? {
+        isAccessibleForFree: softwarePrice === "0",
+        offers: { "@type": "Offer", price: softwarePrice, priceCurrency: "USD" },
+      }
+    : {}),
+  isPartOf: { "@id": "https://readydevstart.indiegameacademy.com/#website" },
+};
+
+/* FAQPage from faqItems, only for pages that render FAQ markup themselves.
+   Pages using <FaqSection> get the schema from that component instead. */
+const faqSchema = faqItems?.length
+  ? {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      inLanguage: lang,
+      mainEntity: faqItems.map((item) => ({
+        "@type": "Question",
+        name: item.q,
+        acceptedAnswer: { "@type": "Answer", text: item.a },
+      })),
+    }
+  : null;
+const jsonLd = (schema: unknown) => JSON.stringify(schema).replace(/</g, "\\u003c");
 
 const webPageSchema = {
   "@context": "https://schema.org",
@@ -137,6 +240,8 @@ const webPageSchema = {
   description,
   url: canonicalURL.href,
   inLanguage: lang,
+  author: authorSchema,
+  ...(noindex ? {} : { dateModified }),
   isPartOf: { "@id": "https://readydevstart.indiegameacademy.com/#website" },
   publisher: { "@id": "https://indiegameacademy.com/#organization" },
 };
@@ -175,8 +280,10 @@ const webPageSchema = {
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content={imageAlt} />
     <meta property="og:site_name" content="Ready Dev Start" />
-    <meta property="og:locale" content={lang === "es" ? "es_ES" : "en_US"} />
-    <meta property="og:locale:alternate" content={lang === "es" ? "en_US" : "es_ES"} />
+    <meta property="og:locale" content={lang === "es" ? "es_LA" : "en_US"} />
+    <meta property="og:locale:alternate" content={lang === "es" ? "en_US" : "es_LA"} />
+    {isArticle && datePublished && <meta property="article:published_time" content={datePublished} />}
+    {isArticle && <meta property="article:modified_time" content={dateModified} />}
 
     <!-- Twitter / X -->
     <meta name="twitter:card" content="summary_large_image" />
@@ -191,6 +298,8 @@ const webPageSchema = {
     <script type="application/ld+json" set:html={JSON.stringify(websiteSchema)} />
     <script type="application/ld+json" set:html={JSON.stringify(webPageSchema)} />
     {isArticle && <script type="application/ld+json" set:html={JSON.stringify(articleSchema)} />}
+    {isSoftware && <script type="application/ld+json" set:html={jsonLd(softwareSchema)} />}
+    {faqSchema && <script type="application/ld+json" set:html={jsonLd(faqSchema)} />}
     {!isHome && <script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />}
 
     <HeadScripts />

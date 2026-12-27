@@ -1,82 +1,135 @@
 ---
 import BaseLayout from "../../../layouts/BaseLayout.astro";
 import WikiLayout from "../../../layouts/WikiLayout.astro";
+import FaqSection from "../../../components/FaqSection.astro";
 const description = "Compare game engines for indie developers, including Unity, Godot, Unreal, and GameMaker, with pros, cons, costs, and which engine fits 2D, 3D, or no-code projects.";
+const faqItems = [
+  {
+    q: "Which game engine should a beginner pick?",
+    a: "For a first 2D game, pick Godot if you are willing to write some code: it is free, open source, and charges no royalties. If you do not want to code at all, pick GDevelop, which is also free and uses visual events instead of scripts. Both let you sell your game without paying for a licence first.",
+  },
+  {
+    q: "Is Godot really free for commercial games?",
+    a: "Yes. Godot is free and open source under the MIT licence, with no royalties and no paid tier. You can sell a game made with Godot and keep all the revenue, apart from whatever share the store you sell on takes.",
+  },
+  {
+    q: "How much does Unity cost for an indie developer?",
+    a: "Unity Personal is free while your revenue and funding stay under $200,000 in the previous 12 months. Above that line, Unity Pro is required; as checked on December 27, 2026, Pro costs $210 per seat per month. Console and Apple Vision Pro publishing are also Pro features.",
+  },
+  {
+    q: "When do you start paying Unreal Engine royalties?",
+    a: "Unreal Engine is free to use, and Epic charges a 5% royalty only on a product's lifetime gross revenue above $1 million. The first $1 million per product is royalty-free, and revenue from the Epic Games Store is royalty-free.",
+  },
+  {
+    q: "What is the best no-code game engine?",
+    a: "GDevelop is the free no-code option: its editor and engine are open source under the MIT licence, and paid plans only add cloud builds and services. Construct 3 is the polished browser-based alternative, but selling games with it requires a paid subscription, $129.99 per year for individuals as checked on December 27, 2026.",
+  },
+  {
+    q: "Can I switch engines later if I pick the wrong one?",
+    a: "You can, but switching mid-project means rebuilding code, scenes, and assets in the new engine, which can cost weeks. Pick the engine that fits your first small game, finish that game, and only reconsider for the next project.",
+  },
+];
 ---
 
-<BaseLayout title="Game Engines Compared: Unity vs Godot vs Unreal & More" description={description} activeNav="equipment">
+<BaseLayout title="Game Engines Compared: Unity vs Godot vs Unreal & More" description={description} activeNav="equipment" dateModified="2026-12-27" verifiedDate="2026-12-27">
   <WikiLayout title="Game Engines" activeNav="equipment" activeSidebar="game-engines" summary={description}>
+    <h2>Which engine fits your case?</h2>
+    <ul>
+      <li><strong>First 2D game, no budget, some code is fine:</strong> Godot. Free, open source, no royalties.</li>
+      <li><strong>No code at all:</strong> GDevelop for free, or Construct 3 if you want a polished browser editor and can pay a subscription to sell.</li>
+      <li><strong>Classic top-down RPG:</strong> RPG Maker MZ, a one-time purchase with maps, events, and battle systems built in.</li>
+      <li><strong>2D game you plan to sell, no subscription:</strong> GameMaker, with a one-time commercial licence.</li>
+      <li><strong>Small mobile or web builds:</strong> Defold, free with very small build sizes.</li>
+      <li><strong>Jobs, a huge asset store, or consoles later:</strong> Unity, free until your revenue and funding pass $200,000 in 12 months.</li>
+      <li><strong>High-end 3D graphics:</strong> Unreal Engine 5, free until a product passes $1 million in lifetime gross revenue.</li>
+    </ul>
     <p>
-      Your game engine is the foundation of your project. Building a video game requires combining several tools into a smooth development pipeline. 
-      Developers need software to run the game, create art, compose music, track tasks, and save code safely.
-      
-      A game engine is the core software framework used to build a video game. It handles rendering graphics, calculating physics, playing sounds, detecting collisions, and running scripts. 
+      A game engine is the core software framework used to build a video game. It handles rendering graphics, calculating physics, playing sounds, detecting collisions, and running scripts.
       Choosing the right game engine depends on whether the game is 2D or 3D, which platforms it will launch on, and the developer's coding experience.
     </p>
 
     <div class="callout callout-tip">
-      <strong>💡 Tip:</strong> Want a full list of game engines to look around? <a href="https://readydevstart.indiegameacademy.com/quest-logs/getting-started/">Check out our main list in the Getting Started segment</a> 
+      <strong>💡 Tip:</strong> Want a full list of game engines to look around? <a href="https://readydevstart.indiegameacademy.com/quest-logs/getting-started/">Check out our main list in the Getting Started segment</a>
     </div>
 
     <h2>Engine Comparison</h2>
-    <table>
-      <thead>
-        <tr><th>Engine</th><th>Language</th><th>Strengths</th><th>Cost</th><th>Best For</th></tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td><strong>Godot 4</strong></td>
-          <td>GDScript, C#</td>
-          <td>Lightweight file size, open-source code, dedicated 2D tools, fast startup times</td>
-          <td>Free and open source</td>
-          <td>2D games, light 3D projects, fast prototyping</td>
-        </tr>
-        <tr>
-          <td><strong>Unity</strong></td>
-          <td>C#</td>
-          <td>Massive asset store, huge online community, easy export to almost any device</td>
-          <td>Free tier; paid plans for higher revenue</td>
-          <td>Cross-platform 2D/3D games, mobile releases, career development</td>
-        </tr>
-        <tr>
-          <td><strong>Unreal Engine 5</strong></td>
-          <td>C++, Blueprints</td>
-          <td>High-end photorealistic graphics, virtual geometry (Nanite), dynamic lighting (Lumen)</td>
-          <td>Free; 5% royalty fee after $1M in sales</td>
-          <td>High-budget 3D action games, cinematic visuals, large worlds</td>
-        </tr>
-        <tr>
-          <td><strong>GameMaker</strong></td>
-          <td>GML</td>
-          <td>Simple drag-and-drop features, easy 2D setup, quick sprite manipulation</td>
-          <td>Free non-commercial use; subscription for commercial export</td>
-          <td>2D pixel art games, top-down games, rapid 2D prototypes</td>
-        </tr>
-        <tr>
-          <td><strong>Defold</strong></td>
-          <td>Lua</td>
-          <td>Very small build file sizes, efficient mobile performance, fast load times</td>
-          <td>Free</td>
-          <td>Mobile 2D games, web browser games, lightweight titles</td>
-        </tr>
-      </tbody>
-    </table>
+    <p style="font-size:0.9rem;opacity:0.85;">Prices checked on December 27, 2026, on each engine's official site, linked in the cost column. Prices change, so confirm before you buy.</p>
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr><th>Engine</th><th>Language</th><th>Cost (checked December 27, 2026)</th><th>Best For</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Godot 4</strong></td>
+            <td>GDScript, C#</td>
+            <td>Free and open source under the MIT licence, no royalties (<a href="https://docs.godotengine.org/en/stable/about/introduction.html">Godot documentation</a>)</td>
+            <td>2D games, light 3D projects, fast prototyping</td>
+          </tr>
+          <tr>
+            <td><strong>Unity</strong></td>
+            <td>C#</td>
+            <td>Personal free under $200,000 in revenue and funding in the previous 12 months; Pro $210 per seat per month, required above that line and for consoles (<a href="https://unity.com/products">Unity plans and pricing</a>)</td>
+            <td>Cross-platform 2D/3D games, mobile releases, career development</td>
+          </tr>
+          <tr>
+            <td><strong>Unreal Engine 5</strong></td>
+            <td>C++, Blueprints</td>
+            <td>Free; 5% royalty on lifetime gross revenue above $1 million per product, Epic Games Store revenue royalty-free (<a href="https://www.unrealengine.com/faq">Unreal Engine FAQ</a>)</td>
+            <td>High-budget 3D action games, cinematic visuals, large worlds</td>
+          </tr>
+          <tr>
+            <td><strong>GameMaker</strong></td>
+            <td>GML, drag-and-drop</td>
+            <td>Free for non-commercial use; Professional $99.99 one-time for commercial use; Enterprise $79.99 per month or $799.99 per year for consoles (<a href="https://gamemaker.io/en/help/articles/how-to-upgrade-your-gamemaker-licence">GameMaker licence help</a>)</td>
+            <td>2D pixel art games, top-down games, rapid 2D prototypes</td>
+          </tr>
+          <tr>
+            <td><strong>Defold</strong></td>
+            <td>Lua</td>
+            <td>Free, with no licensing fees or royalties (<a href="https://defold.com/faq/">Defold FAQ</a>)</td>
+            <td>Mobile 2D games, web browser games, lightweight titles</td>
+          </tr>
+          <tr>
+            <td><strong>GDevelop</strong></td>
+            <td>Visual events, no code</td>
+            <td>Free and open source under the MIT licence, including selling games; optional plans for cloud builds and services: Silver $7.99 per month, Gold $13.99 per month (adds iOS publishing), Pro $39.99 per month, required for companies over $50,000 in yearly revenue (<a href="https://gdevelop.io/pricing">GDevelop pricing</a>)</td>
+            <td>First games without code, 2D games for web, desktop, and mobile</td>
+          </tr>
+          <tr>
+            <td><strong>Construct 3</strong></td>
+            <td>Event sheets, optional JavaScript</td>
+            <td>Free edition limited to 50 events and 2 layers, web export, no monetisation; Personal $129.99 per year or $15.99 per month for individuals, Startup $234.99 per seat per year and Business $469.99 per seat per year for registered businesses, zero royalties (<a href="https://www.construct.net/en/make-games/buy-construct">Construct pricing</a>)</td>
+            <td>No-code 2D games in the browser, fast prototypes</td>
+          </tr>
+          <tr>
+            <td><strong>RPG Maker MZ</strong></td>
+            <td>Events, optional JavaScript</td>
+            <td>$79.99 one-time purchase, commercial use included (<a href="https://www.rpgmakerweb.com/products">RPG Maker products</a>)</td>
+            <td>Classic top-down role-playing games with premade assets</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
 
     <h2>Engine Selection Rules</h2>
     <p>
       Picking a game engine comes down to matching project needs with engine capabilities:
     </p>
     <ul>
-      <li><strongFor 2D games:</strong> Godot 4 or GameMaker offer straightforward 2D design tools and low system requirements.</li>
+      <li><strong>For 2D games:</strong> Godot 4 or GameMaker offer straightforward 2D design tools and low system requirements.</li>
+      <li><strong>For no-code development:</strong> GDevelop is free and open source; Construct 3 costs a subscription once you want to sell.</li>
       <li><strong>For career opportunities and large communities:</strong> Unity provides the largest selection of tutorials and job openings across the industry.</li>
       <li><strong>For high-end 3D graphics:</strong> Unreal Engine 5 includes advanced lighting and rendering tools built directly into the editor.</li>
       <li><strong>For mobile or web browser games:</strong> Defold or Unity keep build files small and optimize memory usage for mobile phones.</li>
     </ul>
 
     <div class="callout callout-tip">
-      <strong>💡</strong> The best engine is the one you actually learn and ship with. Don't engine-hop: Pick one and commit for your first project. 
+      <strong>💡</strong> The best engine is the one you actually learn and ship with. Don't engine-hop: Pick one and commit for your first project.
 
       Sticking with one engine throughout a project's lifecycle prevents delays, as switching engines mid-production requires rebuilding code and game assets.
     </div>
+
+    <FaqSection items={faqItems} lang="en" />
   </WikiLayout>
 </BaseLayout>

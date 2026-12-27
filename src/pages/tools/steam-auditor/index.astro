@@ -1,5 +1,7 @@
 ---
 import BaseLayout from "../../../layouts/BaseLayout.astro";
+import FaqSection from "../../../components/FaqSection.astro";
+import AuthorDate from "../../../components/AuthorDate.astro";
 const base = import.meta.env.BASE_URL;
 // Mailchimp: Ready Dev Start audience (0b109cd9d5), embedded-form POST to
 // list-manage (no API key in client). Tags travel as numeric IDs in the
@@ -18,20 +20,54 @@ const rubric = [
   ["Release date set", 6], ["Price or free-to-play set", 4],
   ["Website or support link", 4], ["Platforms declared", 4],
 ];
+
+const faqItems = [
+  {
+    q: "What does the Steam Page & Wishlist Auditor measure?",
+    a: "It measures how complete and clear a Steam page is, scored from 0 to 100 against a published 12-check rubric: trailer, screenshots, short and detailed descriptions, community tags, feature categories, genres, supported languages, release date, price, website or support link, and declared platforms. It also shows a genre percentile and your top fixes ranked by points.",
+  },
+  {
+    q: "Does the Auditor tell me how many wishlists a game has?",
+    a: "No. Steam does not publish wishlist counts for any game, so nobody can show you an exact count for another studio's game. The Auditor shows wishlist rank and followers as labelled proxies, and its score checks page completeness, not how many wishlists you have or will get.",
+  },
+  {
+    q: "Does a high score mean my game will sell?",
+    a: "No. A high score means the page is complete and clear, which removes reasons for a visitor to leave without wishlisting. It does not predict wishlists, sales, or revenue, and it does not judge capsule art, trailer quality, or game quality.",
+  },
+  {
+    q: "Why does a famous game have a low score?",
+    a: "Usually because it has a minimal page that never needed to convert strangers: the audience arrived from elsewhere. For an unknown indie page, every missing element costs clicks, which is what the rubric is built to catch.",
+  },
+  {
+    q: "My game is not in the database. What happens?",
+    a: "Queue it with your email and Steam URL in the form on this page. The database refreshes twice a week, new pages enter the next batch, and the report is emailed when it lands. Changes you made yesterday may not show until the next refresh; the data date is at the top of the page.",
+  },
+  {
+    q: "Is the Auditor free? What is the Pro version?",
+    a: "The Auditor is free for indie devs. A Pro version with deeper comparable-games analysis and re-audits is in construction, with no price or date announced yet. Registering interest only subscribes you to the Ready Dev Start list for Pro news.",
+  },
+];
 ---
 
 <BaseLayout
   title="Steam Page & Wishlist Auditor"
   description="Free Steam page checker by Indie Game Academy: wishlist-readiness score, genre percentile, top fixes, and a filterable dashboard of Steam page data."
   activeNav="tools"
+  dateModified="2026-12-27"
+  schemaType="SoftwareApplication"
+  softwarePrice="0"
 >
   <section class="hero">
     <h1>Steam Page &amp; <span class="hero-accent">Wishlist Auditor</span></h1>
+    <AuthorDate dateModified="2026-12-27" lang="en" />
     <p>
       Paste a Steam URL or search a game. Games already in our database get
       their report instantly. New pages join the next batch: we refresh the
       data twice a week, and you can queue your game by email below.
       Free for indie devs, built by Indie Game Academy.
+    </p>
+    <p class="guide-summary" style="text-align:left;">
+      The Steam Page &amp; Wishlist Auditor scores how complete and clear a Steam page is, from 0 to 100, using a published 12-check rubric covering trailer, screenshots, descriptions, tags, categories, genres, languages, release date, price, links, and platforms. It does not measure or predict wishlists or sales, because Steam does not publish wishlist counts.
     </p>
     <p class="auditor-meta">
       Honest note: Steam does not publish wishlist counts for any game. This
@@ -170,6 +206,8 @@ const rubric = [
           Unsubscribe anytime. The form opens a Mailchimp confirmation tab.
         </p>
       </section>
+
+      <FaqSection items={faqItems} lang="en" />
 
       <h2>Data and disclaimers</h2>
       <p class="auditor-meta">
