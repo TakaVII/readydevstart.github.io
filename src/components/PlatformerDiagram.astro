@@ -55,8 +55,19 @@ const metricRows = [
   { label: t.metroidvania, value: 11, display: "11", color: "#f7d038" },
   { label: t.allSteam, value: 30, display: "30", color: "#6db3e8" },
 ];
+/* Cropped per kind: the original 1200x675 canvas left the top half of
+   first-level and the bottom 40% of publishing empty. Each viewBox now
+   frames the drawn content with a small margin. */
+const viewBoxes: Record<Props["kind"], string> = {
+  jump: "40 55 1120 505",
+  "first-level": "20 255 1160 405",
+  teaching: "20 40 1160 545",
+  scope: "20 40 1180 585",
+  metrics: "20 30 1160 615",
+  publishing: "20 180 1160 300",
+};
 ---
-<svg viewBox="0 0 1200 675" role="img" aria-label={title} xmlns="http://www.w3.org/2000/svg">
+<svg viewBox={viewBoxes[kind]} role="img" aria-label={title} xmlns="http://www.w3.org/2000/svg">
   <title>{title}</title>
   <rect width="1200" height="675" fill="#191938" />
   <rect width="1200" height="10" fill="#f7d038" />
@@ -139,7 +150,7 @@ const metricRows = [
   )}
   {kind === "metrics" && (
     <g font-family="Arial, sans-serif">
-      <text x="70" y="85" font-size="36" font-weight="bold" fill="#ffffff">{t.metricsTitle}</text>
+      <text x="70" y="85" font-size="29" font-weight="bold" fill="#ffffff">{t.metricsTitle}</text>
       {metricRows.map((row, i) => (
         <g>
           <text x="70" y={185 + i * 105} font-size="36" fill="#ffffff">{row.label}</text>
@@ -160,7 +171,7 @@ const metricRows = [
           <circle cx={105 + i * 285} cy="275" r="28" fill={["#6db3e8", "#7ee0b8", "#ef5b7f", "#f7d038"][i]} />
           <text x={105 + i * 285} y="289" font-size="34" font-weight="bold" fill="#191938" text-anchor="middle">{i + 1}</text>
           <text x={75 + i * 285} y="365" font-size="40" font-weight="bold" fill="#ffffff">{stage[0]}</text>
-          <text x={75 + i * 285} y="410" font-size="25" fill="#c9c9e8">{stage[1]}</text>
+          <text x={75 + i * 285} y="410" font-size="23" fill="#c9c9e8">{stage[1]}</text>
           {i < 3 && <path d={`M ${305 + i * 285} 330 h 28 m -12 -12 l 14 12 l -14 12`} fill="none" stroke="#f7d038" stroke-width="7" />}
         </g>
       ))}
