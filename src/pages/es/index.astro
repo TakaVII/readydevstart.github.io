@@ -17,8 +17,8 @@ const disciplines = [
 /* Misma lógica de fechas que la home en inglés: Level 2 mientras corre la
    oferta, tarjeta evergreen después. */
 const live = [
-  { until: "2026-12-31", eyebrow: "Empieza el 19 de enero de 2027 · $449 hasta el 31 de diciembre (luego $599)", title: "Level 2: haz un juego de plataformas 3D en Unreal", text: "Haz un juego de plataformas 3D (platformer) en Unreal con Blueprints y algo de código, en vivo con profesores y un grupo de estudiantes.", facts: ["Empieza el 19 de enero de 2027", "Martes y jueves, 6:30 a 8:30 pm EST (hora del este de EE. UU.), 4 semanas", "$449 hasta el 31 de diciembre, luego $599", "$99 reserva tu cupo y cuenta como parte del precio"], cta: "Ver Level 2", href: track(iga.level2, "l2-holiday", "home-es") },
-  { until: "2027-01-18", after: "2026-12-31", eyebrow: "Empieza el 19 de enero de 2027", title: "Level 2: haz un juego de plataformas 3D en Unreal", text: "Haz un juego de plataformas 3D (platformer) en Unreal con Blueprints y algo de código, en vivo con profesores y un grupo de estudiantes.", facts: ["Empieza el 19 de enero de 2027", "Martes y jueves, 6:30 a 8:30 pm EST (hora del este de EE. UU.), 4 semanas", "$599", "$99 reserva tu cupo y cuenta como parte del precio"], cta: "Ver Level 2", href: track(iga.level2, "l2-jan", "home-es") },
+  { until: "2026-12-31", eyebrow: "Empieza el 19 de enero de 2027 · US$449 hasta el 31 de diciembre (luego US$599)", title: "Level 2: haz un juego de plataformas 3D en Unreal", text: "Haz un juego de plataformas 3D (platformer) en Unreal con Blueprints y algo de código, en vivo con profesores y un grupo de estudiantes. No necesitas haber hecho Level 1.", facts: ["Empieza el 19 de enero de 2027", "Martes y jueves, 6:30 a 8:30 pm EST (hora del este de EE. UU.), 4 semanas", "US$449 hasta el 31 de diciembre, luego US$599", "US$99 reserva tu cupo y cuenta como parte del precio"], cta: "Ver Level 2", href: track(iga.level2, "l2-holiday", "home-es") },
+  { until: "2027-01-18", after: "2026-12-31", eyebrow: "Empieza el 19 de enero de 2027", title: "Level 2: haz un juego de plataformas 3D en Unreal", text: "Haz un juego de plataformas 3D (platformer) en Unreal con Blueprints y algo de código, en vivo con profesores y un grupo de estudiantes. No necesitas haber hecho Level 1.", facts: ["Empieza el 19 de enero de 2027", "Martes y jueves, 6:30 a 8:30 pm EST (hora del este de EE. UU.), 4 semanas", "US$599", "US$99 reserva tu cupo y cuenta como parte del precio"], cta: "Ver Level 2", href: track(iga.level2, "l2-jan", "home-es") },
   { after: "2027-01-18", eyebrow: "Clases en vivo por internet", title: "Aprende en vivo con Indie Game Academy", text: "Cuando quieras profesores, fechas de entrega y un equipo, mira qué clases abren pronto.", cta: "Ver clases en vivo", href: track(iga.programs, "classes-evergreen", "home-es") },
 ];
 const endOf = (d: string) => new Date(`${d}T23:59:59-05:00`).getTime();
@@ -68,7 +68,7 @@ const enNote = "En inglés por ahora.";
         <a href={`${base}quest-logs/`} class="card">
           <div class="card-icon">🗺️</div>
           <h3>Guías paso a paso (Quest Logs)</h3>
-          <p>Los fundamentos del desarrollo de videojuegos, de tu primer prototipo a publicar en tiendas. {enNote}</p>
+          <p>Los fundamentos del desarrollo de videojuegos, desde tu primer prototipo hasta publicarlo en tiendas. {enNote}</p>
         </a>
 
         <a href={`${base}equipment/`} class="card">
