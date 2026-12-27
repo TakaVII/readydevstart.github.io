@@ -69,3 +69,36 @@ Se traducen siempre igual:
 Registro: español neutro latino, de tú. "Computadora", no "ordenador".
 "Crear tu estudio", no "montar tu estudio". Evitar calcos: "lado a lado",
 "rutas de carrera", "suman" por "agregan".
+
+## Glosario ES: decisiones Oleada 1 (sims MX, CO/AR, VE, España)
+
+Los sims sin inglés se traban con la jerga dada por sabida. Regla nueva:
+todo término en inglés que se quede lleva glosa en español en su primera
+aparición EN CADA PÁGINA (cada página se lee sola desde búsqueda).
+
+- wishlist -> lista de deseos de Steam (wishlist) la primera vez
+- build -> versión compilada y jugable del juego; ojo, "builds" de
+  personaje son combinaciones, no confundir
+- scope -> alcance (tamaño del proyecto); scope creep -> el alcance crece
+  sin control
+- core loop -> bucle principal como término principal
+- press kit -> paquete de prensa (press kit); lo descargable es el
+  comunicado de prensa, decirlo claro
+- publisher -> empresa que publica (y a veces financia) juegos
+- greyboxing -> prototipo con formas simples, sin arte final
+- crunch -> horas extra excesivas y sostenidas
+- hotfix -> parche urgente
+- gameplay -> jugabilidad
+- feature -> característica, nunca "función" (choca con código)
+- vertical slice -> versión corta del juego con la calidad final
+- sala de nivel, nunca "cuarto"
+- celular para el dispositivo del lector; "móvil" solo como plataforma
+- diapositiva en pitch deck, no "lámina"
+- comisión de la tienda, no "corte"
+- IVA la primera vez que aparezca VAT
+- números en prosa con formato ES: miles con punto, decimales con coma
+  (1.600 horas, 20,8 %); "6 o más", no "6+"
+- cápsula de Steam -> imagen principal del juego en la tienda
+- dueños estimados -> personas que tienen el juego en su cuenta
+- nada de "lote que corre", "poner en la fila", "datos tal como están":
+  son calcos de batch/queue/as is

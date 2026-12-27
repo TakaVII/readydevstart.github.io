@@ -1,4 +1,5 @@
 ---
+import { localeFromPath, type Locale } from "../i18n";
 export interface Props {
   /** Display name for the file */
   name: string;
@@ -10,9 +11,12 @@ export interface Props {
   size?: string;
   /** Optional description */
   description?: string;
+  lang?: Locale;
 }
 
 const { name, href, type = "PDF", size, description } = Astro.props;
+const lang: Locale = Astro.props.lang ?? localeFromPath(Astro.url.pathname);
+const cta = lang === "es" ? (href.startsWith("http") ? "Abrir ↗" : "Descargar ↓") : (href.startsWith("http") ? "Open ↗" : "Download ↓");
 
 const isExternal = href.startsWith("http");
 ---
@@ -36,7 +40,7 @@ const isExternal = href.startsWith("http");
     target={isExternal ? "_blank" : undefined}
     rel={isExternal ? "noopener noreferrer" : undefined}
   >
-    {isExternal ? "Open ↗" : "Download ↓"}
+    {cta}
   </a>
 </div>
 

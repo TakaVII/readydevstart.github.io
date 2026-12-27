@@ -1,0 +1,144 @@
+---
+import BaseLayout from "../../../../layouts/BaseLayout.astro";
+import WikiLayout from "../../../../layouts/WikiLayout.astro";
+const base = import.meta.env.BASE_URL;
+---
+
+<BaseLayout title="Cómo publicar tu juego indie (independiente) en Steam, itch.io y más" description="Compara dónde lanzar tu juego indie, desde Steam e itch.io hasta consolas y celular, y aprende qué requiere cada plataforma para publicar." activeNav="quest-logs" lang="es">
+  <WikiLayout title="Guía para publicar tu juego indie y llegar a tu audiencia" activeNav="quest-logs" activeSidebar="publishing-guide" lang="es">
+    <div class="callout callout-info">
+      <strong>📦 Paso 4 de 4:</strong> Cuando tu juego está terminado y probado, el paso final es ponerlo en manos de jugadores reales en todo el mundo.
+    </div>
+
+    <h2>Las 7 plataformas principales para publicar</h2>
+    <p>
+      Elegir dónde lanzar tu juego depende de tu audiencia objetivo, los requisitos de cada plataforma y tu presupuesto:
+    </p>
+
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>Plataforma</th>
+            <th>Audiencia objetivo</th>
+            <th>Ventajas principales</th>
+            <th>Requisitos</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Steam</strong></td>
+            <td>PC, Mac, Steam Deck</td>
+            <td>La tienda de PC más grande, con herramientas fuertes de descubrimiento y ventas</td>
+            <td>Cuota por publicar de US$100 por juego, configuración de la página de la tienda</td>
+          </tr>
+          <tr>
+            <td><strong>itch.io</strong></td>
+            <td>PC, web, fans indie</td>
+            <td>Gratis para publicar, reparto de ingresos abierto, perfecto para prototipos y game jams (eventos para crear un juego en pocas horas)</td>
+            <td>Registro abierto, sin cuota por publicar</td>
+          </tr>
+          <tr>
+            <td><strong>Epic Games Store</strong></td>
+            <td>Mercado de PC</td>
+            <td>De cada venta, tú recibes el 88 % y Epic el 12 %; posibilidades de selección editorial para la página principal</td>
+            <td>Proceso de aprobación e integración del SDK de Epic (kit de herramientas para conectar tu juego con la tienda)</td>
+          </tr>
+          <tr>
+            <td><strong>Google Play Store</strong></td>
+            <td>Dispositivos Android</td>
+            <td>Audiencia global enorme en celulares, acceso directo para publicar</td>
+            <td>Tarifa única de desarrollador de US$25, verificaciones de compatibilidad con Android</td>
+          </tr>
+          <tr>
+            <td><strong>Apple App Store</strong></td>
+            <td>Dispositivos iOS</td>
+            <td>Monetización alta de usuarios en iPhone y iPad</td>
+            <td>Tarifa anual de desarrollador de US$99, revisión estricta según las directrices de diseño de Apple</td>
+          </tr>
+          <tr>
+            <td><strong>Nintendo eShop</strong></td>
+            <td>Nintendo Switch</td>
+            <td>Muchos jugadores buscan juegos indie para jugar en modo portátil</td>
+            <td>Solicitud oficial de desarrollador y aprobación del kit de desarrollo</td>
+          </tr>
+          <tr>
+            <td><strong>GOG</strong></td>
+            <td>Fans de PC que prefieren juegos sin DRM (sin protección anticopia)</td>
+            <td>Audiencia dedicada que valora la preservación sin DRM y el toque clásico</td>
+            <td>Selección editorial a mano</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>Lista previa al lanzamiento</h2>
+    <p>Preparar un lanzamiento empieza meses antes de tu fecha de salida:</p>
+    <ul>
+      <li>
+        <strong>Lanza tu página de tienda temprano:</strong> Crea tu página pública de Steam 6 a 12 meses antes del lanzamiento, para que los jugadores interesados puedan empezar a agregar tu juego a su lista de deseos de Steam (wishlist).
+      </li>
+      <li>
+        <strong>Haz un tráiler de jugabilidad (gameplay) emocionante:</strong> Haz un tráiler corto de 60 segundos que muestre jugabilidad real en los primeros 5 segundos. Evita logos de estudio largos y lentos.
+      </li>
+      <li>
+        <strong>Crea un paquete de prensa (press kit) digital:</strong> Reúne capturas de pantalla en alta resolución, arte principal, GIF animados, una frase corta que resuma tu juego y datos del equipo en una carpeta pública. (Mira nuestra <a href={`${base}es/blueprints/press-kit/`}>plantilla de paquete de prensa</a>)
+      </li>
+      <li>
+        <strong>Crea una demo gratuita:</strong> Crea una versión de demostración compilada y jugable (build demo) de 15 minutos para participar en eventos digitales como Steam Next Fest, y así hacer crecer mucho tu lista de deseos.
+      </li>
+      <li>
+        <strong>Traduce la página de tu juego:</strong> Traduce y adapta la descripción de tu tienda y los menús del juego a idiomas populares como chino simplificado, alemán, español y japonés, para llegar a jugadores internacionales.
+      </li>
+    </ul>
+
+    <h2>Marketing con poco presupuesto</h2>
+    <p>
+      No necesitas un presupuesto de marketing enorme para emocionar a la gente con tu juego. Concéntrate en difusión creativa, visual y basada en la comunidad:
+    </p>
+    <ul>
+      <li>
+        <strong>Publica videos cortos:</strong> Comparte videos cortos y con energía en TikTok, YouTube Shorts e Instagram Reels, mostrando mecánicas únicas, errores graciosos o momentos visuales satisfactorios del desarrollo.
+      </li>
+      <li>
+        <strong>Contacta a streamers de nicho:</strong> Envía por correo claves gratuitas del juego directo a creadores pequeños y medianos de Twitch y YouTube que transmitan seguido juegos de tu género específico.
+      </li>
+      <li>
+        <strong>Usa Steam Next Fest:</strong> Inscribe tu demo jugable en Steam Next Fest. Este evento oficial destaca juegos próximos en la página principal de Steam, y hace que mucha gente los agregue a su lista de deseos.
+      </li>
+      <li>
+        <strong>Crea un Discord de comunidad:</strong> Administra un canal de Discord acogedor donde los fans puedan descargar versiones de prueba del juego (builds), reportar errores, compartir arte hecho por fans y hablar directo contigo.
+      </li>
+    </ul>
+
+    <div class="callout callout-tip">
+      Si quieres ver nuestra guía para crear tu propio estudio indie, mira nuestra <a href={`${base}es/blueprints/studio-template/`}>plantilla de estudio</a>.
+    </div>
+
+    <h2>Ejecución del día de lanzamiento</h2>
+    <p>El día del lanzamiento requiere enfoque, comunicación clara y respuestas rápidas:</p>
+    <ol>
+      <li>
+        <strong>Publica la versión final de tu juego:</strong> Presiona el botón de lanzamiento en el panel de tu tienda y publica los anuncios de salida en redes sociales, Discord y listas de correo.
+      </li>
+      <li>
+        <strong>Sigue los comentarios de los jugadores:</strong> Revisa de cerca los foros de la comunidad, las reseñas de usuarios y los reportes de errores durante las primeras 24 horas.
+      </li>
+      <li>
+        <strong>Publica parches urgentes (hotfix) rápido:</strong> Trabaja rápido para corregir cierres inesperados o errores que rompen el juego y que los jugadores encuentran en los primeros niveles, para proteger la calificación de reseñas de tu tienda.
+      </li>
+      <li>
+        <strong>Envía correos de lanzamiento:</strong> Contacta a periodistas y creadores de contenido que mostraron interés en tu demo, para avisarles que tu juego completo ya está disponible.
+      </li>
+      <li>
+        <strong>Interactúa con los primeros jugadores:</strong> Responde con amabilidad a las reseñas, contesta preguntas de los jugadores, agradece a quienes te apoyan y comparte tus planes de novedades después del lanzamiento.
+      </li>
+    </ol>
+
+    <div class="callout callout-tip">
+      Recuerda tener expectativas con los pies en la tierra y cuidar tu salud mental. Siendo realistas, tienes menos de 0,1 % de probabilidad de tener éxito con tu primer juego, pero nunca, nunca, tendrás éxito sin hacer tu primer juego.
+      Hacer juegos es la mejor forma que tenemos todos de mejorar haciendo juegos, así que repite el ciclo hasta llegar tan lejos como quieras.
+    </div>
+
+  </WikiLayout>
+</BaseLayout>

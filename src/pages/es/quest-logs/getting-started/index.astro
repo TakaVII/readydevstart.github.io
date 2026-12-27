@@ -1,0 +1,199 @@
+---
+import BaseLayout from "../../../../layouts/BaseLayout.astro";
+import WikiLayout from "../../../../layouts/WikiLayout.astro";
+const base = import.meta.env.BASE_URL;
+
+const engines = [
+  { name: "Unity", desc: "Un motor popular y flexible, usado para juegos 2D, 3D y móviles con C#.", url: "https://unity.com/download" },
+  { name: "Unreal Engine", desc: "Un motor de gama alta, conocido por sus gráficos 3D fotorrealistas y la programación visual con Blueprints.", url: "https://www.unrealengine.com/download" },
+  { name: "Godot Engine", desc: "Un motor gratuito y de código abierto, liviano y muy bueno para juegos 2D y 3D con GDScript o C#.", url: "https://godotengine.org/download/" },
+  { name: "GameMaker", desc: "Un motor 2D amigable para principiantes, con bloques de arrastrar y soltar y su propio lenguaje de programación, GML.", url: "https://gamemaker.io/download" },
+  { name: "Construct 3", desc: "Un motor 2D potente que funciona en el navegador, pensado para crear juegos sin programar de forma tradicional.", url: "https://www.construct.net/" },
+  { name: "RPG Maker", desc: "Un conjunto de programas especializado, basado en mosaicos (tiles), hecho para crear juegos de rol clásicos con vista desde arriba.", url: "https://www.rpgmakerweb.com/" },
+  { name: "Defold", desc: "Un motor gratuito y liviano, basado en Lua, hecho para desarrollo 2D y 3D multiplataforma [5].", url: "https://defold.com/download/" },
+  { name: "CryEngine", desc: "Un motor 3D pensado para entornos grandes, iluminación detallada y producción visual de alta fidelidad.", url: "https://www.cryengine.com/" },
+  { name: "Open 3D Engine (O3DE)", desc: "Un motor 3D modular y de código abierto, mantenido por la Linux Foundation.", url: "https://o3de.org/download/" },
+  { name: "Phaser", desc: "Un framework (base de código) de JavaScript rápido y gratuito, usado para hacer juegos 2D en HTML5 para navegadores web.", url: "https://phaser.io/download" },
+  { name: "Cocos Creator", desc: "Un motor multiplataforma 2D y 3D, pensado sobre todo para juegos móviles y aplicaciones de navegador.", url: "https://www.cocos.com/creator-download" },
+  { name: "Stencyl", desc: "Un entorno de desarrollo visual, basado en bloques, optimizado para hacer juegos 2D de cuadrícula y de plataformas sin código.", url: "https://www.stencyl.com/download/" },
+  { name: "GDevelop", desc: "Un motor 2D de código abierto y fácil de aprender, que usa eventos visuales para controlar la lógica del juego.", url: "https://gdevelop.io/download" },
+  { name: "Ren'Py", desc: "Un motor especializado y de código abierto, hecho para crear novelas visuales e historias digitales interactivas.", url: "https://www.renpy.org/latest.html" },
+  { name: "Flax Engine", desc: "Un motor 3D moderno y liviano, hecho para un rendimiento rápido con scripts en C++ y C#.", url: "https://flaxengine.com/download/" },
+  { name: "Bevy", desc: "Un motor moderno, orientado a datos, creado en el lenguaje de programación Rust.", url: "https://bevyengine.org/" },
+  { name: "Raylib", desc: "Un framework de programación simple, pensado para ayudar a principiantes a crear juegos solo con código en C.", url: "https://www.raylib.com/" },
+  { name: "MonoGame", desc: "Un framework en C# centrado en el código, que da a los desarrolladores control de bajo nivel sobre el bucle del juego y el renderizado.", url: "https://monogame.net/" },
+  { name: "PICO-8", desc: "Una consola retro de fantasía que limita la resolución de pantalla, los colores y los canales de audio para inspirar juegos arcade creativos.", url: "https://www.lexaloffle.com/pico-8.php" },
+  { name: "Solar2D", desc: "Un motor multiplataforma gratuito, basado en Lua, optimizado para aplicaciones 2D móviles y de escritorio.", url: "https://solar2d.com/" },
+  { name: "Babylon.js", desc: "Un framework completo de JavaScript, hecho para renderizar gráficos 3D interactivos directo en el navegador web.", url: "https://www.babylonjs.com/" },
+];
+const description = "¿Empiezas en el desarrollo de videojuegos? Aprende los roles principales, cifras realistas de éxito de los juegos indie (independientes), cómo elegir un motor de juego y cómo terminar tu primer proyecto pequeño.";
+---
+
+<BaseLayout title="Cómo empezar a desarrollar videojuegos: roles, motores y realidad" description={description} activeNav="quest-logs" lang="es">
+  <WikiLayout title="Primeros pasos: cómo funciona la industria de los videojuegos" activeNav="quest-logs" activeSidebar="getting-started" summary={description} lang="es">
+    <div class="callout callout-info">
+      <strong>⏱️ Paso 1 de 4:</strong> Antes de entrar en motores y código, ayuda a ver cómo funciona la industria de los videojuegos, qué roles existen y cómo se ve la realidad comercial para los desarrolladores indie.
+    </div>
+
+    <h2>Roles principales del desarrollo</h2>
+    <p>Crear un juego requiere varias disciplinas distintas:</p>
+    <ul>
+      <li><strong>Programación:</strong> Escribir el código que mueve a los personajes, calcula la física, responde a los botones y ejecuta la inteligencia artificial. (Mira nuestra <a href={`${base}career-guide/roles/programming/`}>guía de programación (inglés por ahora)</a>)</li>
+      <li><strong>Diseño de juegos:</strong> Definir reglas, niveles de desafío, esquemas de controles y sistemas principales. (Mira nuestra <a href={`${base}career-guide/roles/design/`}>guía de diseño (inglés por ahora)</a>)</li>
+      <li><strong>Arte visual:</strong> Crear sprites (imágenes 2D) de personajes, modelos 3D, interfaces de usuario, iluminación y objetos del entorno. (Mira nuestra <a href={`${base}career-guide/roles/art/`}>guía de arte (inglés por ahora)</a>)</li>
+      <li><strong>Ingeniería de audio:</strong> Escribir la música de fondo, grabar efectos de sonido y balancear el audio espacial. (Mira nuestra <a href={`${base}career-guide/roles/audio/`}>guía de audio (inglés por ahora)</a>)</li>
+      <li><strong>Producción:</strong> Gestionar cronogramas, fijar metas del proyecto, mantener al equipo organizado y seguir las tareas. (Mira nuestra <a href={`${base}career-guide/roles/production/`}>guía de producción (inglés por ahora)</a>)</li>
+      <li><strong>QA (pruebas de calidad):</strong> Probar las versiones compiladas y jugables del juego (builds) una y otra vez para encontrar errores, romper mecánicas y reportar fallas antes del lanzamiento. (Mira nuestra <a href={`${base}career-guide/roles/qa/`}>guía de QA (inglés por ahora)</a>)</li>
+    </ul>
+
+    <h2>Cifras realistas de éxito en la industria</h2>
+    <p>
+      Entender los datos de la industria ayuda a tener expectativas reales. El mercado global de juegos indie valía US$4.850 millones en 2025 (cuatro mil ochocientos cincuenta millones de dólares), llegó a US$5.540 millones en 2026 y se proyecta que alcance US$10.830 millones en 2031.
+    </p>
+    <p>
+      Los juegos indie fueron el 99 % de todos los lanzamientos en Steam en 2024 y se llevaron el 48 % de los ingresos totales por ventas de la plataforma. Sin embargo, los ingresos se concentran arriba: un grupo pequeño de juegos muy exitosos gana la mayor parte del dinero, mientras miles de juegos más pequeños ganan mucho menos.
+    </p>
+
+    <!-- Table 1: Market Metrics -->
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>Métrica del mercado</th>
+            <th>Valor</th>
+            <th>Contexto de la industria</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Mercado indie global (2026)</strong></td>
+            <td>US$5.540 millones</td>
+            <td>Valor total proyectado en PC, celular y consola</td>
+          </tr>
+          <tr>
+            <td><strong>Lanzamientos indie anuales en Steam (2025)</strong></td>
+            <td>20.017 juegos</td>
+            <td>Unos 55 títulos indie nuevos lanzados por día</td>
+          </tr>
+          <tr>
+            <td><strong>Ingresos brutos medianos durante su vida comercial</strong></td>
+            <td>US$5.000 a US$15.000</td>
+            <td>El punto medio de ingresos de los juegos del catálogo de Steam</td>
+          </tr>
+          <tr>
+            <td><strong>Lo que le queda al desarrollador</strong></td>
+            <td>US$3.500 a US$10.500</td>
+            <td>Ingresos que quedan después del 30 % que se lleva Steam</td>
+          </tr>
+          <tr>
+            <td><strong>Juegos que recaudan menos de US$5.000</strong></td>
+            <td>~50 %</td>
+            <td>La mitad de los juegos indie en Steam gana menos de US$5.000 en total</td>
+          </tr>
+          <tr>
+            <td><strong>Ingresos durante su vida comercial del 5 % superior</strong></td>
+            <td>Más de US$1.000.000</td>
+            <td>Juegos exitosos de alto rendimiento en Steam</td>
+          </tr>
+          <tr>
+            <td><strong>Tasa de recuperación de costos</strong></td>
+            <td>10 % a 20 %</td>
+            <td>Proporción de equipos pequeños que recupera presupuestos de US$30.000 a US$50.000</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>
+      La elección del género afecta mucho las ventas. Los juegos con sistemas profundos y mucha rejugabilidad mecánica tienden a tener ingresos medianos más altos que los juegos de plataformas simples.
+    </p>
+
+    <!-- Table 2: Genre Performance -->
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>Categoría de género</th>
+            <th>Ingresos brutos medianos (más de 100 reseñas)</th>
+            <th>Características del mercado</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Fábricas / automatización</strong></td>
+            <td>US$200.000 a más de US$500.000</td>
+            <td>Demanda fuerte de los jugadores, sistemas profundos, menos competencia</td>
+          </tr>
+          <tr>
+            <td><strong>Simulador de colonias</strong></td>
+            <td>US$100.000 a US$300.000</td>
+            <td>Tiempo de juego promedio alto, comunidad leal</td>
+          </tr>
+          <tr>
+            <td><strong>Roguelite / supervivencia</strong></td>
+            <td>US$25.000 a US$100.000</td>
+            <td>Partidas cortas que se repiten, con mejoras que se conservan; buena visibilidad con streamers y mucha rejugabilidad</td>
+          </tr>
+          <tr>
+            <td><strong>Metroidvania</strong></td>
+            <td>US$10.000 a US$40.000</td>
+            <td>Exploración con zonas que se abren al ganar habilidades nuevas; jugadores dedicados y exigencia alta de pulido en el arte</td>
+          </tr>
+          <tr>
+            <td><strong>Platformer 2D (juego de plataformas)</strong></td>
+            <td>US$5.000 a US$20.000</td>
+            <td>Mercado muy saturado, más difícil ganar visibilidad</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>Cómo elegir un motor de juego</h2>
+    <p>
+      Un motor de juego es un conjunto de herramientas de software que te da componentes ya hechos, como motores de física, reproductores de sonido y sistemas de renderizado, para que no tengas que escribir todo desde cero. Estos son 21 motores populares para explorar:
+    </p>
+
+    <div class="engine-grid">
+      {engines.map((e) => (
+        <div class="engine-card">
+          <h3 class="card-heading">{e.name}</h3>
+          <p>{e.desc}</p>
+          <a href={e.url} target="_blank" rel="noopener noreferrer" class="engine-link">
+            Descargar {e.name} ↗
+          </a>
+        </div>
+      ))}
+    </div>
+
+    <p>
+      ¿Buscas comparaciones a fondo y matrices por plataforma? Mira nuestro <a href={`${base}es/equipment/game-engines/`}>directorio de motores de juego</a>.
+    </p>
+
+    <h2>Termina tu primer proyecto pequeño</h2>
+    <p>
+      Quienes empiezan a crear juegos suelen intentar hacer de una vez el juego enorme de sus sueños, se abruman y abandonan. Terminar proyectos pequeños crea habilidades y sube tu confianza.
+    </p>
+    <p>
+      <strong>Participar en una game jam</strong> es una de las mejores formas de terminar tu primer juego. Las game jams son eventos amistosos de la comunidad donde creas un juego jugable desde cero en 48 a 72 horas, alrededor de un tema sorpresa. El límite de tiempo estricto te obliga a decidir rápido y terminar un proyecto completo.
+    </p>
+    <p>
+      Otra estrategia muy buena es <strong>rehacer juegos arcade clásicos</strong> como Pong, Snake o Space Invaders. Como las reglas de diseño ya están escritas, puedes concentrarte solo en aprender cómo tu motor maneja los controles, el movimiento, las colisiones y los puntajes en la interfaz.
+    </p>
+    <p>
+      <strong>Limitar tu proyecto a una sola mecánica</strong> es otro método que funciona. Elige una acción, como balancearte con un gancho o invertir la gravedad, y crea un juego completo de 3 niveles alrededor de esa única acción.
+    </p>
+
+    <h2>Únete a la comunidad de desarrollo de videojuegos</h2>
+    <p>
+      Desarrollar juegos es más fácil cuando no lo haces solo. Conectar con otros creadores te da acceso a consejos, soluciones rápidas de errores, comentarios de jugadores en pruebas de juego y ánimo.
+    </p>
+    <p>
+      Lugares populares para unirte: canales de Discord dedicados a GameDev, foros de motores y comunidades de Reddit como <code>r/gamedev</code>. También puedes compartir avances en plataformas como itch.io o YouTube con devlogs públicos (diarios de desarrollo donde cuentas el avance del juego). Compartir capturas y clips temprano te ayuda a crear audiencia mientras recibes consejos constructivos sobre tus mecánicas.
+    </p>
+
+    <div class="callout callout-tip">
+      <strong>Siguiente paso:</strong> ¿Listo para convertir esos conceptos en un juego? Sigue con <a href={`${base}es/quest-logs/game-design-101/`}>Diseño de juegos 101: crear la experiencia →</a>
+    </div>
+
+  </WikiLayout>
+</BaseLayout>

@@ -1,0 +1,522 @@
+---
+import BaseLayout from "../../../../layouts/BaseLayout.astro";
+const base = import.meta.env.BASE_URL;
+// Mailchimp: Ready Dev Start audience (0b109cd9d5), embedded-form POST to
+// list-manage (no API key in client). Tags travel as numeric IDs in the
+// hidden "tags" field, which is how Mailchimp embedded forms apply tags:
+// 6382233 = steam-auditor-audit-request, 6382232 = steam-auditor-pro-interest.
+// The audit queue also stores the game URL in the STEAMURL merge field.
+// Audience double opt-in is off in Mailchimp, so signup is single opt-in
+// with the consent line under each form. No price is promised for Pro.
+const mailchimpAction =
+  "https://indiegameacademy.us1.list-manage.com/subscribe/post?u=2be4dae947a152d6376f7a23d&id=0b109cd9d5";
+const mailchimpHoneypot = "b_2be4dae947a152d6376f7a23d_0b109cd9d5";
+const rubric = [
+  ["Tráiler en la página", 14], ["6 o más capturas de pantalla", 12], ["Descripción corta (80 a 300 caracteres)", 12],
+  ["Descripción detallada (800 o más caracteres)", 12], ["10 o más etiquetas de la comunidad registradas", 12],
+  ["4 o más categorías de funciones", 8], ["Géneros definidos", 6], ["5 o más idiomas compatibles", 6],
+  ["Fecha de lanzamiento definida", 6], ["Precio o free to play definido", 4],
+  ["Enlace web o de soporte", 4], ["Plataformas declaradas", 4],
+];
+---
+
+<BaseLayout
+  title="Auditor de página y wishlists de Steam gratis"
+  description="Revisa gratis tu página de Steam con Indie Game Academy: un puntaje de qué tan completa y clara está tu página para la lista de deseos de Steam (wishlists), percentil en tu género, mejoras prioritarias y panel de datos con filtros."
+  activeNav="tools"
+  lang="es"
+>
+  <section class="hero">
+    <h1>Auditor de página y <span class="hero-accent">wishlists de Steam</span></h1>
+    <p>
+      Una wishlist es cuando alguien guarda tu juego en su lista de deseos de
+      Steam para seguirlo y comprarlo después. Este auditor no cuenta esas
+      wishlists: el puntaje mide qué tan completa y clara está tu página.
+    </p>
+    <p>
+      Pega una URL de Steam o busca un juego. Los juegos que ya están en
+      nuestra base de datos reciben su informe al instante. Las páginas nuevas
+      se agregan en la actualización que hacemos dos veces por semana: deja tu
+      correo más abajo y agregamos tu juego a la lista de revisión. Gratis
+      para desarrolladores independientes (devs indie), hecho por Indie Game
+      Academy.
+    </p>
+    <p class="auditor-meta">
+      Importante: Steam no publica la cantidad de wishlists de ningún juego.
+      Por eso el puntaje revisa qué tan completa y clara está tu página, no
+      cuántas wishlists tienes ni cuántas vas a conseguir. La posición en la
+      lista de deseos y los seguidores son señales indirectas, explicadas en
+      la guía de abajo.
+    </p>
+    <form id="audit-search" class="auditor-search">
+      <label class="sr-only" for="audit-query">URL de Steam o nombre del juego</label>
+      <input id="audit-query" type="text" placeholder="URL de Steam o nombre del juego" autocomplete="off" />
+      <button type="submit" class="btn btn-pink">Revisar página</button>
+    </form>
+    <p class="auditor-meta">
+      ¿Todavía no tienes página? Empieza por nuestra
+      <a href={`${base}es/quest-logs/publishing-guide/`}>guía para publicar tu juego</a>,
+      que compara Steam, itch.io y otras tiendas y explica qué pide cada una.
+      Si tu juego ya tiene página pero no está en la base de datos,
+      <a href="?appid=2109770">mira un informe de ejemplo</a> (Kingmakers, un
+      juego sin lanzar con algunos huecos fáciles de corregir) para ver qué
+      recibirías.
+    </p>
+    <p class="auditor-meta" id="data-meta">Cargando la base de datos…</p>
+  </section>
+
+  <div class="main-area auditor-main">
+    <main class="content auditor-content">
+      <nav class="auditor-nav" aria-label="En esta página">
+        <a href="#result">Informe</a>
+        <a href="#guide">Guía</a>
+        <a href="#dashboard" id="nav-dashboard">Panel de datos</a>
+      </nav>
+
+      <section id="result" aria-live="polite"></section>
+
+      <section id="queue-box" class="card auditor-box" hidden>
+        <h2>Todavía no está en la base de datos</h2>
+        <p>
+          Actualizamos la base de datos dos veces por semana. Deja tu correo y
+          la URL de Steam y agregamos tu juego a la lista de revisión; te
+          enviamos el informe cuando esté listo.
+        </p>
+        <form class="tag-form" action={mailchimpAction} method="post" target="_blank">
+          <input type="email" name="EMAIL" required placeholder="tu@estudio.com" aria-label="Correo electrónico" />
+          <input type="url" name="STEAMURL" placeholder="URL de Steam" aria-label="URL de Steam" />
+          <input type="hidden" name="tags" value="6382233" />
+          <div style="position:absolute;left:-5000px" aria-hidden="true">
+            <input type="text" name={mailchimpHoneypot} tabindex="-1" value="" />
+          </div>
+          <button type="submit" class="btn btn-gold">Solicitar auditoría</button>
+        </form>
+        <p class="auditor-meta">
+          Al enviar, aceptas recibir tu informe y novedades ocasionales de
+          Ready Dev Start y de esta herramienta. Puedes darte de baja cuando
+          quieras. Usamos Mailchimp, un servicio de envío de correo; al enviar
+          se abre una pestaña de confirmación de Mailchimp.
+        </p>
+      </section>
+
+      <h2 id="guide">Cómo usar el Auditor</h2>
+      <ol>
+        <li><strong>Pega tu URL de Steam</strong> (o busca el nombre del juego) en la casilla de arriba y pulsa «Revisar página».</li>
+        <li><strong>Si tu juego está en la base de datos</strong>, tu informe aparece al instante: puntaje (qué tan completa está tu página), percentil en tu género, las verificaciones que pasas y las que no, y tus mejoras prioritarias ordenadas por puntos.</li>
+        <li><strong>Si todavía no está</strong>, deja tu correo y la URL más abajo y agregamos tu juego a la lista de revisión. Las páginas nuevas se incluyen en la actualización que hacemos dos veces por semana, y te enviamos el informe por correo.</li>
+        <li><strong>Corrige primero lo más importante</strong> y vuelve a revisar después de la siguiente actualización de datos para ver cómo se mueve el puntaje.</li>
+        <li><strong>Usa el panel de datos</strong> para mirar juegos comparables de tu género: ¿qué tienen las páginas con puntaje alto de tu grupo que la tuya no tiene?</li>
+      </ol>
+
+      <h2>Cómo leer tu informe</h2>
+      <h3>El puntaje (0 a 100)</h3>
+      <p>
+        Una lista de verificación estructural, puntuada con una rúbrica
+        pública. Sin IA y sin juzgar tu cápsula (la imagen principal de tu
+        juego en la tienda): revisamos lo que se puede
+        comprobar con los datos de la página. Un puntaje alto significa que la
+        página está completa y clara, no que el juego vaya a vender.
+      </p>
+      <div class="auditor-table-wrap">
+        <table class="auditor-table">
+          <thead><tr><th>Verificación</th><th>Puntos</th></tr></thead>
+          <tbody>{rubric.map(([label, pts]) => <tr><td>{label}</td><td>{pts}</td></tr>)}</tbody>
+        </table>
+      </div>
+      <h3>Percentil en tu género</h3>
+      <p>
+        Dónde queda tu puntaje frente a los juegos con puntaje de tu género
+        principal en nuestra base de datos. Un percentil 76 significa que tu
+        puntaje supera al de cerca del 76 % de ese grupo. Los grupos pequeños
+        varían mucho, por eso mostramos el tamaño del grupo; toma los
+        percentiles de menos de 20 juegos como una señal aproximada.
+      </p>
+      <h3>Mejoras prioritarias</h3>
+      <p>
+        Las verificaciones que no pasaste, ordenadas por puntos. Empieza por
+        lo primero de la lista: que falte el tráiler (14 puntos) importa más que
+        que falte un enlace de soporte (4). Cada mejora muestra tu valor
+        actual frente a la meta, para que sepas exactamente qué cambiar.
+      </p>
+      <h3>Dueños estimados: personas que tienen el juego en su cuenta</h3>
+      <p>
+        Es un rango calculado por SteamSpy, un sitio externo que estima cifras
+        de Steam a partir de una muestra de perfiles. Indica, de forma
+        aproximada, cuántas personas tienen el juego en su cuenta. No es una
+        cifra oficial de Valve ni son tus ventas. Úsalo para medir el tamaño de
+        juegos comparables, nunca para proyecciones financieras.
+      </p>
+      <h3>Posición en la lista de deseos (wishlists) y seguidores</h3>
+      <p>
+        Steam no publica la cantidad de wishlists de ningún juego. La posición
+        es tu lugar en el orden de Top Wishlists del propio Steam (el 1 es el
+        juego que más gente guardó en su lista de deseos); los seguidores son
+        las personas de tu grupo de comunidad en Steam, el espacio de
+        comunidad de tu juego donde pueden seguir sus novedades. Ambos son
+        señales indirectas que se mueven con la actividad de la lista de
+        deseos, y ninguno de los dos es una cantidad de wishlists. Quien te
+        muestre un número exacto de wishlists del juego de otro estudio está
+        haciendo una estimación.
+      </p>
+      <h3>Lo que el puntaje no significa</h3>
+      <ul>
+        <li>No predice wishlists, ventas ni ingresos.</li>
+        <li>No juzga el arte de tu cápsula (la imagen principal en la tienda), la calidad de tu tráiler ni la calidad de tu juego. Eso requiere ojos humanos; es lo que aporta una revisión manual.</li>
+        <li>Un puntaje bajo en un juego famoso suele significar una página mínima que nunca necesitó convencer a desconocidos. En una página de un juego independiente poco conocido, cada elemento que falta hace que menos gente entre a tu página.</li>
+        <li>Los datos se actualizan dos veces por semana. Los cambios que hiciste ayer pueden no aparecer todavía; la fecha de los datos está al principio de esta página.</li>
+      </ul>
+
+      <h2>Plantillas y guías</h2>
+      <p>
+        Combina tu informe con las plantillas gratuitas de Ready Dev Start:
+        <a href={`${base}es/blueprints/press-kit/`}>paquete de prensa (press kit)</a>,
+        <a href={`${base}es/blueprints/one-pager/`}>resumen de una página (one-pager)</a>,
+        <a href={`${base}es/blueprints/game-design-doc/`}>documento de diseño de juego</a> y
+        <a href={`${base}es/quest-logs/`}>guías paso a paso (quest logs)</a>.
+      </p>
+
+      <section class="card auditor-box">
+        <h2>Versión Pro en construcción</h2>
+        <p>
+          Estamos creando una versión Pro con un análisis más profundo de
+          juegos comparables y nuevas auditorías después de que apliques las
+          mejoras. Todavía no hay precio ni fecha para anunciar. Déjanos tu
+          correo y te avisamos cuando la versión Pro esté lista.
+        </p>
+        <form class="tag-form" action={mailchimpAction} method="post" target="_blank">
+          <input type="email" name="EMAIL" required placeholder="tu@estudio.com" aria-label="Correo electrónico" />
+          <input type="hidden" name="tags" value="6382232" />
+          <div style="position:absolute;left:-5000px" aria-hidden="true">
+            <input type="text" name={mailchimpHoneypot} tabindex="-1" value="" />
+          </div>
+          <button type="submit" class="btn btn-blue">Avísame cuando esté lista</button>
+        </form>
+        <p class="auditor-meta">
+          Al enviar, aceptas recibir novedades de la versión Pro y de Ready
+          Dev Start. Puedes darte de baja cuando quieras. Usamos Mailchimp, un
+          servicio de envío de correo; al enviar se abre una pestaña de
+          confirmación de Mailchimp.
+        </p>
+      </section>
+
+      <h2>Datos y avisos</h2>
+      <p class="auditor-meta">
+        Sin afiliación con Valve ni con Steam. Los datos vienen de la
+        información pública de la tienda de Steam y de estimaciones de
+        SteamSpy, y se actualizan dos veces por semana; entre una actualización
+        y otra pueden estar desactualizados o tener errores. Los dueños
+        estimados son rangos de SteamSpy (personas que tienen el juego en su
+        cuenta), no cifras oficiales. Steam no publica cantidades de wishlists
+        (lista de deseos); la posición en esa lista y los seguidores son
+        señales indirectas. Los puntajes usan la rúbrica pública de arriba. Los
+        nombres de los juegos pertenecen a sus respectivos titulares;
+        enlazamos a Steam y no republicamos descripciones completas de la
+        tienda ni arte.
+      </p>
+      <details class="auditor-dashboard" id="dashboard-details">
+        <summary>Abrir el panel de datos: explora todos los juegos registrados</summary>
+      <h2 id="dashboard">Panel de datos: explora los datos por tu cuenta</h2>
+      <p>
+        Todos los juegos que registramos, con dueños estimados, reseñas,
+        posición en la lista de deseos y puntaje de página cuando está
+        disponible. Filtra por género, busca y ordena. Hay puntajes para una
+        parte de los juegos: los que la gente nos envió para revisar, las
+        páginas con más wishlists y las páginas con más dueños estimados; el
+        resto aparece como «pendiente» hasta la siguiente actualización, que
+        hacemos dos veces por semana. Los dueños estimados indican cuántas
+        personas tienen el juego en su cuenta: es un rango calculado por
+        SteamSpy, un sitio externo que estima cifras de Steam desde una
+        muestra de perfiles. No son ventas ni una cifra oficial de Valve.
+      </p>
+      <div class="auditor-filters">
+        <input id="dash-q" type="search" placeholder="Buscar juego o desarrollador" aria-label="Buscar en el panel de datos" />
+        <select id="dash-genre" aria-label="Filtrar por género"><option value="">Todos los géneros</option></select>
+        <select id="dash-sort" aria-label="Ordenar el panel de datos">
+          <option value="owners">Ordenar: dueños estimados</option>
+          <option value="reviews">Ordenar: reseñas</option>
+          <option value="score">Ordenar: puntaje de página</option>
+          <option value="rank">Ordenar: posición en la lista de deseos</option>
+        </select>
+        <span id="dash-count" class="auditor-meta"></span>
+      </div>
+      <p class="auditor-meta dash-scroll-hint">La tabla se desplaza hacia los lados en pantallas pequeñas.</p>
+      <div class="auditor-table-wrap">
+        <table class="auditor-table">
+          <thead><tr>
+            <th>Juego</th><th>Géneros</th><th>Dueños estimados (personas que tienen el juego; rango de SteamSpy, no son ventas)</th><th>Reseñas +/−</th>
+            <th>Precio</th><th>Puntaje</th><th>Posición en la lista de deseos</th><th>Seguidores (grupo de comunidad)</th>
+          </tr></thead>
+          <tbody id="dash-rows"><tr><td colspan="8">Cargando…</td></tr></tbody>
+        </table>
+      </div>
+      <p><button type="button" id="dash-more" class="btn btn-blue" hidden>Mostrar más juegos</button></p>
+
+      </details>
+
+    </main>
+  </div>
+
+  <script define:vars={{ base }}>
+    const $ = (id) => document.getElementById(id);
+    const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+    let DB = null;
+    let dashLimit = 50;
+
+    const price = (g) => g.price_cents != null ? "US$" + (g.price_cents / 100).toFixed(2) : "sin dato";
+
+    /* Traducción de los textos que vienen del JSON (checks, géneros, fechas,
+       rangos). Los datos no se tocan: se traduce solo al mostrarlos, y si un
+       patrón nuevo no coincide, se muestra el texto original. */
+    const num = (n) => n == null ? "sin dato" : Number(n).toLocaleString("es");
+    const genreNames = {
+      "Action": "Acción", "Adventure": "Aventura", "Casual": "Casual",
+      "Early Access": "Acceso anticipado", "Free To Play": "Gratis (free to play)",
+      "Indie": "Indie", "Massively Multiplayer": "Multijugador masivo",
+      "RPG": "RPG", "Simulation": "Simulación", "Sports": "Deportes",
+      "Strategy": "Estrategia", "Animation & Modeling": "Animación y modelado",
+      "Design & Illustration": "Diseño e ilustración",
+      "Photo Editing": "Edición de fotos", "Utilities": "Utilidades",
+    };
+    const genreEs = (g) => genreNames[g] || g;
+    const genresEs = (list) => (list || []).map(genreEs).join(", ");
+    const monthNames = { Jan: "ene", Feb: "feb", Mar: "mar", Apr: "abr", May: "may", Jun: "jun", Jul: "jul", Aug: "ago", Sep: "sep", Oct: "oct", Nov: "nov", Dec: "dic" };
+    const releaseEs = (value) => {
+      if (!value) return "";
+      if (value === "To be announced") return "por anunciar";
+      if (value === "Coming soon") return "próximamente";
+      const quarter = String(value).match(/^Q([1-4]) (\d{4})$/);
+      if (quarter) return `${quarter[1]}.er trimestre de ${quarter[2]}`;
+      const date = String(value).match(/^([A-Z][a-z]{2}) (\d{1,2}), (\d{4})$/);
+      if (date && monthNames[date[1]]) return `${date[2]} ${monthNames[date[1]]} ${date[3]}`;
+      return String(value);
+    };
+    const ownersEs = (range) => !range ? "sin dato"
+      : String(range).replace(/\d[\d,]*/g, (n) => Number(n.replace(/,/g, "")).toLocaleString("es")).replace(" .. ", " a ");
+    const detailEs = (detail) => {
+      const text = String(detail ?? "");
+      const plural = (n, one, many) => Number(n) === 1 ? one : many;
+      let m;
+      if ((m = text.match(/^(\d+) screenshots \(target (\d+)\+\)$/)))
+        return `${m[1]} ${plural(m[1], "captura de pantalla", "capturas de pantalla")} (meta: ${m[2]} o más)`;
+      if ((m = text.match(/^(\d+) trailer\(s\) on page$/)))
+        return `${m[1]} ${plural(m[1], "tráiler", "tráileres")} en la página`;
+      if ((m = text.match(/^short description (\d+) chars \(target (\d+)-(\d+)\)$/)))
+        return `descripción corta de ${m[1]} caracteres (meta: ${m[2]} a ${m[3]})`;
+      if ((m = text.match(/^detailed description (\d+) chars \(target (\d+)\+\)$/)))
+        return `descripción detallada de ${m[1]} caracteres (meta: ${m[2]} o más)`;
+      if ((m = text.match(/^(\d+) community tags tracked \(target (\d+)\+\)$/)))
+        return `${m[1]} ${plural(m[1], "etiqueta de la comunidad registrada", "etiquetas de la comunidad registradas")} (meta: ${m[2]} o más)`;
+      if ((m = text.match(/^genres: (.+)$/)))
+        return `géneros: ${m[1].split(", ").map(genreEs).join(", ")}`;
+      if ((m = text.match(/^(\d+) feature categories \(target (\d+)\+\)$/)))
+        return `${m[1]} ${plural(m[1], "categoría de funciones", "categorías de funciones")} (meta: ${m[2]} o más)`;
+      if ((m = text.match(/^(\d+) supported languages \(target (\d+)\+\)$/)))
+        return `${m[1]} ${plural(m[1], "idioma compatible", "idiomas compatibles")} (meta: ${m[2]} o más)`;
+      if ((m = text.match(/^release date: (.+)$/)))
+        return `fecha de lanzamiento: ${releaseEs(m[1])}`;
+      if (text === "price: Free") return "precio: gratis";
+      if (text === "price: not set") return "precio: sin definir";
+      if ((m = text.match(/^price: \$(.+)$/))) return `precio: US$${m[1]}`;
+      if (text === "website/support link present") return "enlace web o de soporte presente";
+      if (text === "website/support link missing") return "falta el enlace web o de soporte";
+      if ((m = text.match(/^platforms: (.+)$/))) {
+        const names = { windows: "Windows", mac: "Mac", linux: "Linux" };
+        return `plataformas: ${m[1].split(", ").map((x) => names[x] || x).join(", ")}`;
+      }
+      return text;
+    };
+
+    function renderResult(g) {
+      const box = $("result");
+      $("queue-box").hidden = true;
+      if (!g) { box.innerHTML = ""; return; }
+      const head = `<h2>${esc(g.name)}</h2>
+        <p class="auditor-meta">${esc(g.developer || "")} · ${esc(genresEs(g.genres))}
+        ${g.release_date ? " · " + esc(releaseEs(g.release_date)) : ""} ·
+        <a href="https://store.steampowered.com/app/${g.appid}" target="_blank" rel="noopener noreferrer">Ver en Steam</a> ·
+        <button type="button" id="copy-report-link" class="auditor-copy-link">Copiar enlace a este informe</button>
+        <span id="copy-report-status" class="auditor-meta"></span></p>`;
+      if (g.score == null) {
+        box.innerHTML = head + `<div class="card auditor-box"><p>
+          Este juego está en la base de datos, pero todavía no tiene puntaje
+          de página. Los puntajes se calculan en cada actualización (dos veces
+          por semana) para los juegos que nos envían para revisar y para las
+          páginas con más wishlists o más dueños estimados. Deja tu correo más
+          abajo y agregamos tu juego a la lista de revisión para la siguiente
+          actualización.</p></div>`;
+        $("queue-box").hidden = false;
+        history.replaceState(null, "", location.pathname + "?appid=" + g.appid);
+        const copyBtn = $("copy-report-link");
+        if (copyBtn) copyBtn.addEventListener("click", async () => {
+          const url = location.origin + location.pathname + "?appid=" + g.appid;
+          try { await navigator.clipboard.writeText(url); $("copy-report-status").textContent = "Copiado."; }
+          catch { $("copy-report-status").textContent = url; }
+        });
+        return;
+      }
+      const checks = Object.values(g.checks || {});
+      const fixes = (g.top_fixes || []).map((f) =>
+        `<li><strong>+${f.points} ${f.points === 1 ? "punto" : "puntos"}</strong>: ${esc(detailEs(f.detail))}</li>`).join("");
+      const checkRows = checks.map((c) =>
+        `<li>${c.ok ? "✅" : "❌"} ${esc(detailEs(c.detail))}</li>`).join("");
+      box.innerHTML = head + `
+        <div class="auditor-score-grid">
+          <div class="card auditor-score"><span class="auditor-score-num">${g.score}</span><span>/ 100: qué tan completa y clara está la página</span></div>
+          <div class="card"><h3>Percentil en tu género</h3><p>${g.genre_percentile != null
+            ? (g.cohort_size === 1
+              ? `Más alto que cerca del ${g.genre_percentile} % del único juego de ${esc(genreEs(g.genre || ""))} con puntaje`
+              : g.cohort_size != null
+                ? `Más alto que cerca del ${g.genre_percentile} % de los ${num(g.cohort_size)} juegos de ${esc(genreEs(g.genre || ""))} con puntaje`
+                : `Más alto que cerca del ${g.genre_percentile} % de los juegos de ${esc(genreEs(g.genre || ""))} con puntaje`)
+            : "Todavía no hay suficientes juegos con puntaje en este género"}</p></div>
+          <div class="card"><h3>Señales</h3><p>Dueños estimados (personas que tienen el juego en su cuenta): ${esc(ownersEs(g.owners_range))}
+            <span class="auditor-meta">(rango estimado de SteamSpy, un sitio externo que estima cifras de Steam; no son ventas)</span><br>
+            Posición en la lista de deseos (wishlists): ${num(g.wishlist_rank)} · Seguidores (grupo de comunidad): ${num(g.followers)}
+            <span class="auditor-meta">(señales indirectas; Steam no publica cuántas wishlists tiene un juego)</span></p></div>
+        </div>
+        <div class="auditor-result-cols">
+          <div>${fixes ? `<h3>Mejoras prioritarias</h3><ol class="auditor-fixes">${fixes}</ol>` : "<h3>Mejoras prioritarias</h3><p>Sin mejoras estructurales: esta página pasa todas las verificaciones.</p>"}</div>
+          <div><h3>Todas las verificaciones</h3><ul class="auditor-checks">${checkRows}</ul></div>
+        </div>`;
+      history.replaceState(null, "", location.pathname + "?appid=" + g.appid);
+      const copyBtn = $("copy-report-link");
+      if (copyBtn) copyBtn.addEventListener("click", async () => {
+        const url = location.origin + location.pathname + "?appid=" + g.appid;
+        try { await navigator.clipboard.writeText(url); $("copy-report-status").textContent = "Copiado."; }
+        catch { $("copy-report-status").textContent = url; }
+      });
+      box.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    function findGame(query) {
+      const q = query.trim();
+      const m = q.match(/\/app\/(\d+)/) || q.match(/^(\d+)$/);
+      if (m) return DB.games.find((g) => g.appid === Number(m[1])) || null;
+      const lower = q.toLowerCase();
+      return DB.games.find((g) => g.name.toLowerCase() === lower)
+        || DB.games.find((g) => g.name.toLowerCase().includes(lower)) || null;
+    }
+
+    function renderDashboard() {
+      const q = $("dash-q").value.toLowerCase(), genre = $("dash-genre").value, sort = $("dash-sort").value;
+      let rows = DB.games.filter((g) =>
+        (!genre || (g.genres || []).includes(genre)) &&
+        (!q || (g.name + " " + (g.developer || "")).toLowerCase().includes(q)));
+      const key = {
+        owners: (g) => -(g.owners_max || 0),
+        reviews: (g) => -((g.positive || 0) + (g.negative || 0)),
+        score: (g) => -(g.score ?? -1),
+        rank: (g) => g.wishlist_rank ?? 1e9,
+      }[sort];
+      rows.sort((a, b) => key(a) - key(b));
+      $("dash-count").textContent = rows.length + (rows.length === 1 ? " juego, mostrando " : " juegos, mostrando ") + Math.min(dashLimit, rows.length);
+      $("dash-more").hidden = rows.length <= dashLimit;
+      $("dash-rows").innerHTML = rows.slice(0, dashLimit).map((g) => `<tr>
+        <td><a href="#" data-appid="${g.appid}" class="dash-game">${esc(g.name)}</a><br>
+          <span class="auditor-meta">${esc(g.developer || "")}</span></td>
+        <td>${esc(genresEs(g.genres))}</td>
+        <td>${esc(ownersEs(g.owners_range))}</td>
+        <td>${num(g.positive)} / ${num(g.negative)}</td>
+        <td>${price(g)}</td><td>${g.score ?? "pendiente"}</td>
+        <td>${num(g.wishlist_rank)}</td><td>${num(g.followers)}</td></tr>`).join("");
+      document.querySelectorAll(".dash-game").forEach((a) =>
+        a.addEventListener("click", (e) => {
+          e.preventDefault();
+          renderResult(DB.games.find((g) => g.appid === Number(a.dataset.appid)));
+        }));
+    }
+
+    fetch(base + "data/steam-auditor.json")
+      .then((r) => r.json())
+      .then((db) => {
+        DB = db;
+        const date = new Date(db.generated_at).toLocaleDateString("es",
+          { year: "numeric", month: "long", day: "numeric" });
+        $("data-meta").textContent =
+          `Datos actualizados el ${date} · ${num(db.counts.games)} ${db.counts.games === 1 ? "juego registrado" : "juegos registrados"} · ` +
+          `${num(db.counts.scored)} ${db.counts.scored === 1 ? "página con puntaje" : "páginas con puntaje"} · las ${num(db.counts.wishlist_ranked)} primeras posiciones en la lista de deseos de Steam`;
+        const genres = [...new Set(db.games.flatMap((g) => g.genres || []))].sort();
+        $("dash-genre").innerHTML = '<option value="">Todos los géneros</option>' +
+          genres.map((g) => `<option value="${esc(g)}">${esc(genreEs(g))}</option>`).join("");
+        renderDashboard();
+        const params = new URLSearchParams(location.search);
+        const wanted = params.get("appid") || params.get("game");
+        if (wanted) {
+          const g = findGame(wanted);
+          if (g) renderResult(g);
+        }
+      })
+      .catch(() => { $("data-meta").textContent = "La base de datos no cargó. Prueba recargar la página."; });
+
+    $("audit-search").addEventListener("submit", (e) => {
+      e.preventDefault();
+      if (!DB) return;
+      const g = findGame($("audit-query").value);
+      if (g) renderResult(g);
+      else {
+        $("result").innerHTML = "";
+        $("queue-box").hidden = false;
+        const urlInput = document.querySelector('#queue-box input[name="STEAMURL"]');
+        if (urlInput) urlInput.value = $("audit-query").value;
+        $("queue-box").scrollIntoView({ behavior: "smooth" });
+      }
+    });
+    ["dash-q", "dash-genre", "dash-sort"].forEach((id) =>
+      $(id).addEventListener("input", () => { dashLimit = 50; DB && renderDashboard(); }));
+    $("dash-more").addEventListener("click", () => { dashLimit += 50; renderDashboard(); });
+    $("nav-dashboard").addEventListener("click", () => { $("dashboard-details").open = true; });
+
+  </script>
+
+  <style>
+    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+    .auditor-search { display: flex; gap: 0.5rem; justify-content: center; flex-wrap: wrap; margin: 1.5rem auto 0.5rem; max-width: 720px; }
+    .auditor-search input { flex: 1 1 320px; padding: 0.8rem 1rem; border-radius: 8px; border: 1px solid var(--color-border, #2a3350); font: inherit; }
+    /* :global because the score report and dashboard rows are injected via
+       innerHTML and never receive Astro's scoped-style attribute. */
+    :global(.auditor-meta) { font-size: 0.9rem; opacity: 0.85; }
+    :global(.auditor-copy-link) { background: none; border: none; padding: 0; font: inherit; color: inherit; text-decoration: underline; cursor: pointer; }
+    .dash-scroll-hint { display: none; }
+    #result { scroll-margin-top: 84px; }
+    .auditor-main { flex-direction: column; padding: 2rem; }
+    .auditor-content { max-width: 100%; padding: 0; }
+    .auditor-box { margin: 1.5rem 0; }
+    .tag-form { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+    .tag-form input { flex: 1 1 220px; padding: 0.7rem 0.9rem; border-radius: 8px; border: 1px solid var(--color-border, #2a3350); font: inherit; }
+    .auditor-filters { display: flex; gap: 0.5rem; flex-wrap: wrap; align-items: center; margin: 1rem 0; }
+    .auditor-filters input, .auditor-filters select { padding: 0.6rem 0.8rem; border-radius: 8px; border: 1px solid var(--color-border, #2a3350); font: inherit; }
+    :global(.auditor-table-wrap) { overflow-x: auto; }
+    :global(.auditor-table) { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+    :global(.auditor-table td), :global(.auditor-table th) { padding: 0.45rem 0.6rem; text-align: left; vertical-align: top; }
+    :global(.auditor-score-grid) { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0.75rem; margin: 0.75rem 0; align-items: start; }
+    :global(.auditor-score-grid .card) { padding: 0.9rem 1rem; margin: 0; }
+    :global(.auditor-score-grid h3) { margin: 0 0 0.35rem; }
+    :global(.auditor-score-grid p) { margin: 0; }
+    :global(.auditor-result-cols) { display: grid; grid-template-columns: minmax(240px, 1fr) 2fr; gap: 1.25rem; margin-top: 0.5rem; }
+    :global(.auditor-result-cols h3) { margin: 0 0 0.5rem; }
+    :global(.auditor-fixes) { margin: 0; padding-left: 1.2rem; }
+    :global(.auditor-fixes li) { margin-bottom: 0.35rem; }
+    :global(.auditor-checks) { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 0.3rem 1.25rem; font-size: 0.92rem; }
+    .auditor-nav { display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 0.5rem; font-weight: 600; }
+    .auditor-dashboard { margin-top: 2rem; border: 1px solid var(--color-border, #2a3350); border-radius: 12px; padding: 1rem 1.25rem; }
+    .auditor-dashboard summary { cursor: pointer; font-weight: 700; font-size: 1.1rem; }
+    #guide, #dashboard { scroll-margin-top: 84px; }
+    :global(.auditor-score) { display: flex; align-items: baseline; gap: 0.5rem; }
+    :global(.auditor-score-num) { font-family: "Russo One", sans-serif; font-size: 3rem; line-height: 1; }
+    @media (max-width: 640px) {
+      .auditor-main { padding: 1rem; }
+      .auditor-search .btn, .tag-form .btn { width: 100%; }
+      .auditor-search input { font-size: 0.95rem; }
+      .auditor-filters input { flex: 1 1 100%; }
+      .auditor-filters select { flex: 1 1 45%; min-width: 0; }
+      /* Keep dashboard columns readable; the wrapper scrolls sideways
+         instead of crushing genres/owners into slivers. */
+      :global(.auditor-table) { min-width: 680px; }
+      .dash-scroll-hint { display: block; }
+      .auditor-table-wrap { box-shadow: inset -18px 0 18px -18px rgba(0,0,0,0.55); }
+      :global(.auditor-score-grid) { grid-template-columns: 1fr; }
+      :global(.auditor-result-cols) { grid-template-columns: 1fr; }
+      :global(.auditor-checks) { grid-template-columns: 1fr; }
+    }
+  </style>
+</BaseLayout>

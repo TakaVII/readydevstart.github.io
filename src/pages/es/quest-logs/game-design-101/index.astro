@@ -1,0 +1,103 @@
+---
+import BaseLayout from "../../../../layouts/BaseLayout.astro";
+import WikiLayout from "../../../../layouts/WikiLayout.astro";
+const base = import.meta.env.BASE_URL;
+---
+
+<BaseLayout title="Qué es el diseño de juegos: bucle principal, marco MDA y alcance" description="Aprende los fundamentos del diseño de juegos: el marco MDA, los pilares de diseño, el bucle principal de jugabilidad y estrategias prácticas para evitar que el alcance del proyecto crezca sin control en tu primer juego." activeNav="quest-logs" lang="es">
+  <WikiLayout title="Diseño de juegos 101: crear la experiencia" activeNav="quest-logs" activeSidebar="game-design-101" lang="es">
+    <div class="callout callout-info">
+      <strong>🎯 Paso 2 de 4:</strong> El diseño de juegos no es programar ni dibujar; es crear reglas, decisiones y metas que hacen que jugar sea divertido.
+    </div>
+
+    <h2>¿Qué es el diseño de juegos?</h2>
+    <p>
+      El diseño de juegos es la arquitectura del juego. Mientras un programador escribe código y un artista crea los recursos visuales, el diseñador de juegos crea los sistemas que hacen que esos elementos funcionen juntos. El diseño de juegos determina qué tan rápido se mueve un personaje, qué tan alto salta, qué obstáculos encuentra en el camino y cómo recompensa el juego el éxito.
+    </p>
+
+    <h2>El marco MDA</h2>
+    <p>
+      El marco MDA (Mechanics, Dynamics and Aesthetics: mecánicas, dinámicas y estética) ayuda a entender cómo funcionan los juegos desde el lado del desarrollador y desde el lado del jugador:
+    </p>
+    <ul>
+      <li><strong>Mecánicas:</strong> Las reglas base, los algoritmos y el código que define el desarrollador. Incluye la altura del salto del personaje, los valores de daño de las armas y los puntos de vida de los enemigos.</li>
+      <li><strong>Dinámicas:</strong> Cómo se comportan esas mecánicas cuando un jugador real empieza a interactuar con ellas. Por ejemplo, combinar mecánicas de salto alto con plataformas móviles crea una jugabilidad dinámica de parkour (saltos y acrobacias para avanzar).</li>
+      <li><strong>Estética:</strong> La respuesta emocional que siente el jugador mientras juega. Puede incluir descubrimiento, suspenso, dominio, competencia o misterio.</li>
+    </ul>
+    <p>
+      Los desarrolladores crean las <em>mecánicas</em>, que al jugar se combinan en <em>dinámicas</em> del sistema, que al final producen la <em>estética</em> emocional para el jugador.
+    </p>
+
+    <h2>Pilares centrales de diseño</h2>
+    <p>
+      Los pilares de diseño son tres o cuatro guías centrales que definen qué hace único a tu proyecto. Cada característica, arma, arte o pista de música que pienses agregar debe apoyar al menos uno de estos pilares.
+    </p>
+    <p>
+      Por ejemplo, si uno de tus pilares de diseño es <em>"Movimiento rápido y sin parar"</em>, agregar un menú lento de gestión de inventario rompe ese pilar. Los pilares de diseño te dan una brújula clara cuando no sabes si agregar una característica.
+    </p>
+
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>Juego de ejemplo</th>
+            <th>Pilar 1</th>
+            <th>Pilar 2</th>
+            <th>Pilar 3</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Celeste</strong></td>
+            <td>Controles precisos que responden bien</td>
+            <td>Historia emocional y empática</td>
+            <td>Dificultad desafiante pero justa</td>
+          </tr>
+          <tr>
+            <td><strong>Stardew Valley</strong></td>
+            <td>Rutina y ritmo diario relajante</td>
+            <td>Relaciones acogedoras con la comunidad</td>
+            <td>Libertad del jugador sin restricciones</td>
+          </tr>
+          <tr>
+            <td><strong>Hades</strong></td>
+            <td>Combate hack-and-slash (golpes y cortes sin parar) rapidísimo</td>
+            <td>Progresión de historia rica a través de la derrota</td>
+            <td>Variedad infinita de combinaciones de personaje (builds) y rejugabilidad</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>El bucle principal (core loop)</h2>
+    <p>
+      El bucle principal es el ciclo básico de acciones que los jugadores repiten durante todo el juego. Un bucle principal sólido hace que los jugadores vuelvan por más.
+    </p>
+    <p>Un bucle principal estándar sigue cuatro pasos básicos:</p>
+    <ol>
+      <li><strong>Acción:</strong> El jugador hace una acción principal, como saltar entre plataformas, disparar a enemigos o cosechar madera.</li>
+      <li><strong>Recompensa:</strong> El juego recompensa al instante al jugador con monedas de oro, puntos de experiencia o botín.</li>
+      <li><strong>Mejora:</strong> El jugador gasta las recompensas ganadas en mejor equipo, habilidades más fuertes o zonas nuevas del mapa.</li>
+      <li><strong>Desafío:</strong> El jugador usa sus poderes mejorados para enfrentar desafíos más duros, y el bucle principal empieza de nuevo.</li>
+    </ol>
+
+    <h2>El alcance del proyecto (scope) y cómo evitar que crezca sin control</h2>
+    <p>
+      El alcance es el tamaño total del proyecto: la cantidad de trabajo, recursos de arte, características y diseños de niveles que se necesitan para terminar un juego. El alcance crece sin control cuando sigues agregando características nuevas, como minijuegos, personajes jugables extra o mapas abiertos enormes, mientras construyes el juego. Eso hace que los proyectos tarden años más de lo planeado y lleva al agotamiento.
+    </p>
+    <p>Para gestionar el alcance y mantener tu juego alcanzable:</p>
+    <ul>
+      <li><strong>Crea un producto mínimo viable (MVP):</strong> Reduce tu idea a la versión jugable más pequeña posible, que pruebe si las mecánicas centrales son divertidas.</li>
+      <li><strong>Elimina características innecesarias:</strong> Si una característica secundaria toma tres semanas de programación pero agrega solo un poco de diversión, descártala.</li>
+      <li><strong>Reduce el alcance temprano:</strong> Cuando vayas atrasado en el cronograma, elimina secciones de niveles o armas extra hasta que quede solo el bucle principal esencial.</li>
+    </ul>
+
+    <div class="callout callout-warning">
+      <strong>⚠️ Regla de prototipado:</strong> Si tu primer concepto de juego es "universo infinito generado por procedimientos con economías de un MMO (juego multijugador masivo en línea)", frena de inmediato. Empieza con una mecánica 2D autocontenida que puedas pulir en dos fines de semana.
+    </div>
+
+    <div class="callout callout-tip">
+      <strong>Siguiente paso:</strong> ¿Listo para convertir el diseño teórico en una versión compilada y jugable del juego (build) que funciona? Sigue con <a href={`${base}es/quest-logs/your-first-game/`}>Tu primer juego: de la idea a la realidad →</a>
+    </div>
+  </WikiLayout>
+</BaseLayout>

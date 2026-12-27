@@ -1,0 +1,38 @@
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+const base = import.meta.env.BASE_URL;
+const description = "Herramientas y plantillas gratuitas para desarrolladores independientes (devs indie) de Ready Dev Start: auditor de tu página de Steam y de tu lista de deseos (wishlists), plantillas de paquete de prensa (press kit) y de documento de diseño de juego, y guías de herramientas.";
+---
+
+<BaseLayout title="Herramientas populares para desarrolladores independientes" description={description} activeNav="tools" lang="es">
+  <section class="hero">
+    <h1>Herramientas <span class="hero-accent">populares</span></h1>
+    <p>Herramientas y plantillas gratuitas de Indie Game Academy para crear, planificar y lanzar tu juego.</p>
+  </section>
+  <div class="main-area" style="flex-direction: column; padding: 2rem;">
+    <main class="content" style="max-width: 100%; padding: 0;">
+      <div class="card-grid">
+        <a href={`${base}es/tools/steam-auditor/`} class="card" style="text-decoration:none;">
+          <div class="card-icon">🔍</div>
+          <h3>Auditor de página y wishlists de Steam</h3>
+          <p>Mide qué tan completa y clara está tu página de Steam. No cuenta wishlists (cuánta gente guardó tu juego en su lista de deseos de Steam): te da un puntaje de la página, tu percentil en tu género, mejoras prioritarias y un panel de datos con filtros.</p>
+        </a>
+        <a href={`${base}es/blueprints/press-kit/`} class="card" style="text-decoration:none;">
+          <div class="card-icon">📰</div>
+          <h3>Plantilla de paquete de prensa (press kit)</h3>
+          <p>Todo lo que periodistas y creadores necesitan para cubrir tu juego, en una sola página.</p>
+        </a>
+        <a href={`${base}es/blueprints/game-design-doc/`} class="card" style="text-decoration:none;">
+          <div class="card-icon">📐</div>
+          <h3>Documento de diseño de juego</h3>
+          <p>La plantilla de documento de diseño de juego (GDD) que usan nuestros grupos de estudiantes para definir el alcance (el tamaño del proyecto) y publicar.</p>
+        </a>
+        <a href={`${base}es/equipment/`} class="card" style="text-decoration:none;">
+          <div class="card-icon">🧰</div>
+          <h3>Guías de herramientas</h3>
+          <p>Motores, arte, audio y gestión de proyectos, comparados por categoría.</p>
+        </a>
+      </div>
+    </main>
+  </div>
+</BaseLayout>

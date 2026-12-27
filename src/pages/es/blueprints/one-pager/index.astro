@@ -1,0 +1,60 @@
+---
+import BaseLayout from "../../../../layouts/BaseLayout.astro";
+import WikiLayout from "../../../../layouts/WikiLayout.astro";
+import FileDownload from "../../../../components/FileDownload.astro";
+const base = import.meta.env.BASE_URL;
+---
+
+<BaseLayout title="Plantilla gratuita de one-pager de diseño de juego [PDF]" description="Descarga gratis una plantilla de documento de diseño de una página (one-pager) para resumir la visión y las características principales de tu juego para tu equipo, inversionistas y publishers." activeNav="blueprints" lang="es">
+  <WikiLayout title="One-pager de diseño de juego" activeNav="blueprints" activeSidebar="one-pager" lang="es">
+    <div class="callout callout-info">
+      <strong>📄 Plantilla:</strong> Un resumen de una página (one-pager) de la visión y las características principales de tu juego, pensado para presentarlo a tu equipo, inversionistas y publishers (empresas que publican y financian juegos).
+    </div>
+
+    <h2>Descarga la plantilla</h2>
+    <p>Disponible en PDF y como documento editable en Google Docs.</p>
+    <FileDownload
+      name="Plantilla de one-pager (PDF)"
+      href="/assets/plantilla-one-pager-indie-game-academy.pdf"
+      type="PDF"
+      description="Descarga la plantilla de one-pager en PDF."
+    />
+    <FileDownload
+      name="Plantilla de one-pager (Google Docs)"
+      href="https://docs.google.com/document/d/13Jk9WoXCP98pRHeOj1cyJ-azfElUKp0Z/edit?usp=sharing&rtpof=true&sd=true"
+      type="Google Drive"
+      description="Abre una copia editable de la plantilla de one-pager en Google Docs."
+    />
+
+    <h2>¿Qué es un one-pager?</h2>
+    <p>
+      Un one-pager de diseño de juego es un documento de una página que resume los puntos clave
+      del diseño de un juego. Comunica la visión y las características principales del juego a tu
+      equipo, inversionistas y publishers: es un documento de diseño de juego (GDD) condensado y
+      pensado para leerse fácil.
+    </p>
+
+    <h2>Qué incluir</h2>
+    <ul>
+      <li><strong>Concepto del juego:</strong> Un resumen breve. Separa el género del juego (qué tipo de juego es) del público objetivo (para quién es: su edad en años y qué juega hoy) e incluye la plataforma.</li>
+      <li><strong>Mecánicas principales:</strong> Las mecánicas de gameplay que hacen que el juego sea único y divertido.</li>
+      <li><strong>Historia y ambientación:</strong> Un resumen de la narrativa y el mundo del juego, si aplica.</li>
+      <li><strong>Estilo de arte y elementos visuales:</strong> Descripción de la dirección visual, el tono y el ambiente.</li>
+      <li><strong>Características destacadas:</strong> Lo que sobresale, como multijugador, editor de niveles o soporte de mods.</li>
+      <li><strong>Plan de monetización:</strong> Cómo se va a monetizar el juego, si aplica.</li>
+    </ul>
+
+    <h2>Consejos</h2>
+    <ul>
+      <li>Escribe claro y breve, para que lo sigan tanto lectores técnicos como no técnicos.</li>
+      <li>Hazlo visualmente atractivo con capturas de pantalla, arte conceptual o diagramas.</li>
+      <li>Enfócate en lo que hace que tu juego se distinga de títulos parecidos.</li>
+      <li>Que sea una sola página. El límite te obliga a priorizar lo que más importa.</li>
+    </ul>
+
+    <div class="callout callout-tip">
+      <strong>💡 Consejo:</strong> Usa el one-pager como tu "elevator pitch en papel": tu resumen de 2 o 3 frases.
+      Si alguien entiende tu juego en menos de 2 minutos de lectura, lo lograste.
+    </div>
+  </WikiLayout>
+</BaseLayout>

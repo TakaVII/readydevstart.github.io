@@ -1,0 +1,196 @@
+---
+import BaseLayout from "../../../../layouts/BaseLayout.astro";
+import WikiLayout from "../../../../layouts/WikiLayout.astro";
+---
+
+<BaseLayout title="Cómo hacer un pitch deck de videojuego (estructura de 12 a 15 diapositivas)" description="Arma un pitch deck (presentación para publishers) que publishers e inversionistas sí lean: la estructura de 12 a 15 diapositivas, los tres pilares que evalúan y qué incluir en cada diapositiva." activeNav="blueprints" lang="es">
+  <WikiLayout title="Pitch deck (presentación para publishers): estructura y qué va en cada diapositiva" activeNav="blueprints" activeSidebar="pitch-deck" lang="es">
+    <div class="callout callout-info" id="pitch-deck-overview-callout">
+      <strong>📊 Marco del pitch deck:</strong> Una presentación visual de alto nivel (pitch deck), pensada para demostrar viabilidad comercial y conseguir una primera reunión, un anticipo de un publisher (una empresa que publica y financia juegos) o la revisión de tu prototipo. Límite estricto de 12 a 15 diapositivas, pensado para revisarse sin que estés presente.
+    </div>
+
+    <p>
+      Por ahora no hay una plantilla descargable de pitch deck en esta página. Esta guía te dice qué va en cada diapositiva para que armes la tuya.
+    </p>
+
+    <!-- Section 1: Philosophy & Purpose -->
+    <h2 id="pitch-deck-philosophy">1. Diseño y propósito del pitch deck</h2>
+    <p>
+      Un pitch deck es una presentación visual de alto nivel, pensada para demostrar viabilidad comercial y conseguir una primera reunión o la revisión de un prototipo jugable. Es distinto de un documento de diseño de juego (GDD), que funciona como manual exhaustivo de diseño y parte técnica para la producción.
+    </p>
+    <p>
+      Un pitch deck escrito tiene que comunicar sin que estés presente y con brevedad, con un <strong>límite firme de 12 a 15 páginas</strong>. Los scouts de publishers (las personas que buscan juegos para publicar) y los inversionistas de capital de riesgo dedican en promedio dos o tres minutos a revisar un deck que les llega sin pedirlo en la primera pasada; cada diapositiva debe mostrar material visual sólido, no texto especulativo.
+    </p>
+
+    <!-- Section 2: The Three Pillars -->
+    <h2 id="three-pillars">2. Marco de evaluación: los "tres pilares"</h2>
+    <p>
+      Publishers e inversionistas evalúan cada propuesta que reciben contra tres pilares fundamentales:
+    </p>
+    <ul>
+      <li>
+        <strong>Diversión (prueba de gameplay):</strong> Un core loop (bucle principal) mostrado en video de gameplay real o en una build greybox jugable (una versión jugable de prueba, todavía sin arte final). Quien lo ve debería entender por qué es divertido en sesenta segundos.
+      </li>
+      <li>
+        <strong>Viabilidad (prueba de ejecución):</strong> Un equipo con experiencia y títulos publicados relevantes, un presupuesto de producción realista y con margen, y una ruta de hitos alcanzable.
+      </li>
+      <li>
+        <strong>Rentabilidad (prueba de mercado):</strong> Un público alcanzable bien definido (TAM, el tamaño total del mercado, estimado de abajo hacia arriba: suma los jugadores alcanzables de tu género y multiplícalos por el precio), un posicionamiento defendible frente a títulos comparables y tracción de mercado temprana verificable (wishlists en Steam, es decir, cuántos jugadores agregaron el juego a su lista de deseos; interacción con la demo, métricas de comunidad).
+      </li>
+    </ul>
+
+    <div class="callout callout-tip" id="publisher-pitch-guide-tip">
+      <strong>💡 Perspectiva de un scout de publisher:</strong> Los scouts revisan cientos de propuestas al mes y buscan de inmediato claridad de gameplay y credibilidad del equipo. Para un desglose a fondo de los criterios de evaluación de los publishers, lee la <a href="https://respawn.outlookindia.com/gaming/gaming-guides/how-to-pitch-your-game-to-a-publisher-a-first-time-devs-guide" target="_blank" rel="noopener noreferrer">guía para presentar tu juego a un publisher por primera vez</a> (en inglés).
+    </div>
+
+    <!-- Section 3: Narrative Sequencing -->
+    <h2 id="narrative-sequencing">3. Orden narrativo de la estructura</h2>
+    <p>
+      La estructura del pitch deck sigue un orden narrativo deliberado y lógico, que refleja la revisión que hace el inversor antes de poner dinero (due diligence):
+    </p>
+    <ol>
+      <li>
+        <strong>Marco inmediato del concepto (diapositivas 1 a 2):</strong> Abre con la portada y el gancho del concepto para establecer en segundos el tono temático, el género, las plataformas objetivo y la frase resumen (logline) de alto concepto.
+      </li>
+      <li>
+        <strong>Prueba visual de enganche (diapositivas 3 a 4):</strong> Pasa directo a las mecánicas de gameplay y a la diapositiva de imagen objetivo (beauty corner: una imagen que muestra cómo se verá el juego terminado) para probar que el core loop ya funciona y se distingue visualmente.
+      </li>
+      <li>
+        <strong>Posicionamiento de mercado y demanda existente (diapositivas 5 a 7):</strong> Aterriza la visión creativa en la realidad comercial con títulos comparables (comps), análisis de mercado alcanzable de abajo hacia arriba y métricas de tracción existentes.
+      </li>
+      <li>
+        <strong>Planes de ejecución del negocio (diapositivas 8 a 10):</strong> Describe la estrategia de lanzamiento al mercado (go-to-market), la estructura de monetización y precios, y la ruta de hitos de producción con margen.
+      </li>
+      <li>
+        <strong>Capacidad y pedido financiero (diapositivas 11 a 12):</strong> Presenta un presupuesto detallado por partidas, las credenciales del equipo con títulos ya publicados y un llamado a la acción explícito.
+      </li>
+    </ol>
+
+    <!-- Section 4: Slide-by-Slide Breakdown -->
+    <h2 id="slide-breakdown">4. La estructura del pitch deck en 12 diapositivas</h2>
+    <p>
+      Usa esta estructura diapositiva por diapositiva para armar un deck que elimine la ambigüedad y responda desde el inicio las preguntas clave de un publisher:
+    </p>
+
+    <div class="table-wrapper" id="pitch-deck-table">
+      <table>
+        <thead>
+          <tr>
+            <th>Diapositiva n.º</th>
+            <th>Título de la diapositiva</th>
+            <th>Contenido principal y elementos esenciales</th>
+            <th>Error principal a evitar</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>1</strong></td>
+            <td><strong>Portada</strong></td>
+            <td>Título del juego, logo del estudio, plataformas objetivo, frase resumen de alto concepto y datos de contacto del fundador.</td>
+            <td>Ambigüedad sobre el estado legal de la empresa, la categoría del estudio o qué tan rápido respondes al contacto.</td>
+          </tr>
+          <tr>
+            <td><strong>2</strong></td>
+            <td><strong>Gancho del concepto</strong></td>
+            <td>Resumen de alto concepto, género principal y el impulso emocional central del jugador objetivo.</td>
+            <td>Abrir con lore denso, trasfondo de varios párrafos o historias del mundo de personajes ficticios.</td>
+          </tr>
+          <tr>
+            <td><strong>3</strong></td>
+            <td><strong>Gameplay y mecánicas</strong></td>
+            <td>Desglose visual del core loop en ciclos de segundo a segundo y por sesión; GIF animados o enlaces directos a video.</td>
+            <td>Descripciones cargadas de texto, sin prueba concreta de gameplay ni diagramas visuales del bucle.</td>
+          </tr>
+          <tr>
+            <td><strong>4</strong></td>
+            <td><strong>Imagen objetivo (beauty corner)</strong></td>
+            <td>Imagen objetivo hecha en el motor, que muestra cómo se verá el juego terminado y comunica la fidelidad buscada, la dirección de iluminación y la calidad estética final.</td>
+            <td>Presentar material greybox temprano sin texturas o arte conceptual de moodboard como si fuera arte final hecho en el motor.</td>
+          </tr>
+          <tr>
+            <td><strong>5</strong></td>
+            <td><strong>Títulos comparables (comps)</strong></td>
+            <td>Tres comparables equilibrados: un éxito comercial grande, un par de nivel medio y uno conservador de rendimiento bajo.</td>
+            <td>Comparar un proyecto debut indie solo con megaéxitos AAA (por ejemplo, Elden Ring o Zelda).</td>
+          </tr>
+          <tr>
+            <td><strong>6</strong></td>
+            <td><strong>Mercado y público objetivo</strong></td>
+            <td>Tamaño total del mercado (TAM), estimado de abajo hacia arriba sumando los jugadores alcanzables y multiplicando por el precio, datos demográficos del jugador y tendencias de demanda del género.</td>
+            <td>Citar estadísticas macro genéricas de arriba hacia abajo (por ejemplo, "El mercado global de videojuegos es de US$180 mil millones").</td>
+          </tr>
+          <tr>
+            <td><strong>7</strong></td>
+            <td><strong>Datos de tracción</strong></td>
+            <td>Wishlists en Steam, métricas del Next Fest, tasas de retención en pruebas de juego externas y alcance social de la comunidad.</td>
+            <td>Omitir los datos por completo; incluso un deck previo al lanzamiento debería mostrar horas de pruebas de juego, puntajes de comentarios o tasas de conversión.</td>
+          </tr>
+          <tr>
+            <td><strong>8</strong></td>
+            <td><strong>Estrategia de lanzamiento al mercado</strong></td>
+            <td>Ruta de marketing, plan de contacto con creadores de contenido y streamers, momento de la demo y comunidades objetivo.</td>
+            <td>Suponer que el descubrimiento viral orgánico va a pasar solo, sin un motor de promoción intencional.</td>
+          </tr>
+          <tr>
+            <td><strong>9</strong></td>
+            <td><strong>Monetización y modelo de negocio</strong></td>
+            <td>Precio de venta (US$19,99 / US$24,99), expansiones DLC planeadas y reparto de ingresos por plataforma.</td>
+            <td>Afirmar ingresos promedio por jugador (ARPU) o valor de cada jugador a lo largo del tiempo (LTV) por microtransacciones demasiado optimistas y sin referencia, para títulos premium de PC.</td>
+          </tr>
+          <tr>
+            <td><strong>10</strong></td>
+            <td><strong>Ruta de producción</strong></td>
+            <td>Hitos con nombre: Prototipo &rarr; Vertical Slice (porción pequeña con calidad final) &rarr; Alfa &rarr; Beta &rarr; Certificación en consolas &rarr; Lanzamiento.</td>
+            <td>Presentar calendarios agresivos y sin margen, sin colchón para la certificación en consolas ni para QA (pruebas para encontrar errores).</td>
+          </tr>
+          <tr>
+            <td><strong>11</strong></td>
+            <td><strong>Pedido de presupuesto y asignación</strong></td>
+            <td>Pedido de financiamiento detallado por partidas: personal principal, trabajo externo subcontratado, QA y localización, marketing y contingencias.</td>
+            <td>No contar la comisión de la tienda (30%), el IVA o impuestos regionales sobre ventas, ni las variaciones de moneda.</td>
+          </tr>
+          <tr>
+            <td><strong>12</strong></td>
+            <td><strong>Equipo y llamado a la acción</strong></td>
+            <td>Credenciales de desarrolladores con títulos publicados, líderes de disciplina relevantes, monto exacto que pides y llamado a la acción con el siguiente paso explícito.</td>
+            <td>Dar más peso a títulos académicos ajenos a los videojuegos que a títulos publicados demostrables o experiencia verificable en desarrollo de juegos.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout callout-tip" id="investor-pitfalls-tip">
+      <strong>💡 Pulido del deck para inversionistas:</strong> Inversionistas y publishers buscan comparables de abajo hacia arriba y márgenes contra riesgos operativos. Descubre errores comunes de revisión en la <a href="https://www.runwayteam.co/post/gaming-pitch-deck" target="_blank" rel="noopener noreferrer">guía de Runway sobre lo que buscan los inversionistas en videojuegos</a> (en inglés).
+    </div>
+
+    <!-- Section 5: Outreach Strategy -->
+    <h2 id="outreach-strategy">5. Estrategia de contacto con publishers y cómo presentarlo sin contacto previo</h2>
+    <p>
+      El contacto con publishers debe ser breve, directo y personalizado. Los scouts reciben decenas de propuestas sin contacto previo al día y descartan de inmediato los correos genéricos enviados en masa.
+    </p>
+
+    <h3 id="cold-email-blueprint">La estructura del correo sin contacto previo en cuatro párrafos</h3>
+    <p>
+      Un correo de propuesta sin contacto previo que funciona tiene cuatro párrafos ajustados:
+    </p>
+    <ol>
+      <li>
+        <strong>Párrafo 1: El gancho:</strong> Una frase resumen de alto concepto que diga con claridad título, género y plataformas objetivo.
+      </li>
+      <li>
+        <strong>Párrafo 2: Los comparables y el posicionamiento:</strong> Una frase de comparación de mercado que ubique el juego frente a títulos de referencia conocidos y exitosos (por ejemplo, <em>"Combina la profundidad sistémica de FTL con la construcción de mazos concreta y tangible de Slay the Spire"</em>).
+      </li>
+      <li>
+        <strong>Párrafo 3: La prueba:</strong> Enlace directo a un video de gameplay no listado de 60 a 90 segundos (YouTube o Vimeo), junto con un enlace a una build jugable ejecutable o una clave de prueba de juego en Steam.
+      </li>
+      <li>
+        <strong>Párrafo 4: El pedido y el enlace al deck:</strong> Enlace directo al PDF del pitch deck de 12 páginas (alojado en Google Drive, Notion o DocSend), con una frase breve sobre el monto que pides y una invitación a agendar una llamada introductoria.
+      </li>
+    </ol>
+
+    <h3 id="scout-etiquette">Personalización para el scout y ajuste al catálogo</h3>
+    <p>
+      Presenta siempre tu pitch a los gerentes de scouting y líderes de portafolio por su nombre. Menciona juegos específicos de su catálogo publicado que encajen con el género de tu juego o su filosofía de diseño sistémico, y explica brevemente por qué tu proyecto complementa su línea actual. Los pitch dirigidos a diez publishers bien alineados superan de forma constante a los correos genéricos enviados en masa a cien contactos sin discriminar.
+    </p>
+  </WikiLayout>
+</BaseLayout>

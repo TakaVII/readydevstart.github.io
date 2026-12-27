@@ -19,6 +19,26 @@ export interface TranslatedPair {
 
 export const translatedPairs: TranslatedPair[] = [
   { en: "/", es: "/es/" },
+  { en: "/about/", es: "/es/about/" },
+  { en: "/quest-logs/", es: "/es/quest-logs/" },
+  { en: "/quest-logs/getting-started/", es: "/es/quest-logs/getting-started/" },
+  { en: "/quest-logs/game-design-101/", es: "/es/quest-logs/game-design-101/" },
+  { en: "/quest-logs/your-first-game/", es: "/es/quest-logs/your-first-game/" },
+  { en: "/quest-logs/publishing-guide/", es: "/es/quest-logs/publishing-guide/" },
+  { en: "/blueprints/", es: "/es/blueprints/" },
+  { en: "/blueprints/game-design-doc/", es: "/es/blueprints/game-design-doc/" },
+  { en: "/blueprints/one-pager/", es: "/es/blueprints/one-pager/" },
+  { en: "/blueprints/pitch-deck/", es: "/es/blueprints/pitch-deck/" },
+  { en: "/blueprints/press-kit/", es: "/es/blueprints/press-kit/" },
+  { en: "/blueprints/studio-template/", es: "/es/blueprints/studio-template/" },
+  { en: "/equipment/", es: "/es/equipment/" },
+  { en: "/equipment/game-engines/", es: "/es/equipment/game-engines/" },
+  { en: "/equipment/art-tools/", es: "/es/equipment/art-tools/" },
+  { en: "/equipment/audio-tools/", es: "/es/equipment/audio-tools/" },
+  { en: "/equipment/project-management/", es: "/es/equipment/project-management/" },
+  { en: "/equipment/project-management/planning/", es: "/es/equipment/project-management/planning/" },
+  { en: "/tools/", es: "/es/tools/" },
+  { en: "/tools/steam-auditor/", es: "/es/tools/steam-auditor/" },
 ];
 
 export function localeFromPath(pathname: string): Locale {

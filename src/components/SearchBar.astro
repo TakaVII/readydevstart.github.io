@@ -103,6 +103,12 @@ const items = (es ? searchItemsEs : searchItems).map(item => ({
 
       if (!modal || !trigger || !input) return;
 
+      // The modal lives inside the sticky header, whose backdrop-filter makes
+      // it the containing block for fixed descendants: inset:0 then means the
+      // header box, not the viewport, and the dialog can open out of view.
+      // Moving it to <body> restores viewport positioning from anywhere.
+      document.body.appendChild(modal);
+
       // Update KBD key depending on OS
       const kbdCmd = document.querySelector('.kbd-cmd');
       if (kbdCmd && !navigator.platform.toUpperCase().indexOf('MAC') >= 0) {

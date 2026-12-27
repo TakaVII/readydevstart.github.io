@@ -1,0 +1,52 @@
+---
+import BaseLayout from "../../../../layouts/BaseLayout.astro";
+import WikiLayout from "../../../../layouts/WikiLayout.astro";
+---
+
+<BaseLayout title="Herramientas de arte para videojuegos: pixel art, 2D y 3D" description="Las herramientas de arte que usan los desarrolladores indie para pixel art, animación de sprites, ilustración 2D y modelado 3D, con para qué sirve cada una y cuánto cuesta." activeNav="equipment" lang="es">
+  <WikiLayout title="Herramientas de arte y diseño" activeNav="equipment" activeSidebar="art-tools" lang="es">
+    <p>
+      Del pixel art al modelado 3D, estas son las herramientas que usan los devs indie
+      para dar vida a sus mundos visuales.
+    </p>
+
+    <div class="callout callout-tip">
+      Resumen corto por ahora; ampliaremos esta sección pronto.
+    </div>
+
+    <h2>2D / Pixel art</h2>
+    <table>
+      <thead>
+        <tr><th>Herramienta</th><th>Ideal para</th><th>Costo</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>Aseprite</strong></td><td>Pixel art, animación de sprites (imágenes 2D de personajes y objetos)</td><td>US$19,99 (o gratis si lo compilas tú: construirlo desde el código fuente es legal, pero es un paso técnico)</td></tr>
+        <tr><td><strong>Krita</strong></td><td>Pintura digital, concept art</td><td>Gratis y de código abierto</td></tr>
+        <tr><td><strong>GIMP</strong></td><td>Edición de imágenes en general</td><td>Gratis y de código abierto</td></tr>
+        <tr><td><strong>Pixelorama</strong></td><td>Pixel art (hecho en Godot)</td><td>Gratis y de código abierto</td></tr>
+      </tbody>
+    </table>
+
+    <h2>Modelado y animación 3D</h2>
+    <table>
+      <thead>
+        <tr><th>Herramienta</th><th>Ideal para</th><th>Costo</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>Blender</strong></td><td>Flujo 3D completo: modelado, rigging (ponerle al modelo el esqueleto que permite moverlo), animación, renderizado</td><td>Gratis y de código abierto</td></tr>
+        <tr><td><strong>Blockbench</strong></td><td>Modelos 3D voxel (hechos con cubitos 3D) y low-poly (con pocos polígonos, de formas simples)</td><td>Gratis</td></tr>
+        <tr><td><strong>MagicaVoxel</strong></td><td>Arte voxel y renderizado</td><td>Gratis</td></tr>
+      </tbody>
+    </table>
+
+    <h2>Diseño de interfaz y vectorial</h2>
+    <ul>
+      <li><strong>Figma</strong>: diseño UI/UX (interfaz y experiencia de uso) colaborativo (plan gratis).</li>
+      <li><strong>Inkscape</strong>: editor de gráficos vectoriales de código abierto.</li>
+    </ul>
+
+    <div class="callout callout-info">
+      <strong>🎨 Nota:</strong> No necesitas software caro. Blender + Aseprite + Krita cubren el 95% de las necesidades de arte indie por menos de US$20. Y si trabajas solo con presupuesto cero, la ruta gratuita de esta página es Pixelorama o Krita para 2D, Blender para 3D y Figma en su plan gratis o Inkscape para interfaz y vectorial.
+    </div>
+  </WikiLayout>
+</BaseLayout>
