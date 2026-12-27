@@ -60,8 +60,8 @@ const metricRows = [
    frames the drawn content with a small margin. */
 const viewBoxes: Record<Props["kind"], string> = {
   jump: "40 55 1120 505",
-  "first-level": "20 255 1160 405",
-  teaching: "20 40 1160 545",
+  "first-level": "20 290 1160 315",
+  teaching: "20 85 1160 350",
   scope: "20 40 1180 585",
   metrics: "20 30 1160 615",
   publishing: "20 180 1160 300",
@@ -88,51 +88,51 @@ const viewBoxes: Record<Props["kind"], string> = {
   )}
   {kind === "first-level" && (
     <g font-family="Arial, sans-serif" font-size="32" fill="#ffffff">
-      <rect x="60" y="500" width="220" height="60" fill="#6db3e8" />
-      <rect x="280" y="440" width="110" height="120" fill="#6db3e8" />
-      <rect x="390" y="380" width="110" height="180" fill="#6db3e8" />
-      <rect x="610" y="500" width="190" height="60" fill="#6db3e8" />
-      <path d="M 650 500 l 25 -55 l 25 55 l 25 -55 l 25 55" fill="none" stroke="#ef5b7f" stroke-width="10" />
-      <rect x="830" y="440" width="150" height="120" fill="#6db3e8" />
-      <rect x="895" y="350" width="12" height="90" fill="#ffffff" />
-      <path d="M 907 350 l 70 24 l -70 24" fill="#7ee0b8" />
-      <rect x="1030" y="500" width="120" height="60" fill="#6db3e8" />
-      <rect x="1070" y="390" width="55" height="110" fill="#f7d038" />
-      <rect x="120" y="440" width="44" height="44" fill="#ffffff" />
-      <text x="60" y="610">{t.start}</text>
-      <text x="270" y="330">{t.steps}</text>
-      <text x="500" y="610">{t.gap}</text>
-      <text x="610" y="400" fill="#ef5b7f">{t.hazard}</text>
-      <text x="790" y="310" fill="#7ee0b8">{t.checkpoint}</text>
-      <text x="1040" y="610" fill="#f7d038">{t.goal}</text>
+      <rect x="60" y="485" width="220" height="55" fill="#6db3e8" />
+      <rect x="280" y="430" width="110" height="110" fill="#6db3e8" />
+      <rect x="390" y="375" width="110" height="165" fill="#6db3e8" />
+      <rect x="610" y="485" width="190" height="55" fill="#6db3e8" />
+      <path d="M 650 485 l 25 -50 l 25 50 l 25 -50 l 25 50" fill="none" stroke="#ef5b7f" stroke-width="10" />
+      <rect x="830" y="430" width="150" height="110" fill="#6db3e8" />
+      <rect x="895" y="350" width="12" height="80" fill="#ffffff" />
+      <path d="M 907 350 l 70 22 l -70 22" fill="#7ee0b8" />
+      <rect x="1030" y="485" width="120" height="55" fill="#6db3e8" />
+      <rect x="1070" y="390" width="55" height="95" fill="#f7d038" />
+      <rect x="120" y="441" width="44" height="44" fill="#ffffff" />
+      <text x="60" y="585">{t.start}</text>
+      <text x="270" y="350">{t.steps}</text>
+      <text x="500" y="585">{t.gap}</text>
+      <text x="610" y="410" fill="#ef5b7f">{t.hazard}</text>
+      <text x="790" y="325" fill="#7ee0b8">{t.checkpoint}</text>
+      <text x="1040" y="585" fill="#f7d038">{t.goal}</text>
     </g>
   )}
   {kind === "teaching" && (
     <g font-family="Arial, sans-serif">
       {[0, 1, 2, 3].map((i) => (
         <g>
-          <rect x={55 + i * 285} y="150" width="255" height="330" rx="16" fill="#23234d" stroke="#45457a" stroke-width="3" />
-          <rect x={85 + i * 285} y="420" width="195" height="34" fill="#6db3e8" />
+          <rect x={55 + i * 285} y="105" width="255" height="310" rx="16" fill="#23234d" stroke="#45457a" stroke-width="3" />
+          <rect x={85 + i * 285} y="370" width="195" height="34" fill="#6db3e8" />
         </g>
       ))}
-      <rect x="130" y="340" width="110" height="26" fill="#f7d038" />
-      <rect x="415" y="340" width="110" height="26" fill="#f7d038" />
-      <path d="M 400 454 l 22 -42 l 22 42 l 22 -42 l 22 42 l 22 -42 l 22 42" fill="none" stroke="#ef5b7f" stroke-width="8" />
-      <rect x="680" y="300" width="95" height="24" fill="#f7d038" />
-      <rect x="800" y="380" width="95" height="24" fill="#f7d038" />
-      <path d="M 955 454 l 22 -42 l 22 42 l 22 -42 l 22 42 l 22 -42 l 22 42" fill="none" stroke="#ef5b7f" stroke-width="8" />
-      <rect x="985" y="330" width="120" height="26" fill="#f7d038" />
+      <rect x="130" y="285" width="110" height="26" fill="#f7d038" />
+      <rect x="415" y="285" width="110" height="26" fill="#f7d038" />
+      <path d="M 400 370 l 22 -42 l 22 42 l 22 -42 l 22 42 l 22 -42 l 22 42" fill="none" stroke="#ef5b7f" stroke-width="8" />
+      <rect x="680" y="255" width="95" height="24" fill="#f7d038" />
+      <rect x="800" y="315" width="95" height="24" fill="#f7d038" />
+      <path d="M 955 370 l 22 -42 l 22 42 l 22 -42 l 22 42 l 22 -42 l 22 42" fill="none" stroke="#ef5b7f" stroke-width="8" />
+      <rect x="985" y="285" width="120" height="26" fill="#f7d038" />
       <g font-size="36" font-weight="bold" fill="#ffffff">
-        <text x="70" y="100">{t.intro}</text>
-        <text x="355" y="100">{t.develop}</text>
-        <text x="640" y="100">{t.twist}</text>
-        <text x="925" y="100">{t.close}</text>
+        <text x="70" y="158">{t.intro}</text>
+        <text x="355" y="158">{t.develop}</text>
+        <text x="640" y="158">{t.twist}</text>
+        <text x="925" y="158">{t.close}</text>
       </g>
       <g font-size="30" fill="#c9c9e8">
-        <text x="70" y="545">{t.introSub}</text>
-        <text x="355" y="545">{t.developSub}</text>
-        <text x="640" y="545">{t.twistSub}</text>
-        <text x="925" y="545">{t.closeSub}</text>
+        <text x="70" y="198">{t.introSub}</text>
+        <text x="355" y="198">{t.developSub}</text>
+        <text x="640" y="198">{t.twistSub}</text>
+        <text x="925" y="198">{t.closeSub}</text>
       </g>
     </g>
   )}
