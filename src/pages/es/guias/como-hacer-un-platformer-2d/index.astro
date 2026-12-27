@@ -1,0 +1,406 @@
+---
+import BaseLayout from "../../../../layouts/BaseLayout.astro";
+import WikiLayout from "../../../../layouts/WikiLayout.astro";
+import FaqSection from "../../../../components/FaqSection.astro";
+import FileDownload from "../../../../components/FileDownload.astro";
+const base = import.meta.env.BASE_URL;
+const description = "Decide el tipo y el alcance, elige motor, logra que el salto se sienta bien, diseña niveles que enseñan sin texto, prueba con jugadores y revisa las cifras de Steam.";
+const summary = "Empieza con un juego corto: un personaje, un movimiento especial, pocos niveles. Hazlo para aprender, sin esperar dinero.";
+const faqItems = [
+  {
+    "q": "¿Cuánto tardas en hacer un juego de plataformas 2D?",
+    "a": "Prototipo: 20 a 60 horas. Juego corto completo, una persona: 300 a 700 horas. Comercial: 12 a 24 meses a tiempo parcial."
+  },
+  {
+    "q": "¿Cuánto cuesta hacer un juego de plataformas 2D?",
+    "a": "Poco dinero con herramientas gratuitas, más US$100 de Steam Direct. Las horas cuestan más: 500 a US$15 por hora = US$7.500."
+  },
+  {
+    "q": "¿Vale la pena hacer un platformer 2D para Steam?",
+    "a": "Hazlo pequeño para aprender y portafolio. No esperes dinero: mediana de pocos cientos de dólares brutos en toda la vida del juego; unos 2 de cada 1.000 de 2025 alcanzaron 1.000 reseñas (How To Market A Game, 27 de enero de 2026)."
+  },
+  {
+    "q": "¿Qué es el coyote time?",
+    "a": "Tras dejar el borde, un margen breve donde el salto todavía funciona. Empieza con 0,10 segundos (6 fotogramas); en el motor, 0.10."
+  },
+  {
+    "q": "¿Qué tamaño de lista de deseos necesito antes del lanzamiento?",
+    "a": "Valve no publica un número obligatorio. Primera semana: 0,10 a 0,20 × personas en la lista al lanzar; 100 personas, 10 a 20 copias."
+  },
+  {
+    "q": "¿Mi primer juego de plataformas debería ser un metroidvania?",
+    "a": "Solo si aceptas construir durante mucho tiempo: unos 11 de cada 1.000 alcanzaron 1.000 reseñas en 2025 (How To Market A Game, 27 de enero de 2026). Un lineal corto enseña lo mismo con menos riesgo."
+  }
+];
+---
+
+<BaseLayout title="Cómo hacer un platformer 2D: del diseño a publicarlo" description={description} activeNav="guides" lang="es" author="Ulises Rubino" datePublished="2026-12-27" dateModified="2026-12-27" verifiedDate="2026-12-27" image="/assets/platformer-guide-og.png" imageAlt="Ilustración de la guía para hacer un juego de plataformas 2D (platformer), del diseño a publicarlo">
+  <WikiLayout title="Cómo hacer un juego de plataformas 2D (platformer)" activeNav="guides" activeSidebar="2d-platformer-guide" summary={summary} lang="es">
+    <nav aria-label="Contenido" class="card" style="margin-bottom: 1.5rem;">
+      <h2 style="margin-top: 0;">Contenido</h2>
+      <ol>
+        <li><a href="#empieza-segun-tu-situacion">Empieza según tu situación</a></li>
+        <li><a href="#1-primero-decide-que-tipo-de-juego-de-plataformas-2d-hacer-y-cuanto-tiempo-necesitas-para-hacerlo">1. Primero decide qué tipo de juego de plataformas 2D hacer, y cuánto tiempo necesitas para hacerlo</a></li>
+        <li><a href="#2-elige-un-motor-segun-tu-situacion">2. Elige un motor según tu situación</a></li>
+        <li><a href="#3-tu-idea-en-una-frase-que-hace-tu-personaje-de-forma-diferente">3. Tu idea en una frase: qué hace tu personaje de forma diferente</a></li>
+        <li><a href="#4-haz-que-moverse-y-saltar-funcione-bien">4. Haz que moverse y saltar funcione bien</a></li>
+        <li><a href="#5-construye-tu-primer-nivel-jugable-paso-a-paso">5. Construye tu primer nivel jugable, paso a paso</a></li>
+        <li><a href="#6-disena-niveles-que-ensenan-sin-texto">6. Diseña niveles que enseñan sin texto</a></li>
+        <li><a href="#7-tamano-del-proyecto-tiempo-y-costo-segun-tus-horas">7. Tamaño del proyecto, tiempo y costo según tus horas</a></li>
+        <li><a href="#8-pruebas-con-jugadores-accesibilidad-y-errores-comunes">8. Pruebas con jugadores, accesibilidad y errores comunes</a></li>
+        <li><a href="#9-vale-la-pena-hacer-un-platformer-2d-para-steam">9. ¿Vale la pena hacer un platformer 2D para Steam?</a></li>
+        <li><a href="#10-publicar-por-etapas-enlace-itch-io-demo-y-steam">10. Publicar por etapas: enlace, itch.io, demo y Steam</a></li>
+        <li><a href="#faq">Preguntas frecuentes</a></li>
+        <li><a href="#glosario">Glosario</a></li>
+        <li><a href="#fuentes">Fuentes</a></li>
+      </ol>
+    </nav>
+    <FileDownload name="Lista de verificación del juego de plataformas 2D" href={`${base}downloads/checklist-platformer-2d-es.html`} type="HTML" description="Lista imprimible por fases, de la primera decisión y el motor al prototipo, los niveles, las pruebas con jugadores y la publicación." lang="es" />
+    <p>Dinero: la <strong>mediana</strong> (el juego del medio por dinero ganado) ganó US$177 a US$230 en toda la vida del juego, no por mes, dinero bruto (antes de Steam, impuestos, reembolsos y descuentos); dos fuentes cuentan grupos distintos (capítulo 9; diciembre de 2026). <strong>Portafolio</strong>: trabajo terminado que muestras.</p>
+    <p><strong>Si tienes 13 a 17 años, ¿puedes publicar?</strong> itch.io, sí: cuenta desde los 13 años; publicar pide el consentimiento (permiso) de tu madre, tu padre o tu tutor. GDevelop y gd.games: sus términos no dicen si una persona de 13 a 17 años puede publicar. Su privacidad solo habla de menores de 13 años: necesitan permiso y supervisión de un adulto responsable de la cuenta. Si la regla no es clara, no supongas que tienes permiso. Puedes hacer y probar (jugar para revisar) tu juego. Antes de crear la cuenta o publicar ahí, un adulto debe leer contigo los <a href="https://gdevelop.io/page/terms-and-conditions">términos</a> y la <a href="https://gdevelop.io/page/privacy-policy">privacidad</a> y decidir contigo. Si ese adulto no los lee, detente: no publiques todavía en gd.games. Vender y recibir el dinero normalmente necesita a un adulto. Si tienes menos de 18, omite los capítulos 9 y 10: son solo para vender.</p>
+    <h2 id="empieza-segun-tu-situacion">Empieza según tu situación</h2>
+    <p><strong>Ruta base para tu primer juego gratis:</strong> capítulos 1 a 5, en orden. Capítulos 6 a 8: niveles, tiempo y pruebas; 9 y 10, solo si venderás en Steam.</p>
+    <ul>
+      <li><strong>Solamente tengo celular.</strong> GDevelop en el navegador, gratis y completo: botones táctiles y enlace publicado (capítulo 5, paso 8). Godot necesita computadora.</li>
+      <li><strong>Tengo computadora y quiero programar.</strong> Godot, editor en español (capítulo 2). Tutorial (inglés): <a href="https://indiegameacademy.com/how-to-make-a-smooth-movement-system-for-a-2d-platformer-in-godot/">movimiento suave en Godot</a>.</li>
+      <li><strong>No programo.</strong> GDevelop: reglas visuales; en el capítulo 4 omite el código de Godot. El <strong>coyote time</strong> (saltar un poco después de dejar el borde) y el <strong>jump buffering</strong> (presionar un poco antes de caer) funcionan en ambos motores.</li>
+      <li><strong>Pocas horas por semana.</strong> Misma ruta; capítulo 7 antes de construir.</li>
+      <li><strong>Quiero portafolio o empleo.</strong> Un juego corto y terminado vale más que uno grande sin terminar; añade el capítulo 7. Unity solo si los empleos piden Unity y C# (lenguaje de programación); si no, Godot si programas y GDevelop si no.</li>
+      <li><strong>¿Puedo venderlo en Steam?</strong> <a href="#9-vale-la-pena-hacer-un-platformer-2d-para-steam">Capítulo 9</a>: <strong>etiqueta</strong>, palabra clave de Steam; <strong>reseña</strong>, opinión escrita de un jugador.</li>
+    </ul>
+    <h3 id="tres-metas">Tres metas</h3>
+    <ul>
+      <li><strong>Aprender:</strong> un personaje, 3 a 5 niveles cortos, arte básico; semanas a pocos meses.</li>
+      <li><strong>Publicar tu primer juego:</strong> corto y completo, menús, sonido, final; varios meses, 5 a 10 horas por semana.</li>
+      <li><strong>Ganar dinero en Steam:</strong> página cuidada, idea que detiene a desconocidos (gancho), gente esperando tu juego (seguidores o lista de deseos): 12 a 24 meses a tiempo parcial (10 a 20 horas por semana) o 6 a 12 a tiempo completo, arte hecho por ti (capítulo 7; diciembre de 2026).</li>
+    </ul>
+    <h2 id="1-primero-decide-que-tipo-de-juego-de-plataformas-2d-hacer-y-cuanto-tiempo-necesitas-para-hacerlo">1. Primero decide qué tipo de juego de plataformas 2D hacer, y cuánto tiempo necesitas para hacerlo</h2>
+    <p>Un juego corto y terminado enseña más que uno grande abandonado. Corres y saltas entre plataformas, visto de lado.</p>
+    <ul>
+      <li><strong>Niveles lineales:</strong> niveles separados, enemigos simples, una meta por nivel, de 30 minutos a 2 horas. No hagas muchos niveles antes de que el salto funcione.</li>
+      <li><strong>De precisión:</strong> saltos difíciles, reintentos inmediatos, puntos de control (checkpoint) cercanos, de 1 a 4 horas y muchas muertes.</li>
+      <li><strong>Metroidvania:</strong> mundo conectado, habilidades nuevas, volver a zonas ya visitadas, 6 horas o más. No empieces por aquí: solo el mundo puede ocupar un año.</li>
+      <li><strong>De rompecabezas (puzzle platformer):</strong> una regla clara y niveles alrededor de esa regla, de 1 a 3 horas.</li>
+      <li><strong>De acción y disparos en movimiento:</strong> combate, enemigos finales (jefes), salud (puntos de vida), de 2 a 5 horas. No construyas el combate antes que el movimiento.</li>
+      <li><strong>Exploración tranquila:</strong> lugares por descubrir e historia, de 1 a 3 horas.</li>
+    </ul>
+    <p>En Steam, el metroidvania tiene el mejor precio mediano y poca probabilidad de un gran resultado; el de rompecabezas es barato y de los más débiles en ventas (diciembre de 2026).</p>
+    <p><strong>Terminado y revisado (pulido)</strong>: arte y sonido finales, menús funcionales, probado y sin errores que cierren el juego. Con 2 o 3 horas por semana, haz un nivel así, más menús. Con 5, un lineal de 5 niveles así ya es grande.</p>
+    <h3 id="cinco-juegos-que-ensenan-lo-basico">Cinco juegos que enseñan lo básico</h3>
+    <ul>
+      <li>Super Mario Bros. (1985): enseña jugando: mostrar, practicar, poner a prueba.</li>
+      <li>Sonic the Hedgehog (1991): niveles hechos para su velocidad.</li>
+      <li>Super Metroid (1994): habilidades que reabren caminos.</li>
+      <li>Hollow Knight (2017): metroidvania enorme, grupo pequeño.</li>
+      <li>Celeste (2018): perdona errores pequeños de tiempo: coyote time, jump buffering, puntos de control cercanos.</li>
+    </ul>
+    <h3 id="regla-para-tu-primer-proyecto">Regla para tu primer proyecto</h3>
+    <p>Corto y terminado, fuerte en una sola cosa: 40 minutos con un salto bueno dan jugadores y portafolio; 15 horas probablemente quedan sin terminar. Level Devil y Only Way is Down: una idea simple cada uno (diciembre de 2026).</p>
+    <h2 id="2-elige-un-motor-segun-tu-situacion">2. Elige un motor según tu situación</h2>
+    <p><a href={`${base}es/equipment/game-engines/`}>Guía de motores</a>.</p>
+    <p>Un <strong>motor</strong> es el programa donde haces el juego: editor, física (gravedad y colisiones), sonido, exportación (archivo digital o página que funciona sin el editor).</p>
+    <p>¿Computadora o celular? Godot, Unity y GameMaker necesitan computadora; solo con celular, GDevelop en el navegador. En pantalla pequeña guarda seguido, amplía separando dos dedos y mantén todo simple.</p>
+    <ul>
+      <li><strong>Godot:</strong> aprender o portafolio; gratis, ligero, bueno para 2D. Código GDScript, el más fácil; editor en español.</li>
+      <li><strong>GDevelop:</strong> sin código, eventos visuales («cuando ocurra esto, haz esto otro»); único camino completo solo con celular aquí.</li>
+      <li><strong>Otros, solo con motivo:</strong> Unity (empleo que lo pida o ya sabes C#), GameMaker (2D rápido; algunas exportaciones pagas), Construct (sin código, navegador), Phaser (web, JavaScript o TypeScript), Unreal (sobre todo 3D).</li>
+    </ul>
+    <p>Sin programar o solo con celular: GDevelop. Con computadora y quieres programar: Godot. No cambies de motor a mitad del proyecto: empiezas de cero.</p>
+    <h3 id="arranque-personaje-que-se-ve-y-choca">Arranque: personaje que se ve y choca</h3>
+    <p>Cuatro palabras de Godot: <strong>escena</strong>, pieza guardada del juego; <strong>nodo</strong>, elemento de la escena; <strong>raíz</strong>, nodo principal; <strong>script</strong>, código adjunto a un nodo.</p>
+    <p><strong>Godot en español (con computadora).</strong> Descárgalo gratis. Editor, Editor Settings: busca Language, elige Español; si no cambia, reabre Godot. Pantalla inicial, Crear nuevo proyecto: nombre, carpeta (folder) vacía, Crear.</p>
+    <ol>
+      <li>Escena, Nueva escena, raíz CharacterBody2D (cuerpo que mueves con código); nombre Jugador; guarda.</li>
+      <li>Con Jugador seleccionado, +: CollisionShape2D, el rectángulo invisible que choca; Inspector (derecha), Shape, rectángulo de 32 por 32. Sin CollisionShape2D atraviesas el suelo.</li>
+      <li>Con Jugador seleccionado, +: ColorRect, el rectángulo que se ve, de 32 por 32 y con su centro en el origen (el punto 0,0 de Jugador).</li>
+      <li>Adjuntar script (icono con +), crear; el código va en el capítulo 4. Guarda.</li>
+      <li>Otra escena, Nivel, raíz Node2D; arrastra Jugador dentro de Nivel.</li>
+      <li>En Nivel añade StaticBody2D, nombre Suelo (cuerpo fijo), con CollisionShape2D de 640 por 32 dentro, debajo del personaje, y ColorRect del mismo tamaño y posición, para ver el suelo.</li>
+      <li>Ejecuta la escena (triángulo o F6): debes ver el rectángulo; el movimiento empieza en el capítulo 4.</li>
+    </ol>
+    <p><strong>GDevelop sin código, solo con celular.</strong> <strong>Objeto</strong>: pieza del juego. <strong>Comportamiento</strong>: reglas hechas. <strong>Evento</strong>: condición («cuando ocurra esto») y acción («haz esto otro»). Copia exactos los nombres de comportamientos, campos y objetos, sin traducir ni cambiar mayúsculas ni acentos (<code>Puas</code>, <code>Titulo</code>, <code>Menu</code> sin acento): <code>Platformer character</code>, el personaje que corre y salta; <code>Platform</code>, la superficie sólida donde se apoya.</p>
+    <ol>
+      <li>Abre GDevelop en el navegador: cuenta gratuita (nota de edad), proyecto nuevo vacío con nombre.</li>
+      <li>En Objects, +: Sprite (imagen), <code>Jugador</code>, Add an animation, Add, imagen simple de la biblioteca gratuita o cuadrado del editor integrado. Apply. Aún no está en la escena: en el paso 6 lo arrastras y en Properties pones anchura y altura (width y height) en 32 y 32: una casilla (cuadrado de la cuadrícula).</li>
+      <li>En Objects repite el paso 2 para crear <code>Suelo</code>; al arrastrar <code>Suelo</code> a la escena en el paso 6, anchura 640 y altura 32 en Properties.</li>
+      <li>En Objects toca <code>Jugador</code>, abre su edición, Behaviors, Add a behavior, <code>Platformer character</code>. Apply.</li>
+      <li>En Objects toca <code>Suelo</code>, abre su edición, Behaviors, Add a behavior, <code>Platform</code>. No cambies el tipo seleccionado (por defecto).</li>
+      <li>Arrastra <code>Jugador</code> y <code>Suelo</code> de Objects a la escena, Suelo debajo de Jugador: su parte superior justo debajo de los pies de Jugador. Amplía la vista separando dos dedos. Más plataformas: duplica una en la escena o arrastra otra desde Objects; cada copia es una instancia.</li>
+      <li>Botones táctiles desde la primera prueba: no hay flechas ni tecla de espacio. En Objects, +, busca Multitouch Joysticks en la biblioteca gratuita, añade un joystick (control táctil que se mueve con el pulgar) y arrástralo a la escena, abajo a la izquierda. Crea un Sprite <code>BotonSalto</code> con imagen de botón, abajo a la derecha, grande para tu pulgar; en Objects añade a <code>BotonSalto</code> el comportamiento <code>Multitouch button</code> y en el campo del nombre de botón escribe <code>Jump</code>.</li>
+      <li>En Objects edita <code>Jugador</code> (no la copia en la escena), Behaviors, añade <code>Platformer multitouch controller mapper</code>: conecta joystick y botón con el personaje, sin eventos; reconoce el joystick automáticamente y el botón por su nombre. En su campo de botón de salto escribe también <code>Jump</code>; sin ese nombre, no salta.</li>
+      <li><strong>UI</strong>: lo que va encima del juego, botones y textos fijos. Crea su capa: panel Layers (capas), abajo en la pantalla, o su icono; Add a layer o +, nombre <code>UI</code>. Toca el joystick en la escena, no su nombre en Objects: en Properties, campo Layer (dice Base layer), elige UI. Repite con <code>BotonSalto</code>. Así los botones no se mueven cuando la cámara sigue al personaje. Guarda y toca Preview (reproducir): muévete con el joystick, salta con el botón. Si no responde, verifica <code>Jump</code> (pasos 7 y 8) y el mapper en <code>Jugador</code> en Objects.</li>
+    </ol>
+    <h2 id="3-tu-idea-en-una-frase-que-hace-tu-personaje-de-forma-diferente">3. Tu idea en una frase: qué hace tu personaje de forma diferente</h2>
+    <p>Escribe tu idea en una frase: personaje, movimiento especial y problema que crea o resuelve. Ese movimiento es tu <strong>mecánica</strong>.</p>
+    <p>Forma: «Eres [personaje] que puede [movimiento especial], y cada nivel pone a prueba ese movimiento de una forma nueva». Ejemplo: «Eres un gato que va a los tejados (la parte alta de las casas); cada nivel añade un peligro». Sin movimiento original funciona.</p>
+    <p>Un <strong>prototipo</strong> es una versión de prueba jugable, fea y corta, de principio a fin. ¿Piensas venderlo? Tras el capítulo 5, graba un GIF de 3 segundos con la mejor parte y muéstralo a un desconocido: si lo entiende y quiere jugar más, la idea funciona como gancho (capítulo 9). <a href={`${base}es/blueprints/one-pager/`}>Plantilla de una página</a>, opcional; <a href={`${base}es/blueprints/game-design-doc/`}>documento de diseño</a>, cuando el prototipo funcione.</p>
+    <h2 id="4-haz-que-moverse-y-saltar-funcione-bien">4. Haz que moverse y saltar funcione bien</h2>
+    <p>Meta: saltar 3 casillas, llegar arriba en cerca de un tercio de segundo, y que el botón funcione un instante antes o después. Una <strong>casilla</strong> (tile) es un cuadrado de la cuadrícula; aquí, 32 por 32 píxeles.</p>
+    <p>Formato de los números: texto, 1.570 y 0,2; motor, <code>1570</code> y <code>0.2</code>, sin punto de miles, con punto decimal. Un <strong>fotograma</strong> es una imagen fija: a 60 por segundo, 0,05 segundos son 3 y 0,10 son 6.</p>
+    <h3 id="disena-el-salto-por-altura-y-tiempo">Diseña el salto por altura y tiempo</h3>
+    <p>Necesitas gravedad (fuerza que te tira hacia abajo) y velocidad de salto. Ejemplo: 3 casillas de 32 píxeles, arriba en 0,35 segundos (21 fotogramas). ¿Solo los números? Escribe <code>1570</code> y <code>550</code> y omite el cálculo.</p>
+    <ol>
+      <li>Altura: 3 × 32 = 96 píxeles.</li>
+      <li>Tiempo al cuadrado (tiempo por tiempo): 0,35 × 0,35 = 0,1225.</li>
+      <li>Gravedad = 2 × altura ÷ tiempo al cuadrado: 192 ÷ 0,1225 = aproximadamente 1.570.</li>
+      <li>Velocidad de salto = gravedad × tiempo: 1.570 × 0,35 = aproximadamente 550.</li>
+    </ol>
+    <p>¿Por qué el 2? Cuando subes, tu velocidad baja hasta cero en el punto más alto: el promedio es la mitad de la velocidad inicial.</p>
+    <p>¿Otra casilla? Mismo cálculo. De 16: altura 48 píxeles, gravedad 784, velocidad 274 aproximadamente. De 32: 2 de altura, 1.045 y 366; 4, 2.090 y 732 aproximadamente. Empiezas a subir a 550 píxeles por segundo; la gravedad frena la subida y luego acelera la caída.</p>
+    <p>Escribe gravedad <code>1570</code> y velocidad de salto <code>550</code>:</p>
+    <ul>
+      <li><strong>GDevelop:</strong> <code>Jugador</code> en Objects, editar, Behaviors, <code>Platformer character</code>: <code>1570</code> en <code>Gravity</code>, <code>550</code> en <code>Jump speed</code>. Anota antes los valores actuales de ambos. Omite el código y sigue en «Cinco ayudas».</li>
+      <li><strong>Godot:</strong> abre el script de Jugador (capítulo 2) e inserta esto. Para ajustar, cambia el número después del signo igual.</li>
+    </ul>
+    <p>Tres nombres: <strong>delta</strong>, segundos desde el fotograma anterior (0,016 aproximadamente); multiplicar por delta iguala el movimiento en pantallas rápidas y lentas. <strong>velocity</strong>, velocidad actual: <code>velocity.x</code> lados, <code>velocity.y</code> arriba y abajo (subir, negativo). <strong>ui_accept</strong>, <strong>ui_left</strong>, <strong>ui_right</strong>: espacio o Enter y flechas, ya en Godot.</p>
+    <pre><code class="language-gdscript">extends CharacterBody2D
+var gravity = 1570
+var jump_speed = 550
+var speed = 220
+var acceleration = 2500
+var coyote = 0.0
+var buffer = 0.0
+var reinicio = Vector2.ZERO
+func _ready():
+    reinicio = global_position
+func _physics_process(delta):
+    coyote = 0.10 if is_on_floor() else coyote - delta
+    buffer -= delta
+    if Input.is_action_just_pressed("ui_accept"): buffer = 0.10
+    if Input.is_action_just_released("ui_accept") and velocity.y &lt; 0: velocity.y *= 0.5
+    var g = gravity * 0.5 if abs(velocity.y) &lt; 100 else gravity
+    velocity.y += g * delta
+    var target = Input.get_axis("ui_left", "ui_right") * speed
+    velocity.x = move_toward(velocity.x, target, acceleration * delta)
+    if coyote &gt; 0 and buffer &gt; 0:
+        velocity.y = -jump_speed
+        coyote = 0.0
+        buffer = 0.0
+    move_and_slide()</code></pre>
+    <p>Ejecuta Nivel con F6: flechas y espacio. Si falla, copia cada línea igual, con sus espacios al principio. <code>reinicio</code> guarda tu posición inicial (capítulo 5, pasos 4 y 5).</p>
+    <h3 id="cinco-ayudas-que-perdonan-errores-pequenos">Cinco ayudas que perdonan errores pequeños</h3>
+    <p>Coyote time y jump buffering: en Godot están en el código (<code>coyote</code>, <code>buffer</code>, <code>0.10</code>); en GDevelop, dos variables y cuatro eventos, en orden:</p>
+    <p>Crea las variables (valores con nombre que el juego recuerda): menú de tres líneas (arriba a la izquierda, Project Manager), Scenes, tres puntos de tu escena, Edit scene variables, Add a variable: <code>Coyote</code>, Number, valor <code>0</code>. Repite con <code>Buffer</code>.</p>
+    <p>Crea los eventos en Events: Add a new empty event (o + y evento vacío); a la izquierda, Add condition: busca el nombre en inglés, elígelo, completa sus campos, OK. A la derecha, Add action: lo mismo. Para cambiar una variable, <code>Value of a scene variable</code>: elige variable, signo (<code>=</code> asigna, <code>-</code> resta) y valor.</p>
+    <ol>
+      <li>Condición: <code>Is on floor</code>, objeto <code>Jugador</code> (está en el suelo). Acción: <code>Coyote</code> <code>=</code> <code>0.10</code>.</li>
+      <li>Evento nuevo, sin condición (columna izquierda vacía). Dos acciones: <code>Coyote</code> <code>-</code> <code>TimeDelta()</code> y <code>Buffer</code> <code>-</code> <code>TimeDelta()</code>, escrito exacto en el campo del valor: es el tiempo desde el fotograma anterior; ambos márgenes bajan con el tiempo.</li>
+      <li>Condiciones: <code>Control pressed or simulated</code>, objeto <code>Jugador</code>, control <code>Jump</code>; otra condición, <code>Trigger once</code> (solo en el momento de presionar). Acción: <code>Buffer</code> <code>=</code> <code>0.10</code>: el juego recuerda tu toque un instante.</li>
+      <li>Condiciones: <code>Value of a scene variable</code>, <code>Buffer</code> mayor que <code>0</code>; otra igual con <code>Coyote</code> mayor que <code>0</code>. Acciones en orden, cada una con Add action: <code>Allow jumping again</code>, objeto <code>Jugador</code> (permite saltar tras dejar el borde); <code>Simulate jump key press</code>, objeto <code>Jugador</code> (salta); <code>Buffer</code> <code>=</code> <code>0</code>; <code>Coyote</code> <code>=</code> <code>0</code>, para no repetir.</li>
+    </ol>
+    <p>Altura variable: presionas poco tiempo, salto corto; mantienes el botón, salto completo. GDevelop: <code>Jump sustain time</code>, <code>0.15</code>. Godot: en el código, soltar el botón mientras subes reduce tu velocidad hacia arriba a la mitad.</p>
+    <p>Gravedad reducida cerca del punto más alto: en Godot está en el código (mitad, <code>785</code>, con velocidad vertical menor que <code>100</code>); en GDevelop no hay campo, omítela. Corrección en esquinas (moverte unos píxeles si chocas en una esquina): omítela en tu primer juego; no está en el código.</p>
+    <p>Cámara en GDevelop: evento sin condición, acción <code>Center the camera on an object</code>, Jugador; botones en UI. Zona central sin movimiento de cámara (zona muerta): rectángulo central donde te mueves sin moverla. Godot: Camera2D dentro de Jugador; Inspector, Drag: activa Horizontal y Vertical (Enabled), <code>0.2</code> en los cuatro márgenes (izquierdo, derecho, arriba, abajo). Sin retraso en tu primer juego: no actives Position Smoothing. Si la cámara se mueve con cada paso, sube los cuatro márgenes a <code>0.3</code>. Lookahead (mostrar más hacia donde miras), opcional.</p>
+    <h3 id="valores-de-inicio">Valores de inicio</h3>
+    <p>Usa la columna central; la derecha compara. En GDevelop, coyote y buffer van en los eventos de arriba, la altura variable en <code>Jump sustain time</code>; ignora gravedad reducida y corrección en esquinas. Derecha: Celeste (código público; buffer medido por jugadores, 4 fotogramas aproximadamente).</p>
+    <div class="table-wrapper">
+      <table>
+        <thead><tr><th>Ajuste</th><th>Escribe primero</th><th>Celeste</th></tr></thead>
+        <tbody>
+          <tr><td>Coyote time</td><td><code>0.10</code> s (6 fotogramas)</td><td>0,10 s</td></tr>
+          <tr><td>Buffer de salto</td><td><code>0.10</code> s (6 fotogramas)</td><td>0,07 a 0,08 s (4 a 5 fotogramas)</td></tr>
+          <tr><td>Altura variable</td><td><code>0.15</code> s con el botón presionado; si el motor corta la subida al soltarlo, ningún valor</td><td>Hasta 0,20 s (12 fotogramas)</td></tr>
+          <tr><td>Gravedad reducida cerca del punto más alto</td><td>Godot: ya en el código (mitad: <code>785</code>). GDevelop: nada</td><td>Mitad cerca del punto más alto</td></tr>
+          <tr><td>Corrección en esquinas</td><td>Omite en tu primer juego</td><td>4 píxeles, mitad de su casilla</td></tr>
+          <tr><td>Altura de salto</td><td>3 casillas (96 píxeles si son de 32)</td><td>Unas 3,5 casillas</td></tr>
+          <tr><td>Tiempo hasta arriba</td><td><code>0.35</code> s (21 fotogramas)</td><td>Unos 0,35 s</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Celeste usa casillas de 8 píxeles: copia la proporción, no los píxeles (divide entre 8, multiplica por tu casilla). La gravedad reducida te deja un instante más arriba.</p>
+    <h3 id="ajusta-en-una-escena-de-prueba-un-solo-cambio-cada-vez">Ajusta en una escena de prueba, un solo cambio cada vez</h3>
+    <p>Zona de prueba: suelo plano, bordes de 1, 2 y 3 casillas, huecos crecientes, techo bajo. Orden: altura y tiempo del salto; presionar y mantener; coyote y buffer; cámara al final. Un solo valor cada vez; anótalo.</p>
+    <h2 id="5-construye-tu-primer-nivel-jugable-paso-a-paso">5. Construye tu primer nivel jugable, paso a paso</h2>
+    <p>Ocho pasos: personaje, salto, nivel corto, peligro, punto de control, meta, menú con pausa, enlace. Sin segunda mecánica hasta que un amigo termine el nivel sin ayuda.</p>
+    <p>Prototipo: nivel de 30 a 60 segundos, formas simples, sin guardar la partida ni ajustes; 20 a 60 horas (capítulo 7). Un juego completo de 30 a 90 minutos: 300 a 700 horas.</p>
+    <h3 id="los-ocho-pasos">Los ocho pasos</h3>
+    <p><strong>Paso 1: personaje.</strong> Rectángulo o sprite simple. Velocidad completa en cerca de una décima de segundo (6 fotogramas); si tarda más, se desliza demasiado. GDevelop, <code>Platformer character</code>: <code>Acceleration</code> y <code>Deceleration</code> empiezan en <code>1500</code> (valor inicial); anota ese valor, escribe <code>2500</code> en ambos y juega: empieza a moverse y se detiene casi al instante. Si funciona peor, vuelve a <code>1500</code>. Godot: variable <code>acceleration</code> (capítulo 4), en <code>2500</code>; juega igual.</p>
+    <p><strong>Paso 2: salto.</strong> El del capítulo 4, antes de construir niveles.</p>
+    <p><strong>Paso 3: nivel corto</strong> (30 a 60 segundos): inicio plano, plataformas que suben como escalones, un hueco sin suelo, una caída. Copias de Suelo: GDevelop, duplica la instancia en la escena (capítulo 2, paso 6); Godot, Ctrl+D. Mueve cada copia y cambia su tamaño; huecos sin suelo de 2 o 3 casillas (64 a 96 píxeles). Añade la cámara del capítulo 4 y juega despacio, como un jugador nuevo. ¿Aburrido? Acorta el nivel.</p>
+    <p><strong>Paso 4: un peligro que te devuelve al punto de reinicio</strong> (donde reapareces). Un solo tipo, púas (puntas que dañan) o una caída sin suelo, forma y color diferentes de todo lo demás, reinicio en cerca de un segundo. GDevelop: crea las variables como en el capítulo 4 (Project Manager, Scenes, tres puntos, Edit scene variables, Add a variable): <code>ReinicioX</code> y <code>ReinicioY</code>, Number, valor <code>0</code>. En Objects crea un Sprite <code>Puas</code> como en el capítulo 2, paso 2 de GDevelop, sin comportamiento Platform, y arrástralo a la escena, donde va el peligro. En Events, evento nuevo: Add condition, <code>Collision</code>, objetos <code>Jugador</code> y <code>Puas</code>. Dos acciones: Add action, <code>Change the X position of an object</code>, objeto <code>Jugador</code>, signo <code>=</code>, valor <code>Variable(ReinicioX)</code> exacto; repite con <code>Change the Y position of an object</code> y <code>Variable(ReinicioY)</code>. Caída sin suelo en GDevelop: en Objects crea un Sprite <code>Caida</code> como <code>Puas</code>, sin Platform, y arrástralo a la escena. En Properties: anchura <code>640</code> (o más que tu hueco), altura <code>32</code>. Colócalo debajo de la plataforma más baja, cruzando todo el hueco y fuera de la vista. Evento nuevo: condición <code>At the beginning of the scene</code>, acción <code>Hide</code>, objeto <code>Caida</code>: no se ve y la colisión sigue activa. Copia el evento de colisión de <code>Puas</code> y cambia <code>Puas</code> por <code>Caida</code>. Godot: en Nivel añade un Area2D <code>Puas</code> con dos hijos: CollisionShape2D (rectángulo sobre las púas) y ColorRect del mismo tamaño y posición, para ver el peligro. Adjunta este script a <code>Puas</code> (conecta la señal <code>body_entered</code>; <code>reinicio</code> está en Jugador, capítulo 4):</p>
+    <pre><code class="language-gdscript">extends Area2D
+func _ready(): body_entered.connect(_on_body_entered)
+func _on_body_entered(body):
+    if body.name == "Jugador":
+        body.velocity = Vector2.ZERO
+        body.global_position = body.reinicio</code></pre>
+    <p>Caída sin suelo en Godot: duplica <code>Puas</code>, borra su ColorRect y pon su rectángulo ancho debajo del nivel, cruzando todo el hueco.</p>
+    <p><strong>Paso 5: un punto de control</strong> después del salto más difícil. GDevelop: Sprite <code>PuntoControl</code>, una bandera tras ese salto, y dos eventos. Primero: condición <code>At the beginning of the scene</code>; acciones de variable (<code>Value of a scene variable</code>, capítulo 4): <code>ReinicioX</code> <code>=</code> <code>Jugador.X()</code> y <code>ReinicioY</code> <code>=</code> <code>Jugador.Y()</code>, exactos en el campo del valor. Así, morir antes de tocar el punto de control te devuelve al inicio. Segundo: condición <code>Collision</code>, <code>Jugador</code> y <code>PuntoControl</code>; acciones <code>ReinicioX</code> <code>=</code> <code>PuntoControl.X()</code>, <code>ReinicioY</code> <code>=</code> <code>PuntoControl.Y()</code>, y Add action, <code>Tint color</code>, objeto <code>PuntoControl</code>, un color distinto: el jugador ve que está activado. Godot: en Nivel, Area2D <code>PuntoControl</code> con CollisionShape2D hijo (rectángulo del tamaño de la bandera) y ColorRect hijo <code>Bandera</code>, del mismo tamaño. Adjunta este script a <code>PuntoControl</code>: al entrar Jugador, <code>reinicio</code> guarda su posición y la bandera cambia a verde.</p>
+    <pre><code class="language-gdscript">extends Area2D
+func _ready(): body_entered.connect(_on_body_entered)
+func _on_body_entered(body):
+    if body.name == "Jugador":
+        body.reinicio = global_position
+        $Bandera.color = Color.GREEN</code></pre>
+    <p><strong>Paso 6: meta.</strong> GDevelop: Sprite <code>Meta</code>, puerta o bandera al final; en Objects crea Text <code>Mensaje</code> (+, Text; «Nivel completado» en sus propiedades) y Text <code>BotonReiniciar</code>, «Reiniciar» (texto que funciona como botón al tocarlo). Arrastra ambos a la escena, grandes, en el centro, capa UI (capítulo 2, paso 9 de GDevelop). Renombra tu escena: Project Manager, Scenes, tres puntos, Rename, <code>Nivel</code>. Tres eventos. Uno: condición <code>At the beginning of the scene</code>; acciones <code>Hide</code> en <code>Mensaje</code> y en <code>BotonReiniciar</code>. Dos: condición <code>Collision</code>, <code>Jugador</code> y <code>Meta</code>; acciones <code>Show</code> en ambos. Tres, tocar el botón: condiciones <code>The cursor/touch is on an object</code> en <code>BotonReiniciar</code>, <code>Mouse button pressed or touch held</code> (Left) y <code>Trigger once</code>; acción <code>Change the scene</code>, <code>"Nivel"</code> con comillas ("). Godot: en Nivel, CanvasLayer <code>UI</code> con Label <code>Mensaje</code> («Nivel completado») y Button <code>BotonReiniciar</code> («Reiniciar») dentro; en el Inspector de cada uno desmarca Visible: empiezan ocultos. Añade un Area2D <code>Meta</code> como en el paso 5 y adjunta este script a <code>Meta</code>:</p>
+    <pre><code class="language-gdscript">extends Area2D
+func _ready():
+    body_entered.connect(_on_body_entered)
+    $"../UI/BotonReiniciar".pressed.connect(func(): get_tree().reload_current_scene())
+func _on_body_entered(body):
+    if body.name == "Jugador":
+        $"../UI/Mensaje".show()
+        $"../UI/BotonReiniciar".show()</code></pre>
+    <p><strong>Paso 7: menú y pausa.</strong> GDevelop: Project Manager, Scenes, +: crea una escena, tres puntos, Rename, <code>Menu</code>; repite con <code>Pausa</code>. Arrastra <code>Menu</code> antes de <code>Nivel</code> en la lista de escenas (no dentro de <code>Nivel</code>): el juego empieza en <code>Menu</code>. En <code>Menu</code>, Text <code>Titulo</code> (nombre de tu juego) y Text <code>BotonJugar</code> («Jugar»), grandes en la escena. En Events de <code>Menu</code>, evento con las tres condiciones de toque del paso 6 en <code>BotonJugar</code>; acción <code>Change the scene</code>, <code>"Nivel"</code>. En <code>Nivel</code>, Text <code>BotonPausa</code> («Pausa») arriba, capa UI; evento de toque sobre <code>BotonPausa</code>, acción <code>Pause and start a new scene</code>, <code>"Pausa"</code>. En <code>Pausa</code>, Text <code>BotonContinuar</code>, <code>BotonReiniciar</code> y <code>BotonSalir</code>, grandes en la escena. En Events de <code>Pausa</code>, un evento por botón (condiciones del paso 6): Continuar, <code>Stop and go back to previous scene</code> (sin campos); Reiniciar, <code>Change the scene</code>, <code>"Nivel"</code>; Salir al menú principal, <code>Change the scene</code>, <code>"Menu"</code>. Godot, menú: escena nueva, raíz Control, nombre <code>Menu</code>, guardada como <code>menu.tscn</code>; guarda Nivel como <code>nivel.tscn</code>. En <code>Menu</code>, Label con el nombre de tu juego y Button <code>BotonJugar</code> («Jugar»). Script en <code>Menu</code>:</p>
+    <pre><code class="language-gdscript">extends Control
+func _ready():
+    $BotonJugar.pressed.connect(func(): get_tree().change_scene_to_file("res://nivel.tscn"))</code></pre>
+    <p>Escena inicial: Proyecto, Ajustes del proyecto, Aplicación, Ejecutar, Escena principal: <code>menu.tscn</code>. Godot, pausa: en <code>UI</code> (paso 6) añade Button <code>BotonPausa</code> («Pausa»), arriba, y Control <code>Pausa</code> con tres Button dentro, nombres y textos «Continuar», «Reiniciar» y «Salir». Script en <code>UI</code>: <code>process_mode</code> en Always hace que sus botones funcionen en pausa; Pausa muestra el panel y pone <code>paused</code> en <code>true</code>; Continuar lo oculta y pone <code>paused</code> en <code>false</code>.</p>
+    <pre><code class="language-gdscript">extends CanvasLayer
+func _ready():
+    process_mode = Node.PROCESS_MODE_ALWAYS
+    $Pausa.hide()
+    $BotonPausa.pressed.connect(func():
+        $Pausa.show()
+        get_tree().paused = true)
+    $Pausa/Continuar.pressed.connect(func():
+        $Pausa.hide()
+        get_tree().paused = false)
+    $Pausa/Reiniciar.pressed.connect(func():
+        get_tree().paused = false
+        get_tree().reload_current_scene())
+    $Pausa/Salir.pressed.connect(func():
+        get_tree().paused = false
+        get_tree().change_scene_to_file("res://menu.tscn"))</code></pre>
+    <p><strong>Paso 8: exportar y compartir, gratis.</strong> Exportar: tu proyecto funciona sin el editor. Para la web: carpeta con <code>index.html</code> como archivo principal; un zip es esa carpeta comprimida, y al abrirlo index.html debe verse de inmediato, no dentro de otra carpeta.</p>
+    <p>Solo con celular, gd.games sin archivos: 1) entra con tu cuenta; 2) Share, arriba; 3) gd.games; 4) Publish game, espera; 5) copia el enlace, ábrelo y juega el juego completo antes de compartirlo. Lee otra vez la nota de edad.</p>
+    <p>itch.io sí acepta archivos: Share, Browser y HTML5 (external websites); exporta y descarga un zip. Cuenta gratis desde los 13; publicar menor de 18 pide consentimiento de tu madre, tu padre o tu tutor. Proyecto nuevo: sube (envía) el zip sin abrirlo, activa <code>This file will be played in the browser</code>, precio en cero y publica. Juega el juego completo desde el enlace y compártelo con dos o tres personas; mira jugar a una sin explicarle nada.</p>
+    <h3 id="prototipo-o-publicar">Prototipo o publicar</h3>
+    <p>Prototipo: movimiento y ayudas, un nivel, un peligro, un punto de control, menú básico, formas simples, un enlace. Publicar añade más niveles y peligros, menú terminado y música, sprites finales y guardado, pruebas en cada celular y computadora, y página con capturas, descripción y tráiler o GIF. Si empiezas, basta el enlace. Para portafolio, mejora lo primero que ve el jugador en uno a tres niveles. Con poco tiempo, reduce los niveles; no elimines las ayudas ni la exportación.</p>
+    <h2 id="6-disena-niveles-que-ensenan-sin-texto">6. Diseña niveles que enseñan sin texto</h2>
+    <p>Cuatro pasos: mostrar la idea sobre suelo plano, sin castigo al fallar; practicarla cayendo en una zona amplia; cambiar una regla (dos plataformas opuestas); prueba final más larga, con suelo firme y punto de control.</p>
+    <h3 id="suelo-y-peligros-visibles">Suelo y peligros visibles</h3>
+    <p>Sólido, peligro y decoración se distinguen al instante: borde claro en el suelo, peligros con color y forma diferentes, decoración discreta detrás. Una <strong>capa</strong> es como una hoja de papel transparente sobre otra: fondo detrás, juego delante, UI encima. Revisa una captura en celular y corrige el contraste.</p>
+    <h3 id="mide-el-nivel-en-saltos">Mide el nivel en saltos</h3>
+    <p>Mide tu salto en la escena de prueba. Altura: junto a copias de Suelo apiladas por casilla, cuenta hasta dónde llegan tus pies (3 aproximadamente). Distancia: corre, salta en un borde marcado, cuenta casillas hasta aterrizar; repite tres veces. La más corta es tu límite seguro: no uses huecos más anchos.</p>
+    <p>Porcentajes de tu distancia máxima, o de tu altura máxima en plataformas altas:</p>
+    <div class="table-wrapper">
+      <table>
+        <thead><tr><th>Hueco o plataforma</th><th>Tamaño</th><th>Uso</th></tr></thead>
+        <tbody>
+          <tr><td>Hueco fácil</td><td>40 % a 60 %</td><td>Enseñar, zonas tranquilas</td></tr>
+          <tr><td>Hueco normal</td><td>60 % a 80 %</td><td>Juego normal</td></tr>
+          <tr><td>Hueco difícil</td><td>80 % a 90 %</td><td>Pruebas, recompensas opcionales</td></tr>
+          <tr><td>Plataforma alta obligatoria</td><td>Hasta 80 %</td><td>Subidas normales</td></tr>
+          <tr><td>Plataforma alta casi al máximo</td><td>90 % o más</td><td>Secretos opcionales</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Altura y distancia difieren: subes 3 casillas; hacia los lados llegas más lejos. Multiplica tu distancia máxima: fácil por 0,4 a 0,6; normal por 0,6 a 0,8; difícil por 0,8 a 0,9. Ejemplo, solo si tu máxima medida es 5 casillas: fácil de 2 a 3, normal de 3 a 4, difícil de unas 4 a 4,5. Con salto de 3 casillas, plataformas obligatorias de 2 o menos. Un salto obligatorio al 100 % falla si presionas un fotograma tarde; casi al máximo, solo recompensas opcionales, como monedas.</p>
+    <h3 id="puntos-de-control-segun-el-tiempo-que-repites">Puntos de control según el tiempo que repites</h3>
+    <p>El costo de reintentar es lo que una muerte te obliga a repetir. Puntos de control antes y después de lo difícil: tras morir, el jugador repite unos 10 segundos; casi nunca más de 30 fáciles.</p>
+    <h3 id="ejemplo-puas-visibles">Ejemplo: púas visibles</h3>
+    <p>Evita: primeras púas bajo un hueco invisible; aprendes muriendo. Mejor: púas visibles en un hueco poco profundo junto a suelo plano, con camino seguro sin tocarlas; después bajo un hueco fácil y luego uno normal.</p>
+    <h3 id="arte-y-sonido">Arte y sonido</h3>
+    <p>Imágenes del personaje: quieto, corriendo, saltando, cayendo, recibiendo daño, aterrizando. Sonidos mínimos: salto, aterrizaje, daño, punto de control y meta, con un botón para apagarlos.</p>
+    <p>Un <strong>tileset</strong> (piezas cuadradas reutilizables) y dos capas de fondo bastan. Nivel con bloques simples: 1 a 3 horas; decorar y probar, 3 a 8 más. Diez niveles: 40 a 110 horas solo en niveles.</p>
+    <h2 id="7-tamano-del-proyecto-tiempo-y-costo-segun-tus-horas">7. Tamaño del proyecto, tiempo y costo según tus horas</h2>
+    <p>Planea según tus horas reales. Un comercial con arte original tarda normalmente 12 a 24 meses a tiempo parcial y 6 a 12 a tiempo completo; hay casos de 2 a 7 años. Casos reales, no una encuesta; una persona, solo horas de trabajo concentrado.</p>
+    <p>Tu primer juego es el prototipo del capítulo 5: movimiento, un nivel, arte provisional, de 20 a 60 horas. Con 2,5 horas por semana: 8 a 24 semanas; con 5: 4 a 12; con 15: 2 a 4. Los paréntesis van en ese orden: 2,5, 5 y 15 horas por semana. Una parte pequeña casi terminada para mostrar (vertical slice) es opcional.</p>
+    <p>Proyectos posteriores, solo si sigues. <strong>Parte pequeña casi terminada:</strong> un nivel casi final, 100 a 250 horas (40 a 100 semanas; 20 a 50; 7 a 17). <strong>Juego corto:</strong> 30 a 90 minutos, menús, guardado, final, 300 a 700 horas (120 a 280 semanas; 60 a 140; 20 a 47). <strong>Comercial:</strong> varias horas, enemigos finales (jefes), marketing, soporte, 1.000 a 2.500 o más horas (400 a 1.000 o más semanas; 200 a 500 o más; 67 a 167 o más).</p>
+    <p>Con 2 o 3 horas por semana, el prototipo es un primer juego real; un comercial no sale a ese ritmo (400 a 1.000 semanas, 8 a 20 años).</p>
+    <h3 id="una-semana-de-5-horas">Una semana de 5 horas</h3>
+    <p>Dos sesiones de 2,5 horas o cinco de 1; al terminar, escribe la siguiente tarea. Distribución: niveles y ajuste 35 % (105 minutos), código y sistemas 25 % (75), arte y audio 25 % (75), pruebas y publicación 15 % (45). Con 2 o 3 horas por semana, la misma distribución en un mes: mayoría niveles y código; una de cada cuatro sesiones, arte y audio.</p>
+    <h3 id="que-reducir-primero">Qué reducir primero</h3>
+    <p>Reduce contenido antes que movimiento: 1) zonas que repiten una idea; 2) enemigos que no enseñan nada; 3) historia, tiendas dentro del juego, objetos para coleccionar; 4) enemigos finales: uno bueno vale más que tres con prisa; 5) niveles, con la mejor versión de cada idea.</p>
+    <p>Conserva puntos de control, controles que el jugador puede cambiar, pausa, volumen y un final claro.</p>
+    <h3 id="dinero-horas-y-costo-de-oportunidad">Dinero, horas y costo de oportunidad</h3>
+    <p>Tu dinero: licencias, Steam Direct por juego, música pagada. Tus horas: 500 a US$15 por hora, por ejemplo; horas por tarifa. Costo de oportunidad: trabajo, estudio o descanso que pierdes.</p>
+    <p>¿No pierdes ingresos por hacer el juego? Tarifa baja o cero: tus horas son aprendizaje. Primer juego gratis: basta contar horas. Portafolio: enlace jugable, video de 60 segundos, tres capturas, un problema resuelto, tu rol, tus horas.</p>
+    <h2 id="8-pruebas-con-jugadores-accesibilidad-y-errores-comunes">8. Pruebas con jugadores, accesibilidad y errores comunes</h2>
+    <p>Mira jugar sin explicar: si explicas el nivel durante la prueba, ya no sabes si el nivel se entiende solo. Di una sola meta: «llega a la bandera». Después no hables. Anota dónde se detiene y muere cada jugador, y sus frases exactas. Con cinco personas nuevas, corrige el problema que se repite y prueba otra vez con gente nueva. Manda el enlace a compañeros, familia o Discord; mira jugar a quien puedas, aunque sea por videollamada.</p>
+    <p>Registra: tiempo hasta moverse y saltar, muertes por zona, esperas, vueltas atrás, botones por error, dónde deja de jugar. El costo de reintentar decide si un salto difícil parece justo: junto a un punto de control, justo; tras dos minutos de subida, castigo. Si el jugador muere diez veces y sigue, la dificultad puede estar bien; si deja de jugar tras tres muertes, verifica costo y claridad antes de reducirla.</p>
+    <p>Accesibilidad es eliminar barreras para jugar: controles que el jugador puede cambiar, volumen de música y efectos por separado, cámara y luces breves reducibles o apagables, y peligros marcados con contraste, forma y color. Otras opciones: más salud, velocidad más lenta, más puntos de control, coyote time más largo.</p>
+    <h3 id="sintomas-y-correcciones">Síntomas y correcciones</h3>
+    <ul>
+      <li><strong>El salto llega tarde en los bordes:</strong> falta margen que perdone el error. Corrección: coyote time y jump buffering.</li>
+      <li><strong>La cabeza choca donde no hay nada:</strong> el rectángulo invisible (hitbox) es más grande que el dibujo. GDevelop: edita el objeto, Edit Collision Masks (el contorno que choca), y reduce el contorno hasta que coincida con el dibujo. Godot: menú Debug, Visible Collision Shapes; reduce el rectángulo o redibuja el sprite.</li>
+      <li><strong>Se detiene en esquinas:</strong> cambia la forma de la esquina o del personaje; la corrección en esquinas queda fuera (capítulo 4).</li>
+      <li><strong>Púas y caídas invisibles:</strong> se confunden con el fondo. Más contraste y borde en peligros; fondo simple.</li>
+      <li><strong>El jugador no sabe a dónde ir con una habilidad nueva:</strong> el camino bloqueado no estaba señalado. Puntos de referencia, meta visible, zona segura de práctica.</li>
+      <li><strong>El jugador deja de jugar en una zona:</strong> costo de reintentar alto o dos ideas nuevas a la vez. Punto de control cercano; una idea a la vez.</li>
+      <li><strong>No se ve dónde vas a caer:</strong> la cámara muestra la caída tarde. Lookahead y zona central sin movimiento de cámara (capítulo 4).</li>
+      <li><strong>Movimiento con pausas cortas:</strong> efectos que usan muchos recursos, imágenes grandes. Juega en el celular más viejo que te presten. Profiler (glosario): en Debug o Profiler de Godot. En GDevelop, retira efectos e imágenes grandes uno a uno y juega tras cada cambio.</li>
+    </ul>
+    <h2 id="9-vale-la-pena-hacer-un-platformer-2d-para-steam">9. ¿Vale la pena hacer un platformer 2D para Steam?</h2>
+    <p>Hazlo pequeño para aprender y portafolio. No esperes dinero: mediana de pocos cientos de dólares brutos. Un intento comercial necesita una idea clara en un clip y audiencia antes del lanzamiento.</p>
+    <p>Valve, la empresa de Steam, no publica ventas por juego: el dinero son estimaciones de terceros con números públicos, sobre todo reseñas y jugadores. Una etiqueta puede incluir varios géneros: un 2D Platformer puede ser de rompecabezas. Dos totales: SteamDB cuenta todo juego con la etiqueta, 2.166 en 2025; How To Market A Game, solo los principalmente de plataformas 2D: 1.658.</p>
+    <h3 id="datos-de-steam">Datos de Steam</h3>
+    <ul>
+      <li><strong>¿Cuántos juegos compiten en la etiqueta?</strong> 2.166 lanzamientos en 2025 (SteamDB, diciembre de 2026).</li>
+      <li><strong>¿Dinero mediano ganado?</strong> US$177 a US$230 brutos en toda la vida; el 83 % ganó menos de US$5.000 (Games-Stats, etiquetas generales, y SteamPublisher, principales; diciembre de 2026).</li>
+      <li><strong>¿Con qué frecuencia hay un juego con muchas reseñas?</strong> 3 de 1.658 alcanzaron 1.000 reseñas: 0,18 %, unos 2 de cada 1.000. En todo Steam: 2,99 %, unos 30 de cada 1.000 (How To Market A Game, 27 de enero de 2026; lanzamientos de 2025, datos del 4 de enero de 2026, VGInsights).</li>
+      <li><strong>¿Reseñas medianas?</strong> Menos de 10. El 2,9 % alcanzó 500 o más, frente al 7,7 % en todo Steam (Manalens, 18 de noviembre de 2026; lanzamientos de 2022 a 2025, 2D Platformer entre sus siete etiquetas principales).</li>
+      <li><strong>¿Precio normal?</strong> Mediano publicado, sin descuento (precio de lista): US$4,99 (Manalens, 18 de noviembre de 2026; 2022 a 2025). Los que venden mucho: US$9,99 a US$19,99.</li>
+      <li><strong>¿Cuántas copias vende la lista de deseos (wishlist)?</strong> Primera semana: copias = 0,10 a 0,20 × personas en la lista al lanzar, aproximadamente (terceros, diciembre de 2026). Valve no publica un mínimo obligatorio.</li>
+    </ul>
+    <p>La lista de deseos significa «quizá lo compro después»: 100 personas podrían dar 10 a 20 copias la primera semana; 10.000, de 1.000 a 2.000. Aproximado, sin promesa. Metroidvania: mejor mediana y precio mediano de US$9,99 aproximadamente, pero solo el 1,1 % alcanzó 1.000 reseñas en 2025, unos 11 de cada 1.000 (How To Market A Game).</p>
+    <h3 id="calculo-del-punto-de-equilibrio">Cálculo del punto de equilibrio</h3>
+    <p>El <strong>punto de equilibrio</strong> (break-even): copias que necesitas vender para recuperar un costo que tú eliges, por ejemplo tus horas a una tarifa; con tarifa cero, solo tu dinero. Menor de 18 o juego gratis: omite este cálculo.</p>
+    <p>El <strong>IVA</strong> es un impuesto al consumo incluido en el precio; Steam lo retira antes de dividir el dinero entre Steam y tú. US$11,50 con 15 % de IVA incluido: 11,50 ÷ 1,15 = US$10 sin impuesto.</p>
+    <ul>
+      <li>Tiempo: 500 horas a US$15 por hora = US$7.500 por recuperar. Precio: US$9,99 sin descuentos.</li>
+      <li>Descuento promedio del 20 %: × 0,80.</li>
+      <li>IVA en el precio, 15 % (promedio mundial del ejemplo): ÷ 1,15.</li>
+      <li>Reembolsos del 5 %: × 0,95. Steam conserva el 30 % de los primeros US$10 millones; tú recibes el 70 %: × 0,70.</li>
+    </ul>
+    <p>¿Por qué ÷ 1,15 y no quitar el 15 %? US$100 sin impuesto son US$115 con IVA, y 115 ÷ 1,15 = 100. Quitar el 15 % de 115 retira US$17,25, más que el impuesto añadido (US$15).</p>
+    <p>Dinero por copia: US$9,99 × 0,80 ÷ 1,15 × 0,95 × 0,70 = unos US$4,62. Recuperar US$7.500: unas 1.623 copias. 1.000 horas a US$20 por hora (US$20.000): unas 4.328. A US$4,99: unos US$2,31 por copia, unas 3.247 copias. Precios regionales, paquetes, códigos fuera de Steam e impuesto sobre tus ingresos (impuesto sobre la renta) reducen el dinero por copia. Con tus números: precio × 0,80 ÷ 1,15 × 0,95 × 0,70 = dinero por copia; copias = tu costo ÷ dinero por copia.</p>
+    <p>Verifica indicadores con el <a href={`${base}es/tools/steam-auditor/`}>Steam Auditor</a>.</p>
+    <h2 id="10-publicar-por-etapas-enlace-itch-io-demo-y-steam">10. Publicar por etapas: enlace, itch.io, demo y Steam</h2>
+    <p>Aprende con un enlace, prueba en itch.io si interesa a desconocidos y abre la página de Steam antes solo si venderás ahí. Edad: itch.io, cuenta desde los 13 y publicar menor de 18 pide consentimiento de tu madre, tu padre o tu tutor; GDevelop y gd.games, lee la nota inicial. Vender y recibir pagos normalmente necesita a un adulto.</p>
+    <p>Etapa 1: un enlace. Versión web para 5 a 10 personas. Pregunta: «¿Dónde dejaste de jugar?».</p>
+    <p>Etapa 2: itch.io o tu página. Prototipos, game jam (juegos en pocos días), cortos pagados: versión jugable, tres capturas, lista de botones y teclas, lista pública de errores conocidos.</p>
+    <p>Etapa 3: página de Steam, demo y festivales. Abre la página cuando la imagen principal de Steam (cápsula), las capturas y un clip muestren la idea principal sin texto; la lista de deseos necesita tiempo. Demo: movimiento principal, final cuando el jugador quiere seguir, sin errores graves en computadoras de otras personas. Festivales, tras las pruebas. Con descuento del 20 % al 30 %, el dinero por copia debe seguir aceptable para ti.</p>
+    <h3 id="recibir-pagos-desde-america-latina">Recibir pagos desde América Latina</h3>
+    <p>Steam Direct: US$100 por juego, sin opción gratuita, no reembolsable. Steam devuelve esos US$100 solo al llegar a US$1.000 en Adjusted Gross Revenue (dinero tras ajustes como impuestos y reembolsos), por ventas en Steam o compras dentro del juego; sin compras extra, US$1.000 en ventas. A US$4,62 por copia (capítulo 9), unas 22 copias cubrirían los US$100 (100 ÷ 4,62), pero Steam no devuelve el dinero a las 22 copias. Si nunca llegas, pierdes los US$100.</p>
+    <p>Steamworks es la cuenta de desarrollador de Valve, distinta de la de jugador: ahí registras tu juego, tus datos de impuestos y tus datos bancarios. El impuesto retenido (dinero que se guarda antes de pagarte), los requisitos del banco y las formas de pago cambian según tu país y tu registro: persona individual (tú, con tu nombre legal; en formularios, persona física) o empresa.</p>
+    <p><strong>Antes de pagar los US$100:</strong> consigue tres respuestas por escrito. 1) Steamworks: ¿Steam paga a personas en tu país? ¿Persona individual o empresa? ¿Qué documentos de impuestos pide? 2) Tu banco: ¿puedes recibir pagos de una empresa extranjera? ¿Tu cuenta bancaria está a tu nombre legal exacto, el mismo en Steamworks y en tus documentos de impuestos? ¿En qué moneda recibes el dinero y cuánto cobra el banco por pago? 3) Pago a Steam: ¿qué forma de pago acepta para los US$100? Paga solo con las tres respuestas afirmativas por escrito. Esta guía no promete una forma de recibir pagos por banco en Venezuela ni en ningún país. En itch.io, antes de poner precio, verifica la forma de pago en tu país; sin confirmación, publica gratis.</p>
+    <h3 id="lista-final-por-fase">Lista final por fase</h3>
+    <p>Primer juego gratis: bastan las primeras cinco. Las demás, para vender.</p>
+    <ul>
+      <li><strong>Prototipo:</strong> una persona desconocida se mueve, salta, muere, reaparece y llega a la meta sola.</li>
+      <li><strong>Tamaño fijo:</strong> niveles, habilidades, enemigos y arte según tus horas; sin funciones nuevas.</li>
+      <li><strong>Prueba con jugadores:</strong> cinco nuevos terminaron o dejaron de jugar en puntos conocidos.</li>
+      <li><strong>Accesibilidad:</strong> controles cambiables por el jugador, volúmenes separados, cámara y luces breves ajustables, peligros distinguibles.</li>
+      <li><strong>Versión pública:</strong> funciona en celular o computadora de otra persona; botones y teclas listados.</li>
+      <li><strong>Página de Steam:</strong> imagen principal, capturas, clip y descripción muestran la idea en pocos segundos.</li>
+      <li><strong>Demo:</strong> estable, final claro, enlace de comentarios, probada en computadora vieja.</li>
+      <li><strong>Dinero:</strong> impuestos y banco confirmados en tu país; equilibrio calculado.</li>
+      <li><strong>Lanzamiento:</strong> precio, descuento, correo de ayuda, plan de correcciones; errores de más grave a menos grave, reseñas leídas, actualización pequeña preparada.</li>
+    </ul>
+    <FileDownload name="Lista de verificación del juego de plataformas 2D" href={`${base}downloads/checklist-platformer-2d-es.html`} type="HTML" description="Lista imprimible por fases, de la primera decisión y el motor al prototipo, los niveles, las pruebas con jugadores y la publicación." lang="es" />
+    <p>Dinero y Steam: solo si piensas vender.</p>
+    <FaqSection items={faqItems} lang="es" />
+    <h2 id="glosario">Glosario</h2>
+    <ul>
+      <li><strong>Comportamiento:</strong> reglas hechas para un objeto, sin código.</li>
+      <li><strong>Costo de reintentar:</strong> lo que una muerte te obliga a repetir.</li>
+      <li><strong>Evento:</strong> condición y acción: cuando pasa esto, haz esto otro.</li>
+      <li><strong>Dinero bruto:</strong> antes de Steam, impuestos, reembolsos y descuentos.</li>
+      <li><strong>Fotograma:</strong> una imagen fija.</li>
+      <li><strong>gd.games:</strong> sitio de GDevelop para publicar gratis con un enlace.</li>
+      <li><strong>Hitbox:</strong> rectángulo invisible que choca.</li>
+      <li><strong>Lista de deseos de Steam:</strong> juego guardado por interés, no una venta.</li>
+      <li><strong>Mecánica:</strong> acción principal del jugador.</li>
+      <li><strong>Mediana:</strong> valor del medio; mitad por debajo, mitad por encima.</li>
+      <li><strong>Objeto:</strong> pieza del juego; cada copia en la escena, una instancia.</li>
+      <li><strong>Profiler:</strong> muestra qué usa más tiempo por fotograma.</li>
+      <li><strong>Prototipo:</strong> versión de prueba jugable, corta, sin terminar.</li>
+      <li><strong>Punto de equilibrio:</strong> copias para recuperar un costo elegido.</li>
+      <li><strong>Tileset:</strong> piezas cuadradas reutilizables para niveles.</li>
+    </ul>
+    <h2 id="fuentes">Fuentes</h2>
+    <p>27 de diciembre de 2026; dinero ganado, estimaciones de terceros.</p>
+    <ul>
+      <li>SteamDB, diciembre de 2026: <a href="https://steamdb.info/stats/releases/?tagid=5379">https://steamdb.info/stats/releases/?tagid=5379</a></li>
+      <li>How To Market A Game, 27 de enero de 2026; datos del 4 de enero de 2026, VGInsights: <a href="https://howtomarketagame.com/2026/01/27/what-the-hell-happened-in-2025/">https://howtomarketagame.com/2026/01/27/what-the-hell-happened-in-2025/</a></li>
+      <li>Manalens, 18 de noviembre de 2026: <a href="https://manalens.dev/blog/how-to-market-a-platformer">https://manalens.dev/blog/how-to-market-a-platformer</a> y <a href="https://manalens.dev/blog/steam-genre-niche-data">https://manalens.dev/blog/steam-genre-niche-data</a></li>
+      <li>Games-Stats, diciembre de 2026: <a href="https://games-stats.com/steam/tags/">https://games-stats.com/steam/tags/</a> ; SteamPublisher, 27 de diciembre de 2026: <a href="https://steampublisher.com/indie-game-earnings">https://steampublisher.com/indie-game-earnings</a></li>
+      <li>Valve, Steam Direct, diciembre de 2026: <a href="https://partner.steamgames.com/doc/gettingstarted/appfee">https://partner.steamgames.com/doc/gettingstarted/appfee</a> ; «New Revenue Share Tiers», 30 de noviembre de 2018: 30 % en los primeros US$10 millones (sin URL directa confirmada).</li>
+      <li>itch.io, términos (cuenta desde los 13; publicar menor de 18, con consentimiento de madre, padre o tutor): <a href="https://itch.io/docs/legal/terms">https://itch.io/docs/legal/terms</a></li>
+      <li>GDevelop, términos y privacidad (sin regla para 13 a 17 años; menores de 13, solo con un adulto responsable de la cuenta): <a href="https://gdevelop.io/page/terms-and-conditions">https://gdevelop.io/page/terms-and-conditions</a> y <a href="https://gdevelop.io/page/privacy-policy">https://gdevelop.io/page/privacy-policy</a></li>
+      <li>GDevelop, documentación: <a href="https://wiki.gdevelop.io/gdevelop5/all-features/platform-behavior/reference/">https://wiki.gdevelop.io/gdevelop5/all-features/platform-behavior/reference/</a> , <a href="https://wiki.gdevelop.io/gdevelop5/objects/multitouch-joystick/">https://wiki.gdevelop.io/gdevelop5/objects/multitouch-joystick/</a> y <a href="https://wiki.gdevelop.io/gdevelop5/publishing/web/">https://wiki.gdevelop.io/gdevelop5/publishing/web/</a></li>
+    </ul>
+  </WikiLayout>
+</BaseLayout>

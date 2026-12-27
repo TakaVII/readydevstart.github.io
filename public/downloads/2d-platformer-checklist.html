@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>2D Platformer Checklist | Ready Dev Start</title>
+  <meta name="description" content="Printable phase-by-phase checklist for making a 2D platformer, from first decision to publishing.">
+  <style>
+    body {
+      font-family: Georgia, "Times New Roman", serif;
+      max-width: 720px;
+      margin: 2rem auto;
+      padding: 0 1.5rem;
+      color: #333;
+      line-height: 1.6;
+    }
+    .header {
+      text-align: center;
+      border-bottom: 2px solid #333;
+      padding-bottom: 1.25rem;
+      margin-bottom: 1.5rem;
+    }
+    .header .kicker {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: #999;
+      margin: 0;
+    }
+    .header h1 { font-size: 1.75rem; margin: 0.25rem 0; color: #111; }
+    .header p { font-size: 0.9rem; color: #666; margin: 0.25rem 0 0; }
+    h2 { font-size: 1.25rem; margin: 1.75rem 0 0.5rem; color: #111; }
+    p.intro { margin: 0 0 1rem; }
+    ul.checklist { list-style: none; padding-left: 0; margin: 0.5rem 0 0; }
+    ul.checklist li { margin-bottom: 0.45rem; }
+    ul.checklist label { display: flex; gap: 0.6rem; align-items: flex-start; cursor: pointer; }
+    ul.checklist input[type="checkbox"] {
+      width: 1.05rem; height: 1.05rem; margin-top: 0.3rem; flex: none;
+      accent-color: #333;
+    }
+    .footer {
+      border-top: 1px solid #ccc;
+      margin-top: 2rem;
+      padding-top: 1rem;
+      font-size: 0.9rem;
+      color: #666;
+    }
+    a { color: #1a4f8a; }
+    .print-hint { font-size: 0.85rem; color: #888; }
+    @media print {
+      body { margin: 0 auto; }
+      .print-hint { display: none; }
+      section { break-inside: avoid; }
+      a { color: #333; text-decoration: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="header">
+    <p class="kicker">Ready Dev Start · Genre Guides</p>
+    <h1>2D Platformer Checklist</h1>
+    <p>From first decision to publishing, phase by phase. By Ulises Rubino, December 27, 2026.</p>
+  </div>
+
+  <p class="intro">
+    Use this list with the full guide,
+    <a href="https://readydevstart.indiegameacademy.com/guides/how-to-make-a-2d-platformer/">How to Make a 2D Platformer</a>.
+    Check each item off as you finish it. If an item does not fit your goal, write down why you are skipping it instead of ignoring it.
+  </p>
+  <p class="print-hint">Tip: print this page or save it as a PDF from your browser.</p>
+
+  <section>
+    <h2>1. Decide</h2>
+    <ul class="checklist">
+      <li><label><input type="checkbox"> <span>Write down your goal: learn, build a portfolio piece, or try to sell the game. The scope is different for each one.</span></label></li>
+      <li><label><input type="checkbox"> <span>Pick the type: linear levels, precision, puzzle, combat, speed or an interconnected world. Note what that choice costs in content and checkpoints.</span></label></li>
+      <li><label><input type="checkbox"> <span>Set the scope (the size of the project) from the hours per week you really have, not from the game you wish you were making.</span></label></li>
+      <li><label><input type="checkbox"> <span>Describe your game in one sentence: what your character does that is different. If you plan to sell it, that difference should read in a 3 second GIF.</span></label></li>
+      <li><label><input type="checkbox"> <span>Decide now what you will cut first if you run out of time.</span></label></li>
+      <li><label><input type="checkbox"> <span>If selling is the goal, look at the current market numbers for 2D platformers before building the full game.</span></label></li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>2. Engine</h2>
+    <ul class="checklist">
+      <li><label><input type="checkbox"> <span>Pick the engine for your case: you already code, you do not code, you want web, or you want a job skill. Write down why.</span></label></li>
+      <li><label><input type="checkbox"> <span>Confirm the engine exports to the platform where you will share or sell the game, and test an empty export.</span></label></li>
+      <li><label><input type="checkbox"> <span>Set up version control and make your first commit before building anything you care about.</span></label></li>
+      <li><label><input type="checkbox"> <span>Write a short one-pager or game design doc: goal, main mechanic, scope, and what is out of scope.</span></label></li>
+      <li><label><input type="checkbox"> <span>Plan the art load honestly: character animations, tileset (the set of reusable level pieces), backgrounds, and hours per level.</span></label></li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>3. Prototype</h2>
+    <ul class="checklist">
+      <li><label><input type="checkbox"> <span>Build movement and jumping in a plain test scene, with no final art.</span></label></li>
+      <li><label><input type="checkbox"> <span>Tune the jump by result: height in tiles and time to the top of the arc, then derive the numbers.</span></label></li>
+      <li><label><input type="checkbox"> <span>Add coyote time (a short grace period to jump after leaving a ledge) and jump buffering (remembering a jump pressed slightly early).</span></label></li>
+      <li><label><input type="checkbox"> <span>Add variable jump height: releasing the button early makes a shorter jump.</span></label></li>
+      <li><label><input type="checkbox"> <span>Set the camera: dead zone, lookahead in the direction of movement, and no sudden snaps.</span></label></li>
+      <li><label><input type="checkbox"> <span>Check that moving around is already fun with placeholder art. If it is not, fix the movement before making levels.</span></label></li>
+      <li><label><input type="checkbox"> <span>Export a playable build (a compiled, playable version of the game) and share it with a link.</span></label></li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>4. Level</h2>
+    <ul class="checklist">
+      <li><label><input type="checkbox"> <span>Make one short level first: character, jump, one hazard, one checkpoint, a goal, menu and pause.</span></label></li>
+      <li><label><input type="checkbox"> <span>Teach without text: present each idea in a safe space, develop it, twist it, then close the level.</span></label></li>
+      <li><label><input type="checkbox"> <span>Keep foreground and background easy to tell apart, so players can read where they can stand.</span></label></li>
+      <li><label><input type="checkbox"> <span>Place checkpoints according to the cost of retrying, not at fixed distances.</span></label></li>
+      <li><label><input type="checkbox"> <span>Measure gaps and ledges against your actual jump, with a small margin for new players.</span></label></li>
+      <li><label><input type="checkbox"> <span>Separate what the prototype needs from what publishing needs, and build the prototype list first.</span></label></li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>5. Playtest</h2>
+    <ul class="checklist">
+      <li><label><input type="checkbox"> <span>Watch players without explaining the controls. Note where they get stuck, die or quit.</span></label></li>
+      <li><label><input type="checkbox"> <span>Record the exact moment each problem happens, not just a general impression.</span></label></li>
+      <li><label><input type="checkbox"> <span>Check difficulty against the cost of retrying: hard is fine, slow retries are not.</span></label></li>
+      <li><label><input type="checkbox"> <span>Add assist options separately from difficulty, so more players can finish.</span></label></li>
+      <li><label><input type="checkbox"> <span>Fix the most common problems first, then playtest again with new players.</span></label></li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>6. Publish</h2>
+    <ul class="checklist">
+      <li><label><input type="checkbox"> <span>Share a playable link first (web or itch.io) and see if strangers finish it.</span></label></li>
+      <li><label><input type="checkbox"> <span>If you sell on Steam, open the store page early and treat wishlists (players saving the game for later) as a range, not a promise of sales.</span></label></li>
+      <li><label><input type="checkbox"> <span>Decide on a demo and festivals only if they fit your scope and schedule.</span></label></li>
+      <li><label><input type="checkbox"> <span>Set the price from the content you actually have, and write down your assumptions: discount, refunds, taxes and the store fee.</span></label></li>
+      <li><label><input type="checkbox"> <span>Prepare a press kit, screenshots and a short GIF that shows the hook in the first 3 seconds.</span></label></li>
+      <li><label><input type="checkbox"> <span>Verify how you will get paid from your country before launch day, including tax forms.</span></label></li>
+      <li><label><input type="checkbox"> <span>Keep a backup of the release build and a short list of known issues for launch day.</span></label></li>
+    </ul>
+  </section>
+
+  <div class="footer">
+    <p>
+      From <a href="https://readydevstart.indiegameacademy.com/guides/">Genre Guides</a> on Ready Dev Start,
+      a free game development wiki by Indie Game Academy.
+    </p>
+  </div>
+
+</body>
+</html>

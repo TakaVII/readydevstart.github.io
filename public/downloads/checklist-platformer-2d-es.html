@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lista de verificación del juego de plataformas 2D (platformer) | Ready Dev Start</title>
+  <meta name="description" content="Lista imprimible por fases para hacer un juego de plataformas 2D (platformer), de la primera decisión a publicar.">
+  <style>
+    body {
+      font-family: Georgia, "Times New Roman", serif;
+      max-width: 720px;
+      margin: 2rem auto;
+      padding: 0 1.5rem;
+      color: #333;
+      line-height: 1.6;
+    }
+    .header {
+      text-align: center;
+      border-bottom: 2px solid #333;
+      padding-bottom: 1.25rem;
+      margin-bottom: 1.5rem;
+    }
+    .header .kicker {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: #999;
+      margin: 0;
+    }
+    .header h1 { font-size: 1.75rem; margin: 0.25rem 0; color: #111; }
+    .header p { font-size: 0.9rem; color: #666; margin: 0.25rem 0 0; }
+    h2 { font-size: 1.25rem; margin: 1.75rem 0 0.5rem; color: #111; }
+    p.intro { margin: 0 0 1rem; }
+    ul.checklist { list-style: none; padding-left: 0; margin: 0.5rem 0 0; }
+    ul.checklist li { margin-bottom: 0.45rem; }
+    ul.checklist label { display: flex; gap: 0.6rem; align-items: flex-start; cursor: pointer; }
+    ul.checklist input[type="checkbox"] {
+      width: 1.05rem; height: 1.05rem; margin-top: 0.3rem; flex: none;
+      accent-color: #333;
+    }
+    .footer {
+      border-top: 1px solid #ccc;
+      margin-top: 2rem;
+      padding-top: 1rem;
+      font-size: 0.9rem;
+      color: #666;
+    }
+    a { color: #1a4f8a; }
+    .print-hint { font-size: 0.85rem; color: #888; }
+    @media print {
+      body { margin: 0 auto; }
+      .print-hint { display: none; }
+      section { break-inside: avoid; }
+      a { color: #333; text-decoration: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="header">
+    <p class="kicker">Ready Dev Start · Guías por género</p>
+    <h1>Lista de verificación del juego de plataformas 2D (platformer)</h1>
+    <p>De la primera decisión a publicar, fase por fase. Por Ulises Rubino, 27 de diciembre de 2026.</p>
+  </div>
+
+  <p class="intro">
+    Usa esta lista junto con la guía completa,
+    <a href="https://readydevstart.indiegameacademy.com/es/guias/como-hacer-un-platformer-2d/">Cómo hacer un juego de plataformas 2D (platformer)</a>.
+    Marca cada punto cuando lo termines. Si un punto no encaja con tu objetivo, escribe por qué lo saltas en vez de ignorarlo.
+  </p>
+  <p class="print-hint">Consejo: imprime esta página o guárdala como PDF desde tu navegador.</p>
+
+  <section>
+    <h2>1. Decidir</h2>
+    <ul class="checklist">
+      <li><label><input type="checkbox"> <span>Escribe tu objetivo: aprender, hacer una pieza de portafolio o intentar vender el juego. El alcance es distinto en cada caso.</span></label></li>
+      <li><label><input type="checkbox"> <span>Elige el tipo: niveles lineales, precisión, rompecabezas, combate, velocidad o un mundo interconectado. Anota qué cuesta esa elección en contenido y puntos de control.</span></label></li>
+      <li><label><input type="checkbox"> <span>Define el alcance (el tamaño del proyecto) según las horas por semana que de verdad tienes, no según el juego que quisieras estar haciendo.</span></label></li>
+      <li><label><input type="checkbox"> <span>Describe tu juego en una frase: qué hace tu personaje que sea distinto. Si piensas venderlo, esa diferencia debería entenderse en un GIF de 3 segundos.</span></label></li>
+      <li><label><input type="checkbox"> <span>Decide ahora qué recortarás primero si te falta tiempo.</span></label></li>
+      <li><label><input type="checkbox"> <span>Si el objetivo es vender, revisa las cifras actuales del mercado de juegos de plataformas 2D antes de construir el juego completo.</span></label></li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>2. Motor</h2>
+    <ul class="checklist">
+      <li><label><input type="checkbox"> <span>Elige el motor según tu caso: ya programas, no programas, quieres web o quieres una habilidad para trabajar. Escribe por qué.</span></label></li>
+      <li><label><input type="checkbox"> <span>Confirma que el motor exporta a la plataforma donde compartirás o venderás el juego, y prueba una exportación vacía.</span></label></li>
+      <li><label><input type="checkbox"> <span>Configura el control de versiones y haz tu primer registro antes de construir algo que te importe.</span></label></li>
+      <li><label><input type="checkbox"> <span>Escribe un resumen de una página (one-pager) o un documento de diseño de juego (GDD) corto: objetivo, mecánica principal, alcance y qué queda fuera.</span></label></li>
+      <li><label><input type="checkbox"> <span>Planifica la carga de arte con honestidad: animaciones del personaje, tileset (el conjunto de piezas reutilizables del nivel), fondos y horas por nivel.</span></label></li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>3. Prototipo</h2>
+    <ul class="checklist">
+      <li><label><input type="checkbox"> <span>Construye el movimiento y el salto en una escena de prueba simple, sin arte final.</span></label></li>
+      <li><label><input type="checkbox"> <span>Ajusta el salto por el resultado: altura en casillas (tiles) y tiempo hasta el punto más alto, y de ahí saca los números.</span></label></li>
+      <li><label><input type="checkbox"> <span>Agrega coyote time (un margen corto para saltar después de salir de una plataforma) y jump buffering (recordar un salto que se presionó un poco antes de tiempo).</span></label></li>
+      <li><label><input type="checkbox"> <span>Agrega altura variable del salto: soltar el botón antes produce un salto más corto.</span></label></li>
+      <li><label><input type="checkbox"> <span>Configura la cámara: zona muerta, anticipación en la dirección del movimiento y sin saltos bruscos.</span></label></li>
+      <li><label><input type="checkbox"> <span>Comprueba que moverse ya es divertido con arte temporal. Si no lo es, arregla el movimiento antes de hacer niveles.</span></label></li>
+      <li><label><input type="checkbox"> <span>Exporta una build (versión compilada y jugable del juego) y compártela con un enlace.</span></label></li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>4. Nivel</h2>
+    <ul class="checklist">
+      <li><label><input type="checkbox"> <span>Haz primero un nivel corto: personaje, salto, un peligro, un punto de control (checkpoint), una meta, menú y pausa.</span></label></li>
+      <li><label><input type="checkbox"> <span>Enseña sin texto: presenta cada idea en un espacio seguro, desarróllala, dale un giro y cierra el nivel.</span></label></li>
+      <li><label><input type="checkbox"> <span>Mantén el primer plano y el fondo fáciles de distinguir, para que se entienda dónde se puede pisar.</span></label></li>
+      <li><label><input type="checkbox"> <span>Ubica los puntos de control según el costo de reintentar, no a distancias fijas.</span></label></li>
+      <li><label><input type="checkbox"> <span>Mide los huecos y las plataformas contra tu salto real, con un margen pequeño para quien empieza.</span></label></li>
+      <li><label><input type="checkbox"> <span>Separa lo que necesita el prototipo de lo que necesita la publicación, y construye primero la lista del prototipo.</span></label></li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>5. Prueba con jugadores</h2>
+    <ul class="checklist">
+      <li><label><input type="checkbox"> <span>Observa a los jugadores sin explicarles los controles, en una prueba de juego (playtest). Anota dónde se traban, mueren o abandonan.</span></label></li>
+      <li><label><input type="checkbox"> <span>Registra el momento exacto de cada problema, no solo una impresión general.</span></label></li>
+      <li><label><input type="checkbox"> <span>Revisa la dificultad contra el costo de reintentar: difícil está bien, reintentos lentos no.</span></label></li>
+      <li><label><input type="checkbox"> <span>Agrega opciones de asistencia separadas de la dificultad, para que más personas puedan terminarlo.</span></label></li>
+      <li><label><input type="checkbox"> <span>Corrige primero los problemas más frecuentes y vuelve a probar con jugadores nuevos.</span></label></li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>6. Publicar</h2>
+    <ul class="checklist">
+      <li><label><input type="checkbox"> <span>Comparte primero un enlace jugable (web o itch.io) y mira si personas que no te conocen lo terminan.</span></label></li>
+      <li><label><input type="checkbox"> <span>Si vendes en Steam, abre la página de la tienda temprano y trata la lista de deseos de Steam (wishlist) como un rango, no como una promesa de ventas.</span></label></li>
+      <li><label><input type="checkbox"> <span>Decide sobre demo y festivales solo si encajan con tu alcance y tu cronograma.</span></label></li>
+      <li><label><input type="checkbox"> <span>Pon el precio según el contenido que de verdad tienes, y escribe tus supuestos: descuento, reembolsos, impuestos y comisión de la tienda.</span></label></li>
+      <li><label><input type="checkbox"> <span>Prepara un paquete de prensa (press kit), capturas y un GIF corto que muestre el gancho en los primeros 3 segundos.</span></label></li>
+      <li><label><input type="checkbox"> <span>Verifica cómo vas a cobrar desde tu país antes del lanzamiento, incluidos los formularios de impuestos.</span></label></li>
+      <li><label><input type="checkbox"> <span>Guarda una copia de respaldo de la build de lanzamiento y una lista corta de problemas conocidos para el día de salida.</span></label></li>
+    </ul>
+  </section>
+
+  <div class="footer">
+    <p>
+      De <a href="https://readydevstart.indiegameacademy.com/es/guias/">Guías por género</a> en Ready Dev Start,
+      una wiki gratuita de desarrollo de videojuegos de Indie Game Academy.
+    </p>
+  </div>
+
+</body>
+</html>

@@ -1,0 +1,461 @@
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import WikiLayout from "../../../layouts/WikiLayout.astro";
+import FaqSection from "../../../components/FaqSection.astro";
+import FileDownload from "../../../components/FileDownload.astro";
+const base = import.meta.env.BASE_URL;
+const description = "Decide the type and scope, pick an engine, make movement and jumping feel right, design levels that teach without text, playtest, and check the Steam numbers before selling a 2D platformer.";
+const summary = "For your first game, build a short 2D platformer: one character, one special move that makes it yours, a few small levels. Good for learning. Do not count on it for income.";
+const faqItems = [
+  {
+    "q": "How long does it take to make a 2D platformer?",
+    "a": "A prototype takes 20 to 60 hours, or 8 to 24 weeks at 2.5 hours a week. A complete short game by one person takes 300 to 700 hours. Plan on 12 to 24 months part time for a commercial game with original art."
+  },
+  {
+    "q": "How much does it cost to make a 2D platformer?",
+    "a": "Cash stays low with free tools, plus US$100 for Steam Direct if you sell on Steam (Valve, December 2026). Your hours cost more: 500 at US$15 is US$7,500 of your time."
+  },
+  {
+    "q": "Is a 2D platformer worth making for Steam?",
+    "a": "For learning, finishing, and portfolio at small scope, yes. As expected income, no. The median earns a few hundred dollars gross (Games-Stats and SteamPublisher, December 2026), and about 2 of every 1,000 platformers released in 2025 reached 1,000 reviews (How To Market A Game, 27 January 2026)."
+  },
+  {
+    "q": "What is coyote time?",
+    "a": "A grace period after leaving a ledge where jump still works. Start at 0.10 seconds, 6 frames."
+  },
+  {
+    "q": "How many wishlists do I need before launch?",
+    "a": "Valve publishes no required number. Plan on week one near 0.10 to 0.20 times launch wishlists, a rough range, so 100 might mean 10 to 20 copies."
+  },
+  {
+    "q": "Should my first platformer be a metroidvania?",
+    "a": "Only if you accept a long build, with a connected map, abilities reopening paths, and backtracking to test. About 11 of every 1,000 reached 1,000 reviews in 2025 (How To Market A Game, 27 January 2026). A short linear game teaches the same skills with far less risk."
+  }
+];
+---
+
+<BaseLayout title="How to Make a 2D Platformer: Design to Publishing" description={description} activeNav="guides" author="Ulises Rubino" datePublished="2026-12-27" dateModified="2026-12-27" verifiedDate="2026-12-27" image="/assets/platformer-guide-og.png" imageAlt="Illustration for the guide on how to make a 2D platformer, from design to publishing">
+  <WikiLayout title="How to make a 2D platformer" activeNav="guides" activeSidebar="2d-platformer-guide" summary={summary}>
+    <nav aria-label="Contents" class="card" style="margin-bottom: 1.5rem;">
+      <h2 style="margin-top: 0;">Contents</h2>
+      <ol>
+        <li><a href="#start-from-your-situation">Start from your situation</a></li>
+        <li><a href="#first-decide-what-kind-of-2d-platformer-to-make-and-how-long-it-takes">1. First decide what kind of 2D platformer to make, and how long it takes</a></li>
+        <li><a href="#pick-an-engine-for-your-situation">2. Pick an engine for your situation</a></li>
+        <li><a href="#your-idea-in-one-sentence-what-your-character-does-differently">3. Your idea in one sentence: what your character does differently</a></li>
+        <li><a href="#make-moving-and-jumping-feel-good">4. Make moving and jumping feel good</a></li>
+        <li><a href="#build-your-first-playable-level-step-by-step">5. Build your first playable level, step by step</a></li>
+        <li><a href="#design-levels-that-teach-without-text">6. Design levels that teach without text</a></li>
+        <li><a href="#scope-time-and-cost-based-on-your-hours">7. Scope, time, and cost based on your hours</a></li>
+        <li><a href="#playtesting-accessibility-and-common-mistakes">8. Playtesting, accessibility, and common mistakes</a></li>
+        <li><a href="#is-a-2d-platformer-worth-making-for-steam">9. Is a 2D platformer worth making for Steam?</a></li>
+        <li><a href="#publishing-in-stages-link-itch-io-demo-and-steam">10. Publishing in stages: link, itch.io, demo, and Steam</a></li>
+        <li><a href="#faq">Frequently asked questions</a></li>
+        <li><a href="#glossary">Glossary</a></li>
+        <li><a href="#sources">Sources</a></li>
+      </ol>
+    </nav>
+    <FileDownload name="2D Platformer Checklist" href={`${base}downloads/2d-platformer-checklist.html`} type="HTML" description="Printable phase-by-phase checklist, from first decision and engine choice to prototype, levels, playtesting and publishing." lang="en" />
+    <p>The money: line up every 2D platformer on Steam from lowest earnings to highest and take the middle game. That middle value is the <strong>median</strong>. Half earned less, half more. Games-Stats and SteamPublisher count the group slightly differently, so the middle game earned about US$177 to US$230 since launch. That is <strong>gross</strong>: Steam's share, taxes, refunds, and discounts still come out (checked December 2026).</p>
+    <p><strong>Scope</strong> is how much game you plan to make. A <strong>portfolio</strong> is finished work you can show people.</p>
+    <h2 id="start-from-your-situation">Start from your situation</h2>
+    <ul>
+      <li><strong>I want to code it in Godot.</strong> Start with the Indie Game Academy tutorial on <a href="https://indiegameacademy.com/how-to-make-a-smooth-movement-system-for-a-2d-platformer-in-godot/">smooth 2D platformer movement in Godot</a>. It covers two jump helpers too. <strong>Coyote time</strong> lets you jump a split second after running off an edge. <strong>Jump buffering</strong> remembers a press made just before landing and jumps on touchdown. Then read chapters 1, 4, and 5. This route needs a computer, as the steps assume a keyboard, mouse, and big screen.</li>
+      <li><strong>I do not code.</strong> Read chapter 2 first. GDevelop and Construct use visual rules: "when the player touches a coin, add one point." You still need chapters 1 and 3. Phone only? Start in the phone browser (chapter 2), then borrow a computer to place levels and export.</li>
+      <li><strong>I only have a few hours a week.</strong> Read chapters 1 and 7. Scope matters more than your engine, the software you build in, such as Godot or Unity.</li>
+      <li><strong>I want a portfolio project.</strong> A short game you finish will serve you better than a big one you abandon. Read chapters 1, 5, and 7.</li>
+      <li><strong>Can I sell it on Steam?</strong> Go to <a href="#is-a-2d-platformer-worth-making-for-steam">chapter 9</a>. It is crowded: 2,166 games with the 2D Platformer tag launched on Steam in 2025 (SteamDB, December 2026). A tag is a store-page label for the kind of game. A stricter count found 1,658, only 3 reaching 1,000 reviews (How To Market A Game, 27 January 2026). A review is a buyer's public rating, so 1,000 usually means many copies sold, a rough hit marker. Chapter 9 explains both totals.</li>
+    </ul>
+    <h3 id="three-goals-three-different-games">Three goals, three different games</h3>
+    <div class="table-wrapper">
+      <table>
+        <thead><tr><th>Your goal</th><th>Scope that fits</th><th>Time it usually takes</th><th>Typical result</th></tr></thead>
+        <tbody>
+          <tr><td>Learn</td><td>One character, 3 to 5 short levels, basic art</td><td>Weeks to a few months, a few hours a week</td><td>A shareable finished game</td></tr>
+          <tr><td>Publish your first game</td><td>Complete short game with menus, sound, ending</td><td>Several months, 5 to 10 hours a week</td><td>itch.io or web page, real feedback</td></tr>
+          <tr><td>Earn money on Steam</td><td>Carefully presented game, clear hook (what makes a stranger stop and look), people waiting before launch</td><td>12 to 24 months part-time, 6 to 12 full-time, own art (planning range, chapter 7)</td><td>Median: a few hundred dollars gross (Games-Stats and SteamPublisher, December 2026)</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>"People waiting" means followers, an email list, or players who saved the game on Steam. Part-time is roughly 10 to 20 hours a week. At 2 or 3, realistic with school, the same game takes more months. Chapter 7 shows the math.</p>
+    <h2 id="first-decide-what-kind-of-2d-platformer-to-make-and-how-long-it-takes">1. First decide what kind of 2D platformer to make, and how long it takes</h2>
+    <p>Decide the type and size before you code. A short game you finish teaches more than a large one you abandon.</p>
+    <p>A 2D platformer is running and jumping across platforms, seen from the side. Linear games have separate levels in order. A metroidvania has one connected map where new abilities open old paths, so you return to earlier areas, called backtracking. Precision games demand exact jumps and quick retries.</p>
+    <div class="table-wrapper">
+      <table>
+        <thead><tr><th>Type</th><th>What you build</th><th>Player finish time</th><th>Mistake that sinks it</th></tr></thead>
+        <tbody>
+          <tr><td>Linear levels</td><td>Separate levels, simple enemies, a goal each</td><td>30 minutes to 2 hours</td><td>Many levels before the jump feels good</td></tr>
+          <tr><td>Precision</td><td>Hard jumps, instant retries, close checkpoints (restart points)</td><td>1 to 4 hours, many deaths</td><td>Long walks back after each death</td></tr>
+          <tr><td>Metroidvania</td><td>Connected map, ability upgrades, backtracking, map screen</td><td>6 hours and up</td><td>Starting here; the map alone can eat a year</td></tr>
+          <tr><td>Puzzle platformer</td><td>One clever rule, levels built around it</td><td>1 to 3 hours</td><td>A rule that is fun once, then empty</td></tr>
+          <tr><td>Action or run-and-gun</td><td>Fighting and often shooting while moving, bosses, health rules</td><td>2 to 5 hours</td><td>Fighting built before movement</td></tr>
+          <tr><td>Slow exploration</td><td>Mood, places to discover, light challenges, story</td><td>1 to 3 hours</td><td>Pretty rooms with nothing to do</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Simple-looking types can demand the most work. Levels, enemies, art, and testing add up. Metroidvanias carry higher median prices on Steam, yet a big result stays unlikely, and the extra production cost is mostly your hours. Puzzle platformers cost less to build and tend to sell weakly, unless players spread clips of the central rule themselves.</p>
+    <p>Weekly hours set the limit. <strong>Polished</strong> means finished-looking and tested: real art and sound instead of placeholder shapes, working menus, no known crashes. At 2 or 3 hours a week, one polished level plus menus is a good first project. At 5, five polished linear levels is serious work. If hours and levels fight, cut levels.</p>
+    <h3 id="five-games-that-still-teach-the-basics">Five games that still teach the basics</h3>
+    <p>Super Mario Bros. (1985) teaches through the level: a simple enemy, room to jump over or land on it, then harder. Copy the order: show, practice, test.</p>
+    <p>Sonic the Hedgehog (1991): speed needs levels built for it, with room to build momentum, the speed you carry while moving.</p>
+    <p>Super Metroid (1994) is the connected-map reference: a locked door, a new ability hours later, then the return. Every ability must work in every room, and checking that is the cost.</p>
+    <p>Hollow Knight (2017): a small team can publish a huge metroidvania, after years of work and gathering an audience along the way.</p>
+    <p>Celeste (2018) forgives tiny timing mistakes with coyote time, jump buffering, close checkpoints, and assist options, settings that make the game easier.</p>
+    <h3 id="the-rule-for-your-first-project">The rule for your first project</h3>
+    <p>Make a short game excellent at one thing, and finish it. A tight 40-minute game with a great jump can find players, feedback, and a portfolio slot. A planned 15-hour game likely leaves an unfinished folder. Level Devil and Only Way is Down reached players with simple ideas.</p>
+    <h2 id="pick-an-engine-for-your-situation">2. Pick an engine for your situation</h2>
+    <p>Pick for your skills and goal today. Every option below can make a good platformer. See our <a href={`${base}equipment/game-engines/`}>game engines guide</a>.</p>
+    <p>An engine gives you an editor (where you place levels and objects), physics (built-in gravity and collisions), sound tools, and export buttons. Exporting makes a file or web page that runs without the editor. Visual rules start faster. Code starts slower, with full control later.</p>
+    <p><strong>Computer or phone?</strong> Plan on a computer. Godot, Unity, and GameMaker are installed programs, and these steps assume a keyboard, mouse, and big screen. Phone only? Construct runs in the browser and GDevelop has a web editor, so start there, but placing levels, exporting chapter 5's zip, and testing feel cramped on a small screen. Reading and planning work fine on a phone. Borrow a school, library, or family computer to build and export.</p>
+    <div class="table-wrapper">
+      <table>
+        <thead><tr><th>Engine</th><th>Pick it if</th><th>Code you write</th><th>Start today, no code?</th></tr></thead>
+        <tbody>
+          <tr><td>Godot</td><td>Free, light to install, strong at 2D</td><td>GDScript, Godot's own English-like language, easiest first language here</td><td>Yes, with the tutorial</td></tr>
+          <tr><td>Unity</td><td>Industry jobs, or you know C# ("C sharp")</td><td>C#, stricter, more symbols and rules, common in studio jobs</td><td>Harder, learn C# basics first</td></tr>
+          <tr><td>GameMaker</td><td>Fast 2D results, gentle start</td><td>Visual blocks, its own language, or both</td><td>Yes</td></tr>
+          <tr><td>GDevelop</td><td>No code, publish on web fast</td><td>Visual events; code optional</td><td>Yes</td></tr>
+          <tr><td>Construct</td><td>No code, browser editor</td><td>Visual events; code optional</td><td>Yes</td></tr>
+          <tr><td>Phaser (web)</td><td>Game runs in a browser from a link</td><td>JavaScript, the web's language, or TypeScript, the same plus error checks</td><td>No, assumes you code</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Godot is the default: free, strong 2D tools, and the <a href="https://indiegameacademy.com/how-to-make-a-smooth-movement-system-for-a-2d-platformer-in-godot/">IGA Godot movement tutorial</a> gives working code for the hardest part, the jump. Unity fits job goals or existing C#. Some GameMaker exports need paid plans, so check before counting on a free release. GDevelop and Construct are the no-code routes.</p>
+    <p>Unreal is a mostly 3D engine. Indie Game Academy's Level 2: Explore builds a 3D platformer in it, a separate course you do not need first.</p>
+    <p>Stick with your pick. Switching halfway restarts learning and levels. Cannot decide? Godot if you code a little, GDevelop if you do not.</p>
+    <h2 id="your-idea-in-one-sentence-what-your-character-does-differently">3. Your idea in one sentence: what your character does differently</h2>
+    <p>Write your idea in one sentence before building: the character, the special move, and the problem it creates or solves. Without that, you have a place or a mood, not a game yet.</p>
+    <p>Shape: "You are [character] who can [special move], and every level tests that move in a new way." Example: "You are a fox who can swap places with your shadow, and every level is a puzzle about where your shadow stands." Simpler: "You are a cat climbing rooftops, and every level adds one new hazard." A hazard hurts you or sends you back, like spikes or a pit. No original move there, and that is fine. Clean basics are a complete goal.</p>
+    <p>Selling later? Save this test until after chapter 5, once you have a playable prototype. You do not need a GIF before building. Then try the 3-second GIF test: record your exported build with a screen recorder, trim to the best 3 seconds, convert with any free video-to-GIF tool. Show the move doing something clear and surprising to someone who knows nothing about the project. If they get it and want more within 3 seconds, you have a hook. If it needs explaining, it may still be fun and hard to sell. Chapter 9 shows the numbers.</p>
+    <p>Write the sentence with your scope numbers: levels, hours a week, engine, finish date. Our <a href={`${base}blueprints/one-pager/`}>one-pager template</a> holds both on one page. A <strong>prototype</strong> is a rough early version proving the main idea works. Save the full <a href={`${base}blueprints/game-design-doc/`}>game design document</a> until it does.</p>
+    <h2 id="make-moving-and-jumping-feel-good">4. Make moving and jumping feel good</h2>
+    <p>Describe the result first: "My character jumps 3 tiles high, reaches the top in about a third of a second, and a press a split second early or late still works."</p>
+    <p>A <strong>frame</strong> is one still image of the game. At the usual 60 per second, 0.05 seconds is 3 frames, 0.10 is 6, faster than a blink.</p>
+    <h3 id="design-the-jump-by-height-and-time">Design the jump by height and time</h3>
+    <p>A tile is one square of your level grid, say 32 by 32 pixels. The apex is the jump's highest point. Example: 3 tiles high, top in 0.35 seconds, about 21 frames.</p>
+    <p>Your engine needs gravity (how hard the game pulls you down; bigger means faster fall) and jump speed (how fast you leave the ground). Four steps, only multiplication and division:</p>
+    <p>Worked example, 3 tiles high, 32-pixel tiles, top in 0.35 seconds:</p>
+    <ol>
+      <li>Height in pixels: 3 × 32 = 96.</li>
+      <li>Time squared: ² means multiply the time by itself: 0.35 × 0.35 = 0.1225.</li>
+      <li>Gravity = 2 × height ÷ that: 2 × 96 = 192; 192 ÷ 0.1225 = about 1,570.</li>
+      <li>Jump speed = gravity × time: 1,570 × 0.35 = about 550.</li>
+    </ol>
+    <p>Write gravity 1,570 and jump speed 550. Ignore picturing the units (pixels per second, pixels per second squared) and just compare: higher gravity, faster fall. Same steps at 0.35 seconds: 2 tiles (64 pixels) gives about 1,045 and 366. Four tiles (128 pixels) gives about 2,090 and 732.</p>
+    <p>Where you type them:</p>
+    <ul>
+      <li><strong>Godot:</strong> Three words first. A <strong>scene</strong> is one saved piece of the game, like the player or a level, much like a page. A <strong>node</strong> is one item inside a scene, such as the character or camera, listed at the left. A <strong>script</strong> is the text file holding an item's rules. Open your player scene, click the player node in that list, then click the small scroll-shaped script icon beside its name. A variable is a named box holding one number, near the top, like <code>var gravity = 1570</code>. Change the number after the equals sign. Named differently? Search the script for "gravity".</li>
+      <li><strong>GDevelop:</strong> double-click your player object, open Behaviors, add or open Platformer character. A behavior is a ready-made set of movement rules attached to an object, no code needed. Type your numbers into Gravity and Jump speed.</li>
+      <li><strong>GameMaker:</strong> the same numbers live in your movement code or visual blocks.</li>
+    </ul>
+    <p>Reaching higher in the same time feels snappy. Taking more time to reach the same height feels floaty, like jumping on the Moon.</p>
+    <h3 id="five-helpers-that-forgive-small-mistakes">Five helpers that forgive small mistakes</h3>
+    <p>Coyote time and jump buffering (defined at the top) forgive pressing just after leaving a ledge, and just before landing.</p>
+    <p>Variable jump height: tap for a short hop, hold for the full jump. Engines do this one of two ways, and you need only one. Either holding keeps you rising longer, or releasing early cuts upward speed. Use whichever your tutorial or behavior gives you, not both.</p>
+    <p>Corner correction: bumping a block corner overhead by a few pixels shifts you sideways past it instead of stopping the jump. It needs extra code, so skip it until playtesters hit corners (chapter 8).</p>
+    <p>A camera dead zone is a box mid-screen where the character moves before the camera follows. In Godot, click the Camera2D node, find Drag in the Inspector (settings panel), and turn on Horizontal and Vertical. Leave the four margins (left, right, top, bottom) at 0.2, already filled in. The camera then waits until you move a short step from center. Follows too late? Lower them to 0.1. Twitchy? Raise them a little. Bigger margins mean a bigger dead zone and later follow. In GDevelop, a plain follow camera is fine at first. Add a dead zone later only if it feels jumpy. Lookahead, showing more of your facing direction, is optional polish.</p>
+    <div class="table-wrapper">
+      <table>
+        <thead><tr><th>Moment</th><th>Press</th><th>Result</th></tr></thead>
+        <tbody>
+          <tr><td>Just ran off a ledge</td><td>Jump, 0.05 s late (3 frames)</td><td>Coyote time allows it</td></tr>
+          <tr><td>Falling, about to land</td><td>Jump, 0.05 s early (3 frames)</td><td>Buffer triggers it on landing</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <h3 id="starting-values-with-units">Starting values, with units</h3>
+    <p>Celeste's player code is public and most values below come from it. The buffer row is a starting value, about 4 frames. Celeste uses 8-pixel tiles, so copy proportions: half a tile there is 16 pixels with 32-pixel tiles.</p>
+    <div class="table-wrapper">
+      <table>
+        <thead><tr><th>Setting</th><th>Celeste reference</th><th>Write this number first</th></tr></thead>
+        <tbody>
+          <tr><td>Coyote time</td><td>0.10 s (6 frames)</td><td>0.10</td></tr>
+          <tr><td>Jump buffer</td><td>About 0.07 to 0.08 s (4 to 5 frames)</td><td>0.10</td></tr>
+          <tr><td>Variable jump hold</td><td>Up to 0.20 s (12 frames) of continued rise</td><td>0.15 if your engine uses hold time. If it cuts speed on release, none</td></tr>
+          <tr><td>Apex gravity</td><td>Half gravity near the top, jump held</td><td>Half your gravity (785 from 1,570), if your engine has that box</td></tr>
+          <tr><td>Corner correction</td><td>4 px, half an 8 px tile</td><td>Nothing yet. Later, up to half a tile sideways (16 px with 32 px tiles)</td></tr>
+          <tr><td>Jump height</td><td>About 3.5 tiles</td><td>3 tiles (96 px with 32 px tiles)</td></tr>
+          <tr><td>Time to apex</td><td>About 0.35 s (21 frames)</td><td>0.35</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Half gravity near the apex gives hang time to steer your landing. If your engine has no apex gravity box, skip this setting. Nothing is broken.</p>
+    <h3 id="tune-in-a-test-scene-one-change-at-a-time">Tune in a test scene, one change at a time</h3>
+    <p>A test scene is a plain testing room: flat floor, ledges of 1, 2, and 3 tiles, growing gaps, a low ceiling. Tune in order: height and time to apex, tap versus hold, coyote time and buffering, camera last. Change one value, note the result.</p>
+    <h2 id="build-your-first-playable-level-step-by-step">5. Build your first playable level, step by step</h2>
+    <p>Eight pieces make your first playable version: running character, fair jump, one short level, one hazard, one checkpoint, a goal, menu with pause, and an exported build shared by link. A <strong>build</strong> is the playable version coming out of the editor. Build in that order, in plain shapes, and hold off on a second mechanic until a friend finishes unaided.</p>
+    <p>These steps make a prototype: one 30 to 60 second level, plain shapes, no saving or settings, at chapter 7's 20 to 60 hours. A complete 30 to 90 minute game takes 300 to 700 hours. Those hundreds buy more levels, finished art, and polish.</p>
+    <h3 id="the-eight-steps">The eight steps</h3>
+    <p><strong>Step 1: character.</strong> Plain rectangle or simple sprite, the picture standing for your character. Starts and stops should be quick: full speed in about a tenth of a second (6 frames), or it feels like ice. To check, screen-record a start from standing still, step through frame by frame, and count until distance per frame stops growing. Around 6 is the target. Twenty or more is ice. Hard to measure on a phone? Skip counting and trust the starting value below plus feel. In no-code engines, open the same behavior panel where you typed gravity and jump speed (Platformer character in GDevelop, Platform in Construct) and find Acceleration, how fast speed builds up. The number already there tells you the unit. Hundreds or thousands means pixels per second squared, so write 2,500. A small decimal or seconds means a time, so write 0.10. In Godot, search the script for an acceleration variable, same rule.</p>
+    <p><strong>Step 2: jump.</strong> Add chapter 4's jump now, before levels exist to retest.</p>
+    <p><strong>Step 3: short level.</strong> 30 to 60 seconds, plain blocks: flat start, steps up, one gap, a drop. Play it slowly, as a new player. Boring to cross? Shorten it.</p>
+    <p><strong>Step 4: one hazard.</strong> Exactly one kind, like spikes or a pit, sending the player back to the last checkpoint or start. Restart within about a second. Danger gets a shape and color used for nothing else.</p>
+    <p><strong>Step 5: one checkpoint.</strong> A spot halfway through, after the hardest jump so far, that becomes the new restart point and visibly activates (color or sound).</p>
+    <p><strong>Step 6: goal.</strong> A door, flag, or glowing exit ending the level: "Level complete" plus restart.</p>
+    <p><strong>Step 7: menu and pause.</strong> Start screen with play. Pause with resume, restart, quit. Plain and working.</p>
+    <p><strong>Step 8: export and share.</strong> Export for the web if your engine allows. On itch.io you need a free account first. Check its age rule at sign-up, and if you are under the age allowed for an account or payments, a parent or guardian must be involved. Upload the web export as a zip (one compressed file holding the whole export, index.html at the top level, not buried in a folder), tick the option saying it will be played in the browser, and you get a link. Send it to two or three people. Watch one play unexplained. Hesitation, falls, and questions mark your fixes.</p>
+    <h3 id="prototype-versus-publishing">Prototype versus publishing</h3>
+    <div class="table-wrapper">
+      <table>
+        <thead><tr><th>Piece</th><th>Prototype</th><th>Publishing</th></tr></thead>
+        <tbody>
+          <tr><td>Movement and jump helpers</td><td>Required</td><td>Required, tuned with playtesters (people you watch play to spot confusion)</td></tr>
+          <tr><td>Levels</td><td>One short level</td><td>Set with rising difficulty</td></tr>
+          <tr><td>Hazard and checkpoint</td><td>One of each</td><td>Several kinds, placed by retry cost</td></tr>
+          <tr><td>Menu, pause, restart</td><td>Basic</td><td>Polished, sound and control settings</td></tr>
+          <tr><td>Sound</td><td>Optional placeholder beeps</td><td>Music and effects, volume control</td></tr>
+          <tr><td>Art</td><td>Plain shapes</td><td>Finished sprites, tiles, backgrounds</td></tr>
+          <tr><td>Save progress</td><td>Not needed</td><td>Expected</td></tr>
+          <tr><td>Builds</td><td>One web export, link</td><td>Tested build per promised platform (web, Windows, phone)</td></tr>
+          <tr><td>Store page</td><td>A shareable link is enough</td><td>Screenshots, description, trailer or GIF</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <h3 id="three-exits-from-the-same-build">Three exits from the same build</h3>
+    <p>Beginner: stop at the shared link. Portfolio: polish what a reviewer sees first (menu, sounds, a page on what you built), one to three tidy levels. Little time: cut levels before jump helpers or exporting. Six one-hour sessions, the last only for exporting, works.</p>
+    <h2 id="design-levels-that-teach-without-text">6. Design levels that teach without text</h2>
+    <p>Show an idea where failure costs nothing, let players practice, add a twist, then test fairly. Most levels then need no text.</p>
+    <h3 id="the-four-steps-of-a-teaching-level">The four steps of a teaching level</h3>
+    <p>Each mechanic (new action or obstacle) gets four steps:</p>
+    <div class="table-wrapper">
+      <table>
+        <thead><tr><th>Step</th><th>Moving platform example</th></tr></thead>
+        <tbody>
+          <tr><td>Introduce</td><td>Platform over flat ground, failing costs nothing</td></tr>
+          <tr><td>Develop</td><td>Platform crosses a pit, wide landing</td></tr>
+          <tr><td>Twist</td><td>Two platforms, opposite directions, timing changes</td></tr>
+          <tr><td>Close</td><td>One longer ride, solid ground, checkpoint</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Introduce teaches at zero risk. When a pit appears next, only danger changed. Skip the safe ride and players must learn and survive at once.</p>
+    <h3 id="make-the-important-things-easy-to-see">Make the important things easy to see</h3>
+    <p>Readability means telling solid, dangerous, and decoration apart at a glance. Solid ground gets a clear top edge. Hazards get a color and shape used nowhere else. Decoration stays dimmer in the background layer. A layer is one sheet of the picture stacked behind or in front of the gameplay sheet. Pick it when placing the object, or set its number, lower drawn further back. Test a screenshot shrunk to phone size. Fix contrast (brightness difference) wherever it takes effort.</p>
+    <h3 id="measure-the-level-in-jumps">Measure the level in jumps</h3>
+    <p>Measure your jump first: beside a tile-marked wall for maximum height, across flat floor for maximum distance. Build gaps and ledges as fractions of those.</p>
+    <div class="table-wrapper">
+      <table>
+        <thead><tr><th>Jump demand</th><th>Share of maximum</th><th>Use</th></tr></thead>
+        <tbody>
+          <tr><td>Easy gap</td><td>40 to 60 percent of max distance</td><td>Teaching, relaxed sections</td></tr>
+          <tr><td>Standard gap</td><td>60 to 80 percent</td><td>Normal play</td></tr>
+          <tr><td>Hard gap</td><td>80 to 90 percent</td><td>Tests, optional rewards</td></tr>
+          <tr><td>Required ledge</td><td>Up to 80 percent of max height</td><td>Normal climbs</td></tr>
+          <tr><td>Near-maximum ledge</td><td>90 percent and above</td><td>Optional secrets only</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>With numbers: a 5-tile maximum jump makes easy gaps 2 to 3 tiles, standard 3 to 4, hard about 4 to 4.5. A 3-tile-high jump means required ledges stay at 2 tiles or lower (80 percent of 3 is 2.4). A required jump at 100 percent fails whenever the player is a frame late. Save near-maximum demands for optional pickups, things you collect, like coins.</p>
+    <h3 id="checkpoints-follow-the-cost-of-a-retry">Checkpoints follow the cost of a retry</h3>
+    <p>Retry cost is what a death makes the player redo: distance, hard jumps, time. Checkpoint before a hard section and right after it, so only the hard part repeats. Back at the challenge within about 10 seconds of reappearing. Rarely repeat over 30 seconds of easy ground.</p>
+    <h3 id="one-level-two-versions">One level, two versions</h3>
+    <p>Weak version: first spikes at the bottom of a drop the player cannot see into, learning by dying, then spikes guarding a maximum-distance gap. Nothing impossible, all of it feeling rigged.</p>
+    <p>Stronger version: first spikes in a shallow pit beside flat ground, visible, safe path around. Then under an easy gap, then a standard one. Same spikes, same jump, different arrangement.</p>
+    <h3 id="art-and-sound-are-readability-and-they-cost-hours">Art and sound are readability, and they cost hours</h3>
+    <p>A character needs idle (standing still), run, jump, and fall poses, a hurt reaction, and a landing signal. Five effects cover a first game: jump, land, hurt, checkpoint, goal, plus mute.</p>
+    <p>A tileset is the set of square pieces making floors and walls. One tileset, two background layers: enough. Budget 1 to 3 hours to build a level from plain blocks, 3 to 8 more to decorate and playtest (watching others play, chapter 8). Ten levels: 40 to 110 hours of level work alone.</p>
+    <h2 id="scope-time-and-cost-based-on-your-hours">7. Scope, time, and cost based on your hours</h2>
+    <p>Plan from weekly hours you can repeat, then cut the game to fit. Allow 12 to 24 months part time, 6 to 12 full time, for a commercial game with original art. Some take 2 to 7 years. Nobody has surveyed all developers' hours, so treat these ranges as warnings, not averages. Yours could land well outside them. First games run slow.</p>
+    <p>Ranges assume one person doing everything. Count focused hours only: building along with a tutorial counts, watching without touching the project does not.</p>
+    <p>Before the tables: your first game is the prototype, one short level from chapter 5. Bigger scopes are later projects, not what you owe anyone now. At 2 or 3 hours a week, use the first column (2.5 hours a week). Skip the vertical slice, meant for showing a near-final piece to a publisher or team.</p>
+    <p>Your first game, the only row you need now:</p>
+    <div class="table-wrapper">
+      <table>
+        <thead><tr><th>Scope</th><th>Player gets</th><th>Hours</th><th>At 2.5 h/week</th><th>At 5 h/week</th><th>At 15 h/week</th></tr></thead>
+        <tbody>
+          <tr><td>Prototype</td><td>One move set, one test level, placeholder art</td><td>20 to 60 hours</td><td>8 to 24 weeks</td><td>4 to 12 weeks</td><td>2 to 4 weeks</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Later projects, only if you keep going. On a phone, skip this table until a bigger game is a real plan:</p>
+    <div class="table-wrapper">
+      <table>
+        <thead><tr><th>Scope</th><th>Player gets</th><th>Hours</th><th>At 2.5 h/week</th><th>At 5 h/week</th><th>At 15 h/week</th></tr></thead>
+        <tbody>
+          <tr><td>Vertical slice</td><td>One level at near-final quality</td><td>100 to 250 hours</td><td>40 to 100 weeks</td><td>20 to 50 weeks</td><td>7 to 17 weeks</td></tr>
+          <tr><td>Short game</td><td>Complete 30 to 90 minute game: menus, saving, settings, ending</td><td>300 to 700 hours</td><td>120 to 280 weeks</td><td>60 to 140 weeks</td><td>20 to 47 weeks</td></tr>
+          <tr><td>Commercial game</td><td>Several hours, more areas, bosses, marketing, support after launch</td><td>1,000 to 2,500+ hours</td><td>400 to 1,000+ weeks</td><td>200 to 500+ weeks</td><td>67 to 167+ weeks</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>At 2 or 3 hours a week, aim at the prototype or one polished chapter 5 level and call that finished. Eight to 24 weeks is a real first game. Hundreds of hours describe complete multi-level games, a later project if you still want one.</p>
+    <h3 id="a-workable-5-hour-week">A workable 5 hour week</h3>
+    <p>Two 2.5 hour sessions, or five of 1 hour. End each by writing the next task.</p>
+    <div class="table-wrapper">
+      <table>
+        <thead><tr><th>Work</th><th>Share</th><th>Minutes in 5 hours</th><th>Covers</th></tr></thead>
+        <tbody>
+          <tr><td>Levels and tuning</td><td>35%</td><td>About 105</td><td>Layouts, jump distances, difficulty. Tuning means adjusting numbers until they feel right</td></tr>
+          <tr><td>Code and systems</td><td>25%</td><td>About 75</td><td>Movement, menus, saving, bugs</td></tr>
+          <tr><td>Art and audio</td><td>25%</td><td>About 75</td><td>Animation, tiles, backgrounds, sounds</td></tr>
+          <tr><td>Testing and release</td><td>15%</td><td>About 45</td><td>Playtests, exports, store page, fixes. Release is everything needed to publish</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>At 2 or 3 hours a week, spread shares across a month: most sessions levels and code, one in four art and audio, testing whenever someone new can play. Art taking half your week means fewer levels.</p>
+    <h3 id="what-to-cut-first">What to cut first</h3>
+    <p>Cut content before movement quality, in this order:</p>
+    <ol>
+      <li>Extra areas repeating an idea in new colors.</li>
+      <li>Enemies that need new code and animation but teach the player nothing.</li>
+      <li>Story scenes, shops, skill trees (menus that open up abilities step by step), and collectibles.</li>
+      <li>Bosses. One boss players can read and learn is worth more than three rushed ones.</li>
+      <li>Level count, keeping the best version of each idea.</li>
+    </ol>
+    <p>Keep checkpoints, remappable controls (players change which button does what), pause, volume settings, and a clear ending.</p>
+    <h3 id="cash-cost-your-hours-and-opportunity-cost">Cash cost, your hours, and opportunity cost</h3>
+    <div class="table-wrapper">
+      <table>
+        <thead><tr><th>Cost</th><th>Example</th><th>How to count</th></tr></thead>
+        <tbody>
+          <tr><td>Cash out of pocket</td><td>Engine or asset licenses, Steam Direct fee, paid music (an asset is a ready-made piece, a license is permission to use it)</td><td>Money leaving your account</td></tr>
+          <tr><td>Your hours</td><td>500 hours at your chosen rate, such as US$15</td><td>Hours × rate</td></tr>
+          <tr><td>Opportunity cost</td><td>Paid work, study, or rest given up</td><td>Value of the best other use of that time</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Opportunity cost is what you lose choosing one use of time over another. No paid work to give up? Set your rate low or zero. Hours still count as learning. Pick a rate matching your life and write it down.</p>
+    <p>For a portfolio piece, finish with a playable link, 60 second video, three screenshots, one problem solved, your role and hours. Worked alone? Say so plainly: design, code, and art were all you.</p>
+    <h2 id="playtesting-accessibility-and-common-mistakes">8. Playtesting, accessibility, and common mistakes</h2>
+    <p>Watch people play unexplained. Explain first and you test your explanation, not the level.</p>
+    <p>Give one goal, "reach the flag," then stay quiet. Note stops, presses, deaths, exact quotes. Ask after: "What did you think that block would do?" Five new people, fix what repeats, test again fresh. Friends who watched you build cannot test first contact, meeting the game cold. Classmates, family, or a Discord over a shared link work.</p>
+    <h3 id="what-to-record">What to record</h3>
+    <div class="table-wrapper">
+      <table>
+        <thead><tr><th>Record</th><th>Why</th></tr></thead>
+        <tbody>
+          <tr><td>Time to first move and jump</td><td>Controls readable at a glance?</td></tr>
+          <tr><td>Deaths by room</td><td>Difficulty spikes, rooms where deaths jump</td></tr>
+          <tr><td>Waiting and backtracking</td><td>Often unclear goals</td></tr>
+          <tr><td>Buttons pressed by mistake</td><td>Control or prompt problems (a prompt says things like "Press E")</td></tr>
+          <tr><td>Where the player quits, exact quotes</td><td>Your real wall may come before the hard part, and player words name it</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <h3 id="difficulty-and-retry-cost">Difficulty and retry cost</h3>
+    <p>Retry cost (chapter 6) decides how fair hard jumps feel: beside a checkpoint, fair. After a two minute climb, punishment. Keep retries fast, since death animation and loading add cost. Ten deaths and still trying? Difficulty may be right. Quitting after three? Check retry cost and clarity before easing the jump.</p>
+    <h3 id="accessibility-and-assist-options">Accessibility and assist options</h3>
+    <p>Accessibility removes barriers to playing. Assist options adjust challenge. The first three fit any engine, the rest can wait:</p>
+    <ul>
+      <li>Remappable buttons, separate music and effects volume.</li>
+      <li>Screen shake and flashing reducible or off.</li>
+      <li>Hazards readable by contrast and shape, not color alone.</li>
+      <li>Extra health, slower speed, more checkpoints, longer coyote time.</li>
+    </ul>
+    <h3 id="symptom-likely-cause-test-and-fix">Symptom, likely cause, test, and fix</h3>
+    <div class="table-wrapper">
+      <table>
+        <thead><tr><th>Symptom</th><th>Likely cause</th><th>Test</th><th>Fix</th></tr></thead>
+        <tbody>
+          <tr><td>Jumps late at ledges</td><td>No grace period</td><td>Watch presses at marked ledges</td><td>Coyote time and jump buffering</td></tr>
+          <tr><td>Head hits clear-looking ceilings</td><td>Hitbox (invisible collision box) taller than drawing</td><td>View the box over the drawing. Godot: run the game, Debug, Visible Collision Shapes. GDevelop: collision masks editor</td><td>Shrink hitbox or redraw sprite</td></tr>
+          <tr><td>Catches on platform corners</td><td>Corner collisions block movement</td><td>Jump against corners</td><td>Corner correction nudging past</td></tr>
+          <tr><td>Spikes and pits unseen</td><td>Hazard colors match background</td><td>Screenshot for three seconds; ask what can hurt</td><td>Contrast up, outline hazards, quiet background</td></tr>
+          <tr><td>Lost with a new ability</td><td>Level never points back to locked path</td><td>Ask where they plan to go next</td><td>Landmarks, sight lines (goal visible from where they stand), safe practice room</td></tr>
+          <tr><td>Quits in one room</td><td>Retry cost high, or two new ideas at once</td><td>Deaths and time lost per attempt</td><td>Checkpoint closer; one idea at a time</td></tr>
+          <tr><td>Camera hides landing</td><td>Follows too late in falls</td><td>Record falls; when does floor appear?</td><td>Lookahead and dead zone</td></tr>
+          <tr><td>Stutters, freezing for split seconds</td><td>Heavy effects, oversized textures (image files on surfaces)</td><td>Weakest computer you can borrow</td><td>Engine profiler (built-in tool listing what uses most time each frame), under Debug or Profiler. Cut what it names</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <h2 id="is-a-2d-platformer-worth-making-for-steam">9. Is a 2D platformer worth making for Steam?</h2>
+    <p>Yes for learning, finishing, and portfolio at small scope. As income, no: the median is a few hundred dollars gross. A commercial attempt needs a hook understood in a short clip, an audience before launch, and hours you can afford to lose.</p>
+    <p>Valve, the company running Steam, publishes no sales per game. Games-Stats, SteamPublisher, and Manalens estimate this chapter's revenue figures from public signals (numbers anyone can see), mainly review and player counts. A cohort is the group counted together, such as 2025 releases. Tags blur things: a game can carry the 2D Platformer tag while being mainly a puzzle game.</p>
+    <p>That explains the introduction's two totals. SteamDB counts every game carrying the tag: 2,166 releases in 2025. How To Market A Game filtered stricter, keeping games where 2D platformer is a main identity: 1,658. Same year, two counting rules. Groups below describe one rough picture. Do not add them together.</p>
+    <h3 id="what-the-data-says">What the data says</h3>
+    <div class="table-wrapper">
+      <table>
+        <thead><tr><th>Question</th><th>Figure, source and date beside it</th><th>Who was counted</th></tr></thead>
+        <tbody>
+          <tr><td>How crowded is the tag?</td><td>2,166 releases in 2025 (SteamDB, read December 2026)</td><td>Every game with the tag</td></tr>
+          <tr><td>Median earnings?</td><td>About US$177 to US$230 lifetime gross. 83% under US$5,000, 83 of every 100 games (Games-Stats and SteamPublisher, December 2026)</td><td>Estimates. Games-Stats counts a wider tag set, SteamPublisher the strongest tags. Hence the range</td></tr>
+          <tr><td>How often a hit?</td><td>3 of 1,658 reached 1,000 reviews: 0.18%, about 2 of every 1,000 games. Across all Steam, 2.99%, about 30 of every 1,000 (How To Market A Game, 27 January 2026)</td><td>2025 releases, counted 4 January 2026 using VGInsights, which estimates Steam sales from public numbers like reviews. The author warns developers often tag wrongly</td></tr>
+          <tr><td>Median reviews?</td><td>Under 10. 2.9% reached 500+, about 29 of every 1,000 games, against 7.7% across all Steam, about 77 of every 1,000 (Manalens, 18 November 2026)</td><td>2022 to 2025 releases where 2D Platformer was among the seven best-fitting tags, public Steam data</td></tr>
+          <tr><td>Normal price?</td><td>Median paid price US$4.99, list price before discounts (Manalens, 18 November 2026)</td><td>Same 2022 to 2025 group. Large sellers often charge US$9.99 to US$19.99.</td></tr>
+          <tr><td>Wishlists into sales?</td><td>Week one near 0.10 to 0.20 times launch wishlists (rough planning range used in this guide)</td><td>Wide spread. Valve publishes no threshold.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>A wishlist is a saved "I may buy this later" click: 100 might mean 10 to 20 week-one copies, 10,000 might mean 1,000 to 2,000. Rough ranges, no promise.</p>
+    <p>Metroidvanias usually price higher, with a median near US$9.99, and their median earnings sit above the wider median. Odds stay low: about 1.1% reached 1,000 reviews in 2025, about 11 of every 1,000 games (How To Market A Game, 27 January 2026), and production costs more.</p>
+    <h3 id="break-even-math-with-visible-assumptions">Break-even math with visible assumptions</h3>
+    <p>Break-even: revenue covers your chosen cost. The example uses an adult rate to keep the method visible. Yours can be lower or zero.</p>
+    <ul>
+      <li>Time: 500 hours at US$15, so US$7,500 to recover. Price: US$9.99 before discounts.</li>
+      <li>Average discount 20%: × 0.80, keeping 80%.</li>
+      <li>Sales tax or VAT in the price, 15% average: ÷ 1.15. VAT is a consumption tax already inside the price. Steam removes it before splitting revenue.</li>
+      <li>Refunds 5%: × 0.95. Steam share 30% on the first US$10 million, you keep 70%: × 0.70.</li>
+    </ul>
+    <p>Why ÷ 1.15, not subtract 15%? Tax was added atop a smaller amount: US$100 before tax becomes US$115, and 115 ÷ 1.15 returns exactly 100. Subtracting 15% of 115 removes US$17.25, more than was added.</p>
+    <p>Net per copy (what you keep per sale): US$9.99 × 0.80 ÷ 1.15 × 0.95 × 0.70 = about US$4.62. Recovering US$7,500 needs about 1,623 copies. At 1,000 hours and US$20, target US$20,000, about 4,328 copies. At US$4.99, net is near US$2.31 and the 500 hour example needs about 3,247 copies. Regional pricing (lower prices where games cost less), bundles (several games as one package), keys (codes that open the game, sold outside Steam), and income tax move the real number, usually down. Compare your target with the medians, then decide.</p>
+    <p>Redo it with your numbers. Keep 0.80, 1.15, 0.95, and 0.70 unless your discount or tax guess changes. Only price, hours, and rate are yours:</p>
+    <ul>
+      <li>Your price: US$____ × 0.80 ÷ 1.15 × 0.95 × 0.70 = US$____ kept per copy.</li>
+      <li>Your cost: ____ hours × US$____ per hour = US$____. No paid work given up? Rate 0. Sales are a bonus, and the question is whether the hours were worth it as learning.</li>
+      <li>Copies needed: your cost ÷ amount kept per copy = ____ copies.</li>
+    </ul>
+    <p>The <a href={`${base}tools/steam-auditor/`}>Steam Auditor</a> checks a game's public signals (tags, reviews) and flags weak spots.</p>
+    <h2 id="publishing-in-stages-link-itch-io-demo-and-steam">10. Publishing in stages: link, itch.io, demo, and Steam</h2>
+    <p>Start with a link, use itch.io to check whether strangers care, and open a Steam page early only if selling there, with updates, clips, and a demo (free playable sample).</p>
+    <p>Age check before the money steps: under 18, selling and getting paid usually needs a parent or guardian. Some stores will not open a paid account for you alone. Free stages come first either way, so this does not block your first game.</p>
+    <h3 id="stage-1-a-link-people-can-open">Stage 1: a link people can open</h3>
+    <p>Send a build to five to ten people with one question: "Where did you stop playing?"</p>
+    <h3 id="stage-2-itch-io-or-your-own-page">Stage 2: itch.io or your own page</h3>
+    <p>This stage suits prototypes, jam games (made in days during a game jam), and short paid games. Include a playable build, three screenshots, controls, and known bugs (faults) listed honestly.</p>
+    <h3 id="stage-3-steam-page-demo-and-festivals">Stage 3: Steam page, demo, and festivals</h3>
+    <p>Open the page when capsule art (banner image representing your game in the store), screenshots, and a short clip show the hook unexplained. Wishlists need time.</p>
+    <p>For the demo, show the main move, end while the player wants more, and keep it stable (no crashing) on other computers. Online festivals (store events featuring many demos) only once it survives playtests.</p>
+    <p>Price from content and comparable games: a polished one hour can charge more than a rough five. Set the base price so 20% to 30% off still leaves an acceptable net per copy (chapter 9 math).</p>
+    <h3 id="getting-paid-from-latin-america">Getting paid from Latin America</h3>
+    <p>For Latin America, where bank and tax routes to Steam payouts can need extra checks. Others, skip to the checklist.</p>
+    <p>Steam Direct: US$100 per game, no free route onto Steam, fee not refundable. It becomes recoupable (paid back from earnings) after the game reaches US$1,000 in Adjusted Gross Revenue, Valve's term for revenue after adjustments like taxes and refunds, from Steam Store sales or in-app purchases (extra items sold inside the game). Most platformers earn far less than that, so plan on needing US$1,000 of store sales before any fee comes back.</p>
+    <p>Steamworks is Valve's developer website and account, separate from your player account: where you register the game, fill in tax forms, and give bank details. Withholding (tax held back by law), bank requirements, and payout routes (the path money takes to your account) vary by country, and by registering as a person (you as an individual) or a company (registered business). Check Steamworks documentation for your country before paying. Confirm your bank receives payouts in your legal name. No banking route is promised here for Venezuela or anywhere else. Forum workarounds stay unverified until Steamworks and your bank confirm in writing.</p>
+    <p>Checked 27 December 2026. Verify the fee, tax interview (Steam's online tax questions: who you are and where you live, so it can pay you legally), and payout details in Steamworks first.</p>
+    <h3 id="final-checklist-by-phase">Final checklist by phase</h3>
+    <p>Check each phase first:</p>
+    <div class="table-wrapper">
+      <table>
+        <thead><tr><th>Phase</th><th>Done when</th></tr></thead>
+        <tbody>
+          <tr><td>Prototype</td><td>A stranger moves, jumps, dies, respawns, and reaches the goal unaided</td></tr>
+          <tr><td>Scope lock</td><td>Levels, abilities, enemies, art list written and fitting weekly hours, no new features</td></tr>
+          <tr><td>Playtest</td><td>Five new players finished or quit at known points, repeated confusion fixed</td></tr>
+          <tr><td>Accessibility</td><td>Controls remap, volume splits, shake and flash reducible, hazards readable</td></tr>
+          <tr><td>Public build</td><td>Web or itch.io build runs on another computer, controls listed</td></tr>
+          <tr><td>Steam page</td><td>Capsule, screenshots, clip, tags, description show hook in seconds</td></tr>
+          <tr><td>Demo</td><td>Stable, clear end, feedback link, tested on weak hardware (older computer)</td></tr>
+          <tr><td>Money setup</td><td>Steamworks tax and bank confirmed for your country, break-even done</td></tr>
+          <tr><td>Launch</td><td>Price, discount plan, support email, patch plan ready (a patch is a post-launch fix)</td></tr>
+          <tr><td>After launch</td><td>Bugs sorted worst first, reviews read, update scope small</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <FileDownload name="2D Platformer Checklist" href={`${base}downloads/2d-platformer-checklist.html`} type="HTML" description="Printable phase-by-phase checklist, from first decision and engine choice to prototype, levels, playtesting and publishing." lang="en" />
+    <FaqSection items={faqItems} lang="en" />
+    <h2 id="glossary">Glossary</h2>
+    <ul>
+      <li><strong>Break-even:</strong> Sales point where revenue covers a chosen cost.</li>
+      <li><strong>Gross revenue:</strong> Before Steam's share, taxes, refunds, discounts.</li>
+      <li><strong>Hook:</strong> What makes a stranger stop and look.</li>
+      <li><strong>Median:</strong> Middle value, half below and half above.</li>
+      <li><strong>Polished:</strong> Finished-looking and tested, no placeholder shapes.</li>
+      <li><strong>Portfolio:</strong> Finished work you show people.</li>
+      <li><strong>Retry cost:</strong> What a mistake makes you redo.</li>
+      <li><strong>Scope:</strong> How much game you plan to make.</li>
+      <li><strong>Wishlist:</strong> A Steam save marking interest, not a sale.</li>
+    </ul>
+    <h2 id="sources">Sources</h2>
+    <p>Checked 27 December 2026. The Games-Stats, SteamPublisher, and Manalens figures are estimates.</p>
+    <ul>
+      <li>SteamDB, 2D Platformer releases summary, December 2026. <a href="https://steamdb.info/stats/releases/?tagid=5379">https://steamdb.info/stats/releases/?tagid=5379</a></li>
+      <li>How To Market A Game (Chris Zukowski), "What the hell happened in 2025?", 27 January 2026, sample 4 January 2026 from VGInsights. <a href="https://howtomarketagame.com/2026/01/27/what-the-hell-happened-in-2025/">https://howtomarketagame.com/2026/01/27/what-the-hell-happened-in-2025/</a></li>
+      <li>Manalens, "How to Market a Platformer on Steam", 18 November 2026, releases 2022 to 2025. <a href="https://manalens.dev/blog/how-to-market-a-platformer">https://manalens.dev/blog/how-to-market-a-platformer</a></li>
+      <li>Manalens, "Steam Genre and Niche Data (2026)", 18 November 2026, Games-Stats snapshot. <a href="https://manalens.dev/blog/steam-genre-niche-data">https://manalens.dev/blog/steam-genre-niche-data</a></li>
+      <li>Games-Stats, top Steam tags by sales and revenue, December 2026. <a href="https://games-stats.com/steam/tags/">https://games-stats.com/steam/tags/</a></li>
+      <li>SteamPublisher, "How much do indie games earn on Steam?", updated 27 December 2026. <a href="https://steampublisher.com/indie-game-earnings">https://steampublisher.com/indie-game-earnings</a></li>
+      <li>Valve, Steamworks documentation, Steam Direct fee, December 2026. <a href="https://partner.steamgames.com/doc/gettingstarted/appfee">https://partner.steamgames.com/doc/gettingstarted/appfee</a></li>
+      <li>Valve, "New Revenue Share Tiers", 30 November 2018: 30% on the first US$10 million per game. No direct URL confirmed, so none listed.</li>
+    </ul>
+  </WikiLayout>
+</BaseLayout>
