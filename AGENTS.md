@@ -135,3 +135,96 @@ aparición EN CADA PÁGINA (cada página se lee sola desde búsqueda).
   español cuando el título no se entiende solo, y se avisa el idioma.
 - Footer ES: juego de plataformas, no platformer a secas; lista de
   deseos de Steam, no wishlists a secas. Correo: date de baja, no cancela.
+
+## Glosario ES: decisiones Oleada 3 (67 roles, sims MX, CO, VE, España)
+
+- Título de página de rol: "Cómo ser <nombre ES corto> (<Name EN>): qué
+  hace, habilidades y portafolio | Ready Dev Start". Español primero: el
+  nombre en inglés primero frenaba a los sims sin inglés. esName corto y
+  sin paréntesis dentro (va en el encabezado y en la barra lateral); la
+  explicación larga va en el about. La description no promete cifras de
+  salario; los recursos de salarios son enlaces externos en inglés y los
+  montos suelen ser de EE. UU., decirlo antes de los botones.
+- FAQ: ninguna pregunta solo con el cargo en inglés; equivalencia en
+  español cercana, siempre.
+- junior -> junior (iniciales) la primera vez por página; puestos
+  afines, no cercanos; casos límite, no extremos; viñetas en tu
+  currículum, no puntos.
+- Calcos prohibidos en roles: siéntete cómodo con -> aprende a usar /
+  maneja con soltura (y sin masculino genérico dirigido al lector);
+  corriendo en un motor -> funcionando/integrado; limpio (código,
+  mallas, rigs) -> ordenado / sin errores; sensato -> adecuado;
+  presupuesto de polígonos/rendimiento -> límite; lecturas por insights
+  -> conclusiones/hallazgos; atrapante -> que enganche; se siente bien
+  por feel -> funciona bien; defender por champion -> velar por /
+  impulsar; descargas de información -> soltar toda la información de
+  golpe; escritura corta y con golpe -> breve y contundente;
+  compromisos que tomaste por trade-offs -> decisiones y sus ventajas y
+  desventajas; claves del juego -> códigos gratuitos del juego;
+  reseñas y avances -> reseñas y artículos previos al lanzamiento;
+  puntos de dolor -> problemas frecuentes; salud de servidores ->
+  estado de los servidores; piezas a entregar -> materiales que debes
+  entregar; desarmar una campaña/característica -> analizar/dividir;
+  familiarízate con -> aprende a usar; aprendizajes -> conclusiones;
+  responder por el presupuesto -> ser responsable de; ajustes de
+  balance -> ajustes de equilibrio; decisiones de cartera -> decisiones
+  sobre qué juegos aprobar, seguir o cancelar; se transfiere bien ->
+  sirve también para; velocidad de fotogramas -> tasa de fotogramas
+  (FPS); llamada de dibujo -> draw call con glosa; sobredibujo ->
+  overdraw con glosa; flujos de renderizado -> pipeline de
+  renderizado; herramientas personalizadas -> herramientas propias;
+  equilibrar el balance -> ajustar el balance; dirección y evasión ->
+  steering (guiado: perseguir, huir, esquivar); robots de prueba ->
+  pruebas automáticas; capas de depuración -> overlays de depuración;
+  perfilar/perfilado -> medir con el profiler (herramienta que muestra
+  qué parte del código tarda más); recursos de audio -> archivos de
+  sonido; talento de voz -> actores de voz; trabajo tercerizado ->
+  trabajo subcontratado; detrás de cámaras -> detrás de escena;
+  localización de fans -> localización hecha por fans; mesa de ayuda ->
+  herramientas de soporte; muchos sombreros -> cumplen varias
+  funciones.
+- stakeholders nunca "personas interesadas": se nombra a las partes
+  según contexto (dirección, socios, inversores, equipo, clientes).
+- Siglas que no coinciden con el español se explican en llano y la
+  sigla queda como término buscable, sin repetir "por su sigla en
+  inglés" en cada aparición: GOAP (el personaje arma un plan de
+  acciones), A* (algoritmo de ruta más corta), IA de utilidad (puntúa
+  opciones y elige la mejor), HLSL/GLSL (lenguajes de shaders), DAW
+  (programa de edición y producción de audio), CAT/LQA, MDA, KPI, CRM,
+  UTM, PR, ROI, PMP (certificación de gestión de proyectos).
+- "101" en títulos de recursos lleva glosa "(guía introductoria)".
+- Herramientas nombradas llevan su tipo en la primera mención o en la
+  lista (PureRef reúne referencias visuales; Marmoset Toolbag es un
+  visor en tiempo real; Twine/Ink/Yarn Spinner son de narrativa
+  interactiva; Crowdin/Phrase/Smartcat son plataformas de
+  localización; TestRail/Zephyr gestionan casos de prueba; Wwise/FMOD
+  son middleware de audio que conecta el sonido con el motor). Sin
+  precios ni "gratis" que el inglés no diga.
+- Equivalencias fijadas: concept artist -> artista conceptual;
+  storyboard artist -> artista de storyboard (guion gráfico como
+  explicación); VFX artist/animator -> artista/animador de efectos
+  visuales; UX/UI artist -> artista UX/UI; UX/UI designer -> diseñador
+  de experiencia e interfaz; game designer -> diseñador de juegos;
+  narrative designer -> diseñador narrativo; rigging artist -> artista
+  de rigging; foley artist -> artista de foley; voiceover artist ->
+  actor de voz; composer -> compositor de videojuegos; tester y
+  playtester quedan como término principal con glosa "probador" (el
+  esName de playtester es "probador de juego" para no duplicar el
+  título); customer support -> agente de soporte al jugador; LiveOps
+  engineer -> ingeniero LiveOps; publishing manager -> gerente de
+  publicación; user acquisition -> especialista en adquisición de
+  jugadores (conseguir jugadores nuevos con anuncios como explicación);
+  performance marketer -> especialista en publicidad por resultados;
+  community manager -> gestor de comunidad; network engineer ->
+  ingeniero de red (lo multijugador va en el about).
+- Aclaraciones tempranas que los sims pidieron: animador usa rigs,
+  rigging los construye; audio producer no compone como trabajo
+  principal; localization tester necesita leer el idioma de origen, el
+  español nativo solo no basta; QA analyst planifica y analiza, tester
+  ejecuta contra un plan, playtester comenta la experiencia; AI
+  programmer es lógica de enemigos hecha a mano, no IA generativa;
+  graphics programmer es programación con matemáticas, no arte;
+  operations manager se usa para LiveOps y para operaciones del
+  estudio; roles senior (executive producer, business development,
+  campaign/performance) se marcan como no primer puesto sin inventar
+  ruta junior.

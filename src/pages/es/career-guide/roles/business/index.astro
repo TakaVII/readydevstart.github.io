@@ -53,8 +53,8 @@ const courses = [
       <aside class="career-sidebar">
         <h2 class="card-heading">Roles de negocios</h2>
         {roles.map((r) => (
-          <a href={`${base}career-guide/roles/business/${r.slug}/`} class="card" style="padding: 0.75rem; margin-bottom: 0.5rem; text-decoration: none; display: block;">
-            <strong style="font-size: 0.9rem;">{r.name} (en inglés por ahora)</strong>
+          <a href={`${base}es/career-guide/roles/business/${r.slug}/`} class="card" style="padding: 0.75rem; margin-bottom: 0.5rem; text-decoration: none; display: block;">
+            <strong style="font-size: 0.9rem;">{r.name}</strong>
           </a>
         ))}
         <div style="margin-top: 1rem;">
@@ -65,10 +65,10 @@ const courses = [
       <div class="career-main">
         <div class="card-grid">
           {roles.map((role) => (
-            <a href={`${base}career-guide/roles/business/${role.slug}/`} class="card" style="text-decoration:none;">
+            <a href={`${base}es/career-guide/roles/business/${role.slug}/`} class="card" style="text-decoration:none;">
               <h2 class="card-heading">{role.name}</h2>
               <p>{role.description}</p>
-              <span class="btn btn-pink" style="font-size: 0.8rem; padding: 0.3rem 0.6rem; margin-top: 0.5rem; display: inline-block;">Ver rol (en inglés por ahora) &rarr;</span>
+              <span class="btn btn-pink" style="font-size: 0.8rem; padding: 0.3rem 0.6rem; margin-top: 0.5rem; display: inline-block;">Ver rol en español &rarr;</span>
             </a>
           ))}
         </div>

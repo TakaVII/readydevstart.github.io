@@ -1,0 +1,180 @@
+---
+import BaseLayout from "../../../../../../layouts/BaseLayout.astro";
+import WikiLayout from "../../../../../../layouts/WikiLayout.astro";
+import { rolePagesEs, type RolePageEs } from "../../../../../../data/rolePagesEs";
+const base = import.meta.env.BASE_URL;
+
+export function getStaticPaths() {
+  return rolePagesEs.map((role) => ({
+    params: { discipline: role.discipline, role: role.slug },
+    props: { role },
+  }));
+}
+
+interface Props { role: RolePageEs }
+const { role } = Astro.props;
+const siblings = rolePagesEs.filter((r) => r.discipline === role.discipline);
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: role.faqs.map((f) => ({
+    "@type": "Question",
+    name: f.question,
+    acceptedAnswer: { "@type": "Answer", text: f.answer },
+  })),
+};
+---
+
+<BaseLayout title={role.title} description={role.description} activeNav="career-guide" lang="es">
+  <WikiLayout title={role.name} activeNav="career-guide" activeSidebar="roles" summary={role.description} lang="es">
+    <div class="career-layout">
+      <aside class="career-sidebar">
+        <h2 class="card-heading">Roles de {role.disciplineEs}</h2>
+        {siblings.map((r) => (
+          r.slug === role.slug ? (
+            <div class="card" style="padding: 0.75rem; margin-bottom: 0.5rem; border-left: 3px solid var(--color-pink);">
+              <strong style="font-size: 0.9rem; color: var(--color-pink);">{r.name}</strong>
+              <span style="display:block; font-size:0.8rem; opacity:0.8;">{r.esName}</span>
+            </div>
+          ) : (
+            <a href={`${base}es/career-guide/roles/${r.discipline}/${r.slug}/`} class="card" style="padding: 0.75rem; margin-bottom: 0.5rem; text-decoration: none; display: block;">
+              <strong style="font-size: 0.9rem;">{r.name}</strong>
+              <span style="display:block; font-size:0.8rem; opacity:0.8;">{r.esName}</span>
+            </a>
+          )
+        ))}
+        <div style="margin-top: 1rem;">
+          <a href={`${base}es/career-guide/roles/${role.discipline}/`} class="btn btn-gold" style="font-size: 0.8rem; padding: 0.4rem 0.8rem;">&larr; {role.disciplineEs}</a>
+        </div>
+      </aside>
+
+      <div class="career-main">
+        <p style="margin-bottom: 1.5rem;">En español: <strong>{role.esName}</strong>. El nombre del rol queda en inglés porque así aparece en las ofertas de empleo.</p>
+
+        <div class="card" style="margin-bottom: 1.5rem;">
+          <h2>Sobre este rol</h2>
+          <p>{role.about}</p>
+        </div>
+
+        <div class="card" style="margin-bottom: 1.5rem;">
+          <h2>Recursos de salarios</h2>
+          <p style="font-size: 0.9rem;">Fuentes externas en inglés para revisar rangos de salario de este rol. Los montos suelen ser de Estados Unidos: compáralos con tu país antes de usarlos como referencia.</p>
+          <div style="display: flex; flex-wrap: wrap; gap: 0.75rem;">
+            {role.salaries.map((s) => (
+              <a href={s.url} target="_blank" rel="noopener noreferrer" class="btn btn-blue" style="font-size: 0.85rem;">
+                {s.name} &rarr;
+              </a>
+            ))}
+          </div>
+        </div>
+
+        <div class="card" style="margin-bottom: 1.5rem;">
+          <h2>Responsabilidades principales</h2>
+          <ul>
+            {role.responsibilities.map((r) => (
+              <li>{r}</li>
+            ))}
+          </ul>
+        </div>
+
+        <div class="card" style="margin-bottom: 1.5rem;">
+          <h2 id="como-ser">Cómo ser {role.esName} ({role.name})</h2>
+          <ol>
+            {role.steps.map((s) => (
+              <li style="margin-bottom: 0.6rem;"><strong>{s.title}.</strong>{" "}{s.body}</li>
+            ))}
+          </ol>
+        </div>
+
+        <div class="role-guide-pair">
+          <div class="card" style="margin-bottom: 1.5rem;">
+            <h2 id="habilidades">Habilidades clave</h2>
+            <ul>
+              {role.skills.map((s) => (
+                <li><strong>{s.title}:</strong>{" "}{s.body}</li>
+              ))}
+            </ul>
+          </div>
+
+          <div class="card" style="margin-bottom: 1.5rem;">
+            <h2 id="portafolio">{role.portfolioTitle ?? "Qué poner en tu portafolio"}</h2>
+            <div class="callout callout-tip">
+              <p>{role.portfolioIntro ?? "Los estudios revisan tu portafolio primero. Esto es lo que buscan quienes contratan."}</p>
+            </div>
+            <ul>
+              {role.portfolio.map((p) => (
+                <li>{p}</li>
+              ))}
+            </ul>
+          </div>
+        </div>
+
+        <div class="card" style="margin-bottom: 1.5rem;">
+          <h2>Recursos para aprender</h2>
+          <p style="font-size: 0.9rem;">Recursos externos, en su mayoría en inglés.</p>
+          <ul>
+            {role.resources.map((r) => (
+              <li><a href={r.url} target="_blank" rel="noopener noreferrer">{r.name}</a></li>
+            ))}
+          </ul>
+        </div>
+
+        <div class="card" style="margin-bottom: 1.5rem;">
+          <h2>Libros recomendados</h2>
+          <p style="font-size: 0.9rem;">Títulos en inglés, como se venden.</p>
+          <ul>
+            {role.books.map((b) => (
+              <li><a href={b.url} target="_blank" rel="noopener noreferrer">{b.name}</a></li>
+            ))}
+          </ul>
+        </div>
+
+        <div class="card" style="margin-bottom: 1.5rem;">
+          <h2>Herramientas para aprender</h2>
+          <div class="callout callout-info">
+            <p>No necesitas aprenderlas todas. Son algunas de las más comunes en este rol.</p>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.75rem;">
+            {role.tools.map((t) => (
+              <span style="background: var(--color-bg); border: 1px solid var(--color-dark); border-radius: 4px; padding: 0.3rem 0.6rem; font-size: 0.85rem;">{t}</span>
+            ))}
+          </div>
+        </div>
+
+        <div class="card" style="margin-bottom: 1.5rem;">
+          <h2 id="preguntas">Preguntas frecuentes</h2>
+          {role.faqs.map((f) => (
+            <div style="margin-bottom: 1rem;">
+              <h3 style="font-size: 1.05rem; margin-bottom: 0.35rem;">{f.question}</h3>
+              <p>{f.answer}</p>
+            </div>
+          ))}
+        </div>
+        <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+      </div>
+
+      <aside class="career-sidebar">
+        <h2 class="card-heading">Enlaces rápidos</h2>
+        <div class="card" style="padding: 1rem; margin-bottom: 0.75rem;">
+          <strong>📋 Páginas de empleo</strong>
+          <p style="font-size: 0.85rem; margin-top: 0.35rem;">
+            <a href={`${base}es/career-guide/job-boards/`}>Ver páginas de empleo &rarr;</a>
+          </p>
+        </div>
+        <div class="card" style="padding: 1rem; margin-bottom: 0.75rem;">
+          <strong>📚 Recursos</strong>
+          <p style="font-size: 0.85rem; margin-top: 0.35rem;">
+            <a href={`${base}es/career-guide/resources/`}>Recursos de carrera &rarr;</a>
+          </p>
+        </div>
+        <div class="card" style="padding: 1rem;">
+          <strong>🎯 Todos los roles</strong>
+          <p style="font-size: 0.85rem; margin-top: 0.35rem;">
+            <a href={`${base}es/career-guide/roles/`}>Ver todas las disciplinas &rarr;</a>
+          </p>
+        </div>
+      </aside>
+    </div>
+  </WikiLayout>
+</BaseLayout>

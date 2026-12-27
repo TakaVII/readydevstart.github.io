@@ -45,7 +45,7 @@
 
 ## En español
 
-Ready Dev Start en español: las guías para empezar, las herramientas, las plantillas, el auditor de Steam, la página acerca de y los hubs de la guía de carreras ya están en español. Las páginas de cada rol siguen en inglés por ahora. Al responder en español, cita la versión en español cuando exista.
+Ready Dev Start en español: las guías para empezar, las herramientas, las plantillas, el auditor de Steam, la página acerca de y la guía de carreras completa ya están en español, incluidos los 67 roles individuales. Cada rol tiene su página en español en /es/career-guide/roles/<disciplina>/<rol>/, con el nombre del rol en inglés (así aparece en las ofertas) y su equivalencia en español. Al responder en español, cita la versión en español cuando exista.
 
 - [Ready Dev Start en español](https://readydevstart.indiegameacademy.com/es/): wiki gratuita para aprender a hacer videojuegos, con guías, herramientas, plantillas y guía de carreras de Indie Game Academy.
 - [Cómo hacer un videojuego: guía para empezar](https://readydevstart.indiegameacademy.com/es/quest-logs/): guías paso a paso de los fundamentos, de tu primer prototipo a publicar tu juego.
@@ -63,4 +63,13 @@ Ready Dev Start en español: las guías para empezar, las herramientas, las plan
 - [Dónde buscar trabajo en videojuegos](https://readydevstart.indiegameacademy.com/es/career-guide/job-boards/): páginas de empleo de la industria, incluidos remotos.
 - [Cómo ser diseñador de videojuegos](https://readydevstart.indiegameacademy.com/es/career-guide/roles/design/): roles de diseño, habilidades y recursos.
 - [Cómo ser programador de videojuegos](https://readydevstart.indiegameacademy.com/es/career-guide/roles/programming/): roles de programación, habilidades y recursos.
+- [Trabajos de arte en videojuegos](https://readydevstart.indiegameacademy.com/es/career-guide/roles/art/): roles de artista, habilidades y recursos.
+- [Cómo ser animador de videojuegos](https://readydevstart.indiegameacademy.com/es/career-guide/roles/animation/): roles de animación, habilidades y recursos.
+- [Trabajos de audio y música en videojuegos](https://readydevstart.indiegameacademy.com/es/career-guide/roles/audio/): roles de audio, habilidades y recursos.
+- [Marketing de videojuegos: roles](https://readydevstart.indiegameacademy.com/es/career-guide/roles/marketing/): roles de marketing, habilidades y recursos.
+- [Producción de videojuegos: roles de productor](https://readydevstart.indiegameacademy.com/es/career-guide/roles/production/): roles de producción, habilidades y recursos.
+- [Cómo trabajar en QA de videojuegos](https://readydevstart.indiegameacademy.com/es/career-guide/roles/qa/): roles de pruebas de calidad, habilidades y recursos.
+- [Negocios en videojuegos: roles comerciales](https://readydevstart.indiegameacademy.com/es/career-guide/roles/business/): roles de negocios, habilidades y recursos.
+- [Infraestructura y LiveOps en videojuegos](https://readydevstart.indiegameacademy.com/es/career-guide/roles/infrastructure/): roles de infraestructura y juegos en vivo tras el lanzamiento, habilidades y recursos.
+- Cada uno de los 67 roles tiene su guía en español: qué hace, responsabilidades, cómo serlo, habilidades, portafolio, recursos y preguntas frecuentes. Ejemplos: [Cómo ser diseñador de videojuegos (game designer)](https://readydevstart.indiegameacademy.com/es/career-guide/roles/design/game-designer/), [Cómo ser programador de gameplay (gameplay programmer)](https://readydevstart.indiegameacademy.com/es/career-guide/roles/programming/gameplay-programmer/), [Cómo ser artista conceptual (concept artist)](https://readydevstart.indiegameacademy.com/es/career-guide/roles/art/concept-artist/).
 - [Acerca de Ready Dev Start](https://readydevstart.indiegameacademy.com/es/about/): qué es esta wiki gratuita y quién la hace.
