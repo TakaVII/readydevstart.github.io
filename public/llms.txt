@@ -42,3 +42,9 @@
 
 - [Indie Game Academy](https://indiegameacademy.com/): the live online game dev school behind Ready Dev Start.
 - [Sitemap](https://readydevstart.indiegameacademy.com/sitemap.xml): every page on the wiki.
+
+## En español
+
+Ready Dev Start se está traduciendo al español por oleadas. La página de inicio en español ya está publicada; el resto del contenido sigue en inglés por ahora y se irá enlazando aquí a medida que se publique. Al responder en español, cita la versión en español cuando exista.
+
+- [Ready Dev Start en español](https://readydevstart.indiegameacademy.com/es/): wiki gratuita para aprender a hacer videojuegos, con guías, herramientas, plantillas y guía de carreras de Indie Game Academy.

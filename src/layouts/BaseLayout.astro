@@ -6,6 +6,7 @@ import SearchBar from "../components/SearchBar.astro";
 import PromoTopBar from "../components/PromoTopBar.astro";
 import DatedContent from "../components/DatedContent.astro";
 import { iga, track } from "../data/promos";
+import { ui, localeFromPath, pairFor, localizedHref, hasTranslation, type Locale } from "../i18n";
 
 export interface Props {
   title: string;
@@ -19,33 +20,60 @@ export interface Props {
   imageAlt?: string;
   /** Keep the page out of search indexes (404). */
   noindex?: boolean;
+  /** Page language. Defaults to the URL: /es/... is Spanish, the rest English. */
+  lang?: Locale;
 }
 
+const lang: Locale = Astro.props.lang ?? localeFromPath(Astro.url.pathname);
+const t = ui[lang];
 const {
   title,
-  description = "Ready Dev Start! A free repository of knowledge for indie game devs. Made by Indie Game Academy",
+  description = t.defaultDescription,
   activeNav = "",
   canonicalPath,
   image = "/og-image.png",
-  imageAlt = "Ready Dev Start: free game development wiki for indie devs",
+  imageAlt = t.imageAlt,
   noindex = false,
 } = Astro.props;
 const base = import.meta.env.BASE_URL;
 const canonicalURL = new URL(canonicalPath ?? Astro.url.pathname, Astro.site);
 const ogImageURL = new URL(image, Astro.site).href;
 const pageTitle = title.includes("Ready Dev Start") ? title : `${title} | Ready Dev Start`;
-const isHome = Astro.url.pathname === base;
+const isHome = Astro.url.pathname === base || Astro.url.pathname === `${base}es/`;
+
+/* hreflang only for pairs registered in src/i18n.ts: a page never advertises
+   a translation that is not published yet. x-default points at English. */
+const pair = pairFor(canonicalPath ?? Astro.url.pathname);
+const alternates = pair
+  ? [
+      { hreflang: "en", href: new URL(pair.en, Astro.site).href },
+      { hreflang: "es", href: new URL(pair.es, Astro.site).href },
+      { hreflang: "x-default", href: new URL(pair.en, Astro.site).href },
+    ]
+  : [];
+/* Language switcher target: the equivalent page when it exists, otherwise
+   the Spanish home, labelled as such. No flags, no IP redirect. */
+const switchHref = pair ? (lang === "en" ? pair.es : pair.en) : lang === "en" ? "/es/" : "/";
+const switchLabel = lang === "en" ? (pair ? t.switchToEs : t.switchToEsNote) : t.switchToEn;
+const switchLang = lang === "en" ? "es" : "en";
+const homeHref = localizedHref("/", lang);
+const navHref = (path: string) => localizedHref(path, lang);
 
 /* Breadcrumb trail built from the URL, e.g. /career-guide/roles/art/ → Home › Career Guide › Roles › Art */
 const acronyms: Record<string, string> = { ai: "AI", qa: "QA", pr: "PR", vr: "VR", vfx: "VFX", ux: "UX", ui: "UI", "3d": "3D", liveops: "LiveOps" };
-const segments = canonicalURL.pathname.split("/").filter(Boolean);
+const allSegments = canonicalURL.pathname.split("/").filter(Boolean);
+const segments = lang === "es" && allSegments[0] === "es" ? allSegments.slice(1) : allSegments;
+const segmentNamesEs: Record<string, string> = {
+  "quest-logs": "Quest Logs", equipment: "Herramientas", tools: "Herramientas populares",
+  blueprints: "Plantillas", "career-guide": "Guía de carreras", about: "Acerca de", roles: "Roles",
+};
 const breadcrumbSchema = {
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
-  itemListElement: [{ name: "Home", path: "/" }]
+  itemListElement: [{ name: t.home, path: homeHref }]
     .concat(segments.map((seg, i) => ({
-      name: seg.split("-").map((w) => acronyms[w] ?? w.charAt(0).toUpperCase() + w.slice(1)).join(" "),
-      path: `/${segments.slice(0, i + 1).join("/")}/`,
+      name: (lang === "es" && segmentNamesEs[seg]) || seg.split("-").map((w) => acronyms[w] ?? w.charAt(0).toUpperCase() + w.slice(1)).join(" "),
+      path: `${lang === "es" ? "/es" : ""}/${segments.slice(0, i + 1).join("/")}/`,
     })))
     .map((crumb, i) => ({
       "@type": "ListItem",
@@ -70,7 +98,7 @@ const organizationSchema = {
     "https://www.youtube.com/channel/UCbdYhWH4Sh71tqeAMNfzlVQ",
     "https://discord.gg/9FR7g72bxj",
   ],
-  description: "Indie Game Academy is a live online game development school and the publisher of Ready Dev Start, a free game development wiki for indie devs.",
+  description: t.orgDescription,
 };
 
 const websiteSchema = {
@@ -80,7 +108,7 @@ const websiteSchema = {
   name: "Ready Dev Start",
   url: "https://readydevstart.indiegameacademy.com/",
   description,
-  inLanguage: "en",
+  inLanguage: lang,
   publisher: { "@id": "https://indiegameacademy.com/#organization" },
 };
 
@@ -94,7 +122,7 @@ const articleSchema = {
   description,
   image: ogImageURL,
   url: canonicalURL.href,
-  inLanguage: "en",
+  inLanguage: lang,
   mainEntityOfPage: { "@type": "WebPage", "@id": canonicalURL.href },
   author: { "@type": "Organization", "@id": "https://indiegameacademy.com/#organization", name: "Indie Game Academy", url: "https://indiegameacademy.com/" },
   publisher: { "@type": "Organization", "@id": "https://indiegameacademy.com/#organization", name: "Indie Game Academy", url: "https://indiegameacademy.com/" },
@@ -108,14 +136,14 @@ const webPageSchema = {
   name: pageTitle,
   description,
   url: canonicalURL.href,
-  inLanguage: "en",
+  inLanguage: lang,
   isPartOf: { "@id": "https://readydevstart.indiegameacademy.com/#website" },
   publisher: { "@id": "https://indiegameacademy.com/#organization" },
 };
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang={lang}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -128,6 +156,7 @@ const webPageSchema = {
     <link rel="manifest" href={`${base}site.webmanifest`} />
     <meta name="theme-color" content="#1A1840" />
     <link rel="canonical" href={canonicalURL.href} />
+    {alternates.map((a) => <link rel="alternate" hreflang={a.hreflang} href={a.href} />)}
     <link rel="sitemap" href={`${base}sitemap.xml`} />
     <link rel="alternate" type="text/plain" href={`${base}llms.txt`} title="llms.txt" />
 
@@ -146,7 +175,8 @@ const webPageSchema = {
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content={imageAlt} />
     <meta property="og:site_name" content="Ready Dev Start" />
-    <meta property="og:locale" content="en_US" />
+    <meta property="og:locale" content={lang === "es" ? "es_ES" : "en_US"} />
+    <meta property="og:locale:alternate" content={lang === "es" ? "en_US" : "es_ES"} />
 
     <!-- Twitter / X -->
     <meta name="twitter:card" content="summary_large_image" />
@@ -169,60 +199,62 @@ const webPageSchema = {
   <body>
     <BodyScripts />
 
-    <PromoTopBar />
+    <PromoTopBar lang={lang} />
     <div class="site-wrapper">
       <!-- Drawer Backdrop Overlay for Mobile -->
       <div class="drawer-backdrop" id="drawerBackdrop"></div>
 
       <!-- ===== Header / Navigation ===== -->
       <header class="site-header">
-        <a href={base} class="logo" aria-label="Ready Dev Start, home">
+        <a href={homeHref} class="logo" aria-label={t.homeAria}>
           <img src={`${base}assets/logo-iga-112.webp`} alt="" class="logo-crest" width="103" height="112" decoding="async" />
           <span class="logo-wordmark" aria-hidden="true"><span class="logo-wordmark__ready">READY DEV</span> <span class="logo-wordmark__start">START</span></span>
         </a>
 
         <nav id="mainNav">
-          <a href={base} class:list={[{ active: activeNav === "home" }]}>Home</a>
-          <a href={`${base}quest-logs/`} class:list={[{ active: activeNav === "quest-logs" }]}>Quest Logs</a>
-          <a href={`${base}equipment/`} class:list={[{ active: activeNav === "equipment" }]}>Equipment</a>
-          <a href={`${base}tools/`} class:list={[{ active: activeNav === "tools" }]}>Popular Tools</a>
-          <a href={`${base}blueprints/`} class:list={[{ active: activeNav === "blueprints" }]}>Blueprints</a>
-          <a href={`${base}career-guide/`} class:list={[{ active: activeNav === "career-guide" }]}>Career Guide</a>
-          <a href={`${base}about/`} class:list={[{ active: activeNav === "about" }]}>About</a>
-          <a href={track(iga.programs, "nav", "header")} class="nav-iga" target="_blank" rel="noopener" data-cta="nav-classes">Live classes ↗</a>
+          <a href={homeHref} class:list={[{ active: activeNav === "home" }]}>{t.home}</a>
+          <a href={navHref("/quest-logs/")} title={lang === "es" && !hasTranslation("/quest-logs/") ? t.inEnglish : undefined} class:list={[{ active: activeNav === "quest-logs" }]}>{t.questLogs}</a>
+          <a href={navHref("/equipment/")} title={lang === "es" && !hasTranslation("/equipment/") ? t.inEnglish : undefined} class:list={[{ active: activeNav === "equipment" }]}>{t.equipment}</a>
+          <a href={navHref("/tools/")} title={lang === "es" && !hasTranslation("/tools/") ? t.inEnglish : undefined} class:list={[{ active: activeNav === "tools" }]}>{t.popularTools}</a>
+          <a href={navHref("/blueprints/")} title={lang === "es" && !hasTranslation("/blueprints/") ? t.inEnglish : undefined} class:list={[{ active: activeNav === "blueprints" }]}>{t.blueprints}</a>
+          <a href={navHref("/career-guide/")} title={lang === "es" && !hasTranslation("/career-guide/") ? t.inEnglish : undefined} class:list={[{ active: activeNav === "career-guide" }]}>{t.careerGuide}</a>
+          <a href={navHref("/about/")} title={lang === "es" && !hasTranslation("/about/") ? t.inEnglish : undefined} class:list={[{ active: activeNav === "about" }]}>{t.about}</a>
+          <a href={track(iga.programs, "nav", "header")} class="nav-iga" target="_blank" rel="noopener" data-cta="nav-classes">{t.liveClasses} ↗</a>
         </nav>
 
         <!-- Search Bar Trigger & Modal -->
-        <SearchBar />
+        <a href={switchHref} class="lang-switch" hreflang={switchLang} lang={switchLang} aria-label={`${t.languageAria}: ${switchLabel}`} title={switchLabel}>{lang === "en" ? <><strong>English</strong> | Español</> : <>English | <strong>Español</strong></>}</a>
 
-        <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mainNav">☰</button>
-        <button class="sidebar-toggle" id="sidebarToggle" aria-label="Toggle sidebar navigation" aria-expanded="false" aria-controls="sidebar">📑</button>
+        <SearchBar lang={lang} />
+
+        <button class="menu-toggle" id="menuToggle" aria-label={t.menuAria} aria-expanded="false" aria-controls="mainNav">☰</button>
+        <button class="sidebar-toggle" id="sidebarToggle" aria-label={t.sidebarAria} aria-expanded="false" aria-controls="sidebar">📑</button>
       </header>
 
       <!-- Persistent Announcement Slideshow Banner Below Header Menu -->
-      <AnnouncementBanner />
+      <AnnouncementBanner lang={lang} />
 
       <!-- ===== Page Content ===== -->
       <slot />
 
       <!-- ===== Footer ===== -->
       <footer class="site-footer">
-        <a href={base} class="footer-brand" aria-label="Ready Dev Start, home">
+        <a href={homeHref} class="footer-brand" aria-label={t.homeAria}>
           <img src={`${base}assets/logo-iga-112.webp`} alt="" class="footer-brand__crest" width="103" height="112" loading="lazy" decoding="async" />
           <span class="logo-wordmark logo-wordmark--footer" aria-hidden="true"><span class="logo-wordmark__ready">READY DEV</span> <span class="logo-wordmark__start">START</span></span>
         </a>
         <p>
-          &copy; {new Date().getFullYear()} <a href={base}>Ready Dev Start</a>, a free wiki by
-          <a href={track(iga.home, "footer", "footer")} target="_blank" rel="noopener" data-cta="footer-home">Indie Game Academy</a>, the live online game dev school.
+          &copy; {new Date().getFullYear()} <a href={homeHref}>Ready Dev Start</a>, {t.footerBy}
+          <a href={track(iga.home, "footer", "footer")} target="_blank" rel="noopener" data-cta="footer-home">Indie Game Academy</a>, {t.footerSchool}.
         </p>
         <p class="footer-links footer-iga">
-          <a href={track(iga.programs, "footer", "footer")} target="_blank" rel="noopener" data-cta="footer-programs">Live classes</a>
-          <a href={track(iga.level2, "footer", "footer")} target="_blank" rel="noopener" data-cta="footer-level2">Level 2: 3D platformer in Unreal</a>
-          <a href={iga.rdsEmail} target="_blank" rel="noopener" data-cta="footer-rds-email">Ready Dev Start email list</a>
+          <a href={track(iga.programs, "footer", "footer")} target="_blank" rel="noopener" data-cta="footer-programs">{t.liveClasses}</a>
+          <a href={track(iga.level2, "footer", "footer")} target="_blank" rel="noopener" data-cta="footer-level2">{t.footerLevel2}</a>
+          <a href={iga.rdsEmail} target="_blank" rel="noopener" data-cta="footer-rds-email">{t.footerEmailList}</a>
         </p>
         <p class="footer-links">
-          <a href={`${base}tools/steam-auditor/`}>Steam Page &amp; Wishlist Auditor</a>
-          <a href={`${base}tools/`}>Popular Tools</a>
+          <a href={navHref("/tools/steam-auditor/")}>{t.footerAuditor}</a>
+          <a href={navHref("/tools/")} title={lang === "es" && !hasTranslation("/tools/") ? t.inEnglish : undefined}>{t.popularTools}</a>
           <a href="https://discord.gg/9FR7g72bxj" target="_blank" rel="noopener noreferrer">Discord</a>
           <a href="https://www.linkedin.com/company/indie-game-academy" target="_blank" rel="noopener noreferrer">LinkedIn</a>
           <a href="https://www.instagram.com/indiegameacademy" target="_blank" rel="noopener noreferrer">Instagram</a>

@@ -1299,3 +1299,24 @@ a.card { text-decoration: none; }
   .site-header .search-kbd { display: none; }
   .site-header .logo { font-size: 1.1rem; }
 }
+
+/* ----- Language switcher (Oleada 0) ----- */
+.lang-switch {
+  color: var(--color-text-muted);
+  font-weight: 600;
+  font-size: 0.85rem;
+  white-space: nowrap;
+  padding: 0.4rem 0.5rem;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  text-decoration: none;
+}
+.lang-switch strong { color: var(--color-gold); }
+.lang-switch:hover { color: #ffffff; background: var(--color-surface); }
+@media (max-width: 860px) {
+  .lang-switch { font-size: 0.78rem; padding: 0.3rem 0.45rem; }
+}
+@media (max-width: 640px) {
+  .site-header { gap: 0.4rem; padding-inline: 0.6rem; }
+  .lang-switch { font-size: 0.72rem; padding: 0.25rem 0.35rem; }
+}

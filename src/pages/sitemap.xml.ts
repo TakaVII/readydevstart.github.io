@@ -1,5 +1,6 @@
 import type { APIRoute } from "astro";
 import { execFileSync } from "node:child_process";
+import { translatedPairs } from "../i18n";
 
 /*
  * Generated sitemap: every .astro page is listed automatically, so new pages
@@ -20,17 +21,26 @@ function lastModified(file: string): string | undefined {
 
 export const GET: APIRoute = ({ site }) => {
   const urls = Object.entries(sources)
-    .filter(([path, source]) => path !== "./404.astro" && !source.includes("canonicalPath="))
+    .filter(([path, source]) => path !== "./404.astro" && path !== "./es/404.astro" && !source.includes("canonicalPath="))
     .map(([path]) => {
       const file = path.slice(2);
       const route = file.replace(/(^|\/)index\.astro$/, "$1").replace(/\.astro$/, "/");
-      return { loc: new URL(route, site).href, lastmod: lastModified(file) };
+      const routePath = route.startsWith("/") ? route : `/${route}`;
+      const pair = translatedPairs.find((t) => t.en === routePath || t.es === routePath);
+      const alternates = pair
+        ? [
+            { hreflang: "en", href: new URL(pair.en, site).href },
+            { hreflang: "es", href: new URL(pair.es, site).href },
+            { hreflang: "x-default", href: new URL(pair.en, site).href },
+          ]
+        : [];
+      return { loc: new URL(route, site).href, lastmod: lastModified(file), alternates };
     })
     .sort((a, b) => a.loc.localeCompare(b.loc));
 
   const body = `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${urls.map((u) => `  <url>\n    <loc>${u.loc}</loc>${u.lastmod ? `\n    <lastmod>${u.lastmod}</lastmod>` : ""}\n  </url>`).join("\n")}
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+${urls.map((u) => `  <url>\n    <loc>${u.loc}</loc>${u.alternates.map((a) => `\n    <xhtml:link rel="alternate" hreflang="${a.hreflang}" href="${a.href}"/>`).join("")}${u.lastmod ? `\n    <lastmod>${u.lastmod}</lastmod>` : ""}\n  </url>`).join("\n")}
 </urlset>
 `;
   return new Response(body, { headers: { "Content-Type": "application/xml; charset=utf-8" } });
