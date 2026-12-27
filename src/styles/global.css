@@ -45,6 +45,7 @@
 }
 
 html {
+  overflow-x: clip;
   font-size: 16px;
   scroll-behavior: smooth;
   background-color: var(--color-bg);
@@ -56,7 +57,8 @@ body {
   color: var(--color-text);
   background: var(--color-bg);
   line-height: 1.6;
-  min-height: 100vh;
+  min-height: 100dvh;
+  overflow-x: clip;
   display: flex;
   flex-direction: column;
   -webkit-font-smoothing: antialiased;
@@ -131,7 +133,8 @@ pre code {
 .site-wrapper {
   display: flex;
   flex-direction: column;
-  min-height: 100vh;
+  flex: 1;
+  min-width: 0;
   background: var(--color-bg);
 }
 
@@ -154,7 +157,7 @@ pre code {
   height: var(--header-height);
   display: flex;
   align-items: center;
-  padding-inline: max(1.5rem, calc((100vw - var(--shell)) / 2 + 3rem));
+  padding-inline: max(1.5rem, calc((100% - var(--shell)) / 2 + 3rem));
   position: sticky;
   top: 0;
   z-index: 100;
@@ -232,10 +235,7 @@ pre code {
 .drawer-backdrop {
   display: none;
   position: fixed;
-  top: 0;
-  left: 0;
-  width: 100vw;
-  height: 100vh;
+  inset: 0;
   background: rgba(0, 0, 0, 0.75);
   backdrop-filter: blur(4px);
   z-index: 89;
@@ -684,7 +684,7 @@ tr:hover {
   border-top: 1px solid var(--color-border);
   color: var(--color-text-muted);
   text-align: center;
-  padding: 2rem max(1.5rem, calc((100vw - var(--shell)) / 2 + 3rem));
+  padding: 2rem max(1.5rem, calc((100% - var(--shell)) / 2 + 3rem));
   font-size: 0.88rem;
   margin-top: auto;
 }
@@ -978,7 +978,7 @@ a.card { text-decoration: none; }
 }
 .main-area { padding: 1.25rem clamp(1rem, 2.5vw, 2.5rem) 0; }
 .site-header, .site-footer {
-  padding-inline: max(1.25rem, calc((100vw - var(--shell)) / 2 + 2.5rem));
+  padding-inline: max(1.25rem, calc((100% - var(--shell)) / 2 + 2.5rem));
 }
 .content { padding: 1.25rem 0 3rem 2rem; }
 .home-content { padding-left: 0; }
@@ -1319,4 +1319,34 @@ a.card { text-decoration: none; }
 @media (max-width: 640px) {
   .site-header { gap: 0.4rem; padding-inline: 0.6rem; }
   .lang-switch { font-size: 0.72rem; padding: 0.25rem 0.35rem; }
+}
+
+/* ===== Header fit + no horizontal scroll (fix Oleada 0 QA, 2026-12-27) =====
+   Root causes at 1792px: (1) fixed overlays sized 100vw include the
+   scrollbar, so the page scrolled sideways in EN and ES; (2) header
+   padding reserved the 1520px shell plus 2.5rem a side, leaving 1440px
+   for logo + 8 nav links + language switch + search, which the longer
+   Spanish labels overflow, cutting the search button. The header now
+   uses a wider 1680px measure than the content shell, nav/search shrink
+   in steps below that, and nothing in the header may push past it. */
+.site-header {
+  width: 100%;
+  max-width: 100%;
+  padding-inline: max(1.25rem, calc((100% - 1680px) / 2));
+}
+.site-header nav { min-width: 0; }
+.site-header .logo, .lang-switch { flex: none; }
+@media (max-width: 1720px) and (min-width: 861px) {
+  .site-header nav a { font-size: 0.85rem; padding: 0.4rem 0.38rem; }
+  .site-header .search-placeholder { display: none; }
+}
+@media (max-width: 1280px) and (min-width: 861px) {
+  .site-header { padding-inline: 1rem; }
+}
+@media (max-width: 640px) {
+  .site-header { gap: 0.3rem; padding-inline: 0.5rem; }
+  .logo-crest { display: none; }
+  .logo-wordmark { font-size: 0.85rem; }
+  .lang-switch { font-size: 0.68rem; padding: 0.22rem 0.32rem; }
+  .menu-toggle, .sidebar-toggle { padding: 0.25rem 0.45rem; }
 }

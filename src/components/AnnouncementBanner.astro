@@ -135,9 +135,9 @@ const external = (u: string) => /^https?:/.test(u) && !u.includes('readydevstart
   .rds-slide > img { width: 100%; height: 100%; object-fit: cover; display: block; }
   .rds-slide:hover, .rds-slide:focus-visible { box-shadow: 0 0 0 2px var(--color-gold, #f3d73e); }
 
-  .rds-slide--text { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 0 clamp(14px, 3vw, 28px); background: radial-gradient(circle at 85% 50%, #8a7df5 0%, #6657ea 35%, #25225a 100%); color: #fff; text-decoration: none; }
+  .rds-slide--text { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: clamp(10px, 1.6vw, 16px) clamp(14px, 3vw, 28px); background: radial-gradient(circle at 85% 50%, #8a7df5 0%, #6657ea 35%, #25225a 100%); color: #fff; text-decoration: none; }
   .rds-slide__copy { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
-  .rds-slide__eyebrow { font-size: clamp(11px, 1.3vw, 13px); font-weight: 700; color: #fff; opacity: .95; }
+  .rds-slide__eyebrow { line-height: 1.3; font-size: clamp(11px, 1.3vw, 13px); font-weight: 700; color: #fff; opacity: .95; }
   .rds-slide__title { font-family: var(--font-heading, 'Russo One', sans-serif); font-size: clamp(16px, 2.3vw, 24px); line-height: 1.1; color: #fff; }
   .rds-slide__cta { align-self: flex-start; margin-top: 4px; font-size: clamp(11px, 1.2vw, 13px); font-weight: 800; color: #1a1840; background: var(--color-gold, #f3d73e); border-radius: 999px; padding: 4px 12px; }
   .rds-slide .rds-slide__badge { height: 82%; width: auto; object-fit: contain; flex: none; filter: drop-shadow(0 6px 14px rgba(0,0,0,.35)); }
