@@ -3,6 +3,8 @@ import BaseLayout from "../../../layouts/BaseLayout.astro";
 import WikiLayout from "../../../layouts/WikiLayout.astro";
 import FaqSection from "../../../components/FaqSection.astro";
 import FileDownload from "../../../components/FileDownload.astro";
+import GuideFigure from "../../../components/GuideFigure.astro";
+import PlatformerDiagram from "../../../components/PlatformerDiagram.astro";
 const base = import.meta.env.BASE_URL;
 const description = "Decide the type and scope, pick an engine, make movement and jumping feel right, design levels that teach without text, playtest, and check the Steam numbers before selling a 2D platformer.";
 const summary = "For your first game, build a short 2D platformer: one character, one special move that makes it yours, a few small levels. Good for learning. Do not count on it for income.";
@@ -36,6 +38,7 @@ const faqItems = [
 
 <BaseLayout title="How to Make a 2D Platformer: Design to Publishing" description={description} activeNav="guides" author="Ulises Rubino" datePublished="2026-12-27" dateModified="2026-12-27" verifiedDate="2026-12-27" image="/assets/platformer-guide-og.png" imageAlt="Illustration for the guide on how to make a 2D platformer, from design to publishing">
   <WikiLayout title="How to make a 2D platformer" activeNav="guides" activeSidebar="2d-platformer-guide" summary={summary}>
+    <GuideFigure src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/504230/ss_03bfe6bd5ddac7f747c8d2aa1a4f82cfd53c6dcb.1920x1080.jpg" alt="Celeste gameplay screenshot: Madeline stands on a narrow cliff ledge in the rain, with a cloud platform to the left" caption="Celeste makes one room readable at a glance: where you stand, where you can go, and what will hurt you. Copy that clarity before copying its difficulty." width={1920} height={1080} credit="Image: Celeste, Maddy Makes Games and Extremely OK Games. Source: Steam." creditHref="https://store.steampowered.com/app/504230" eager />
     <nav aria-label="Contents" class="card" style="margin-bottom: 1.5rem;">
       <h2 style="margin-top: 0;">Contents</h2>
       <ol>
@@ -102,6 +105,7 @@ const faqItems = [
     <p>Super Metroid (1994) is the connected-map reference: a locked door, a new ability hours later, then the return. Every ability must work in every room, and checking that is the cost.</p>
     <p>Hollow Knight (2017): a small team can publish a huge metroidvania, after years of work and gathering an audience along the way.</p>
     <p>Celeste (2018) forgives tiny timing mistakes with coyote time, jump buffering, close checkpoints, and assist options, settings that make the game easier.</p>
+    <GuideFigure src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/367520/ss_62e10cf506d461e11e050457b08aa0e2a1c078d0.1920x1080.jpg?t=1776125684" alt="Hollow Knight gameplay screenshot: the Knight dashes through a purple crystal cavern" caption="Hollow Knight is the scope warning in this chapter: a connected world, abilities that reopen paths, and years of production behind one screen like this." width={1920} height={1080} credit="Image: Hollow Knight, Team Cherry. Source: Steam." creditHref="https://store.steampowered.com/app/367520" />
     <h3 id="the-rule-for-your-first-project">The rule for your first project</h3>
     <p>Make a short game excellent at one thing, and finish it. A tight 40-minute game with a great jump can find players, feedback, and a portfolio slot. A planned 15-hour game likely leaves an unfinished folder. Level Devil and Only Way is Down reached players with simple ideas.</p>
     <h2 id="pick-an-engine-for-your-situation">2. Pick an engine for your situation</h2>
@@ -124,11 +128,13 @@ const faqItems = [
     <p>Godot is the default: free, strong 2D tools, and the <a href="https://indiegameacademy.com/how-to-make-a-smooth-movement-system-for-a-2d-platformer-in-godot/">IGA Godot movement tutorial</a> gives working code for the hardest part, the jump. Unity fits job goals or existing C#. Some GameMaker exports need paid plans, so check before counting on a free release. GDevelop and Construct are the no-code routes.</p>
     <p>Unreal is a mostly 3D engine. Indie Game Academy's Level 2: Explore builds a 3D platformer in it, a separate course you do not need first.</p>
     <p>Stick with your pick. Switching halfway restarts learning and levels. Cannot decide? Godot if you code a little, GDevelop if you do not.</p>
+    <GuideFigure src="https://docs.godotengine.org/en/latest/_images/editor_intro_workspace_2d.webp" alt="Godot 2D editor screenshot showing a platformer level, scene tree, and Inspector panel" caption="The Godot 2D workspace: scene tree on the left, level in the middle, settings on the right. This is the screen chapters 4 and 5 assume." width={1920} height={1020} credit="Image: Godot Engine documentation." creditHref="https://docs.godotengine.org/en/latest/getting_started/introduction/first_look_at_the_editor.html" />
     <h2 id="your-idea-in-one-sentence-what-your-character-does-differently">3. Your idea in one sentence: what your character does differently</h2>
     <p>Write your idea in one sentence before building: the character, the special move, and the problem it creates or solves. Without that, you have a place or a mood, not a game yet.</p>
     <p>Shape: "You are [character] who can [special move], and every level tests that move in a new way." Example: "You are a fox who can swap places with your shadow, and every level is a puzzle about where your shadow stands." Simpler: "You are a cat climbing rooftops, and every level adds one new hazard." A hazard hurts you or sends you back, like spikes or a pit. No original move there, and that is fine. Clean basics are a complete goal.</p>
     <p>Selling later? Save this test until after chapter 5, once you have a playable prototype. You do not need a GIF before building. Then try the 3-second GIF test: record your exported build with a screen recorder, trim to the best 3 seconds, convert with any free video-to-GIF tool. Show the move doing something clear and surprising to someone who knows nothing about the project. If they get it and want more within 3 seconds, you have a hook. If it needs explaining, it may still be fun and hard to sell. Chapter 9 shows the numbers.</p>
     <p>Write the sentence with your scope numbers: levels, hours a week, engine, finish date. Our <a href={`${base}blueprints/one-pager/`}>one-pager template</a> holds both on one page. A <strong>prototype</strong> is a rough early version proving the main idea works. Save the full <a href={`${base}blueprints/game-design-doc/`}>game design document</a> until it does.</p>
+    <GuideFigure src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3242750/ss_7cff1a435299273a4db6d6ed6d278eb6712d18d2.1920x1080.jpg?t=1787609420" alt="Level Devil gameplay screenshot: a small character under a long platform, with a door visible on the right" caption="Level Devil sells one clear idea: reach the door while the level changes to stop you. If your sentence needs a paragraph, the hook is not ready." width={1920} height={1080} credit="Image: Level Devil, Unept. Source: Steam." creditHref="https://store.steampowered.com/app/3242750" />
     <h2 id="make-moving-and-jumping-feel-good">4. Make moving and jumping feel good</h2>
     <p>Describe the result first: "My character jumps 3 tiles high, reaches the top in about a third of a second, and a press a split second early or late still works."</p>
     <p>A <strong>frame</strong> is one still image of the game. At the usual 60 per second, 0.05 seconds is 3 frames, 0.10 is 6, faster than a blink.</p>
@@ -150,6 +156,7 @@ const faqItems = [
       <li><strong>GameMaker:</strong> the same numbers live in your movement code or visual blocks.</li>
     </ul>
     <p>Reaching higher in the same time feels snappy. Taking more time to reach the same height feels floaty, like jumping on the Moon.</p>
+    <GuideFigure alt="Diagram of a 3 tile jump arc with coyote time, jump buffering, and half gravity at the apex" caption="The jump this chapter builds: 3 tiles high, forgiving at both ends, with hang time at the top so you can steer the landing." width={1200} height={675}><PlatformerDiagram kind="jump" lang="en" title="Diagram of a 3 tile jump arc with coyote time, jump buffering, and half gravity at the apex" /></GuideFigure>
     <h3 id="five-helpers-that-forgive-small-mistakes">Five helpers that forgive small mistakes</h3>
     <p>Coyote time and jump buffering (defined at the top) forgive pressing just after leaving a ledge, and just before landing.</p>
     <p>Variable jump height: tap for a short hop, hold for the full jump. Engines do this one of two ways, and you need only one. Either holding keeps you rising longer, or releasing early cuts upward speed. Use whichever your tutorial or behavior gives you, not both.</p>
@@ -186,6 +193,7 @@ const faqItems = [
     <h2 id="build-your-first-playable-level-step-by-step">5. Build your first playable level, step by step</h2>
     <p>Eight pieces make your first playable version: running character, fair jump, one short level, one hazard, one checkpoint, a goal, menu with pause, and an exported build shared by link. A <strong>build</strong> is the playable version coming out of the editor. Build in that order, in plain shapes, and hold off on a second mechanic until a friend finishes unaided.</p>
     <p>These steps make a prototype: one 30 to 60 second level, plain shapes, no saving or settings, at chapter 7's 20 to 60 hours. A complete 30 to 90 minute game takes 300 to 700 hours. Those hundreds buy more levels, finished art, and polish.</p>
+    <GuideFigure alt="Diagram of a first playable level: flat start, steps, gap, hazard, checkpoint, and goal" caption="Your first level needs only these pieces, in this order, built from plain shapes before any finished art." width={1200} height={675}><PlatformerDiagram kind="first-level" lang="en" title="Diagram of a first playable level: flat start, steps, gap, hazard, checkpoint, and goal" /></GuideFigure>
     <h3 id="the-eight-steps">The eight steps</h3>
     <p><strong>Step 1: character.</strong> Plain rectangle or simple sprite, the picture standing for your character. Starts and stops should be quick: full speed in about a tenth of a second (6 frames), or it feels like ice. To check, screen-record a start from standing still, step through frame by frame, and count until distance per frame stops growing. Around 6 is the target. Twenty or more is ice. Hard to measure on a phone? Skip counting and trust the starting value below plus feel. In no-code engines, open the same behavior panel where you typed gravity and jump speed (Platformer character in GDevelop, Platform in Construct) and find Acceleration, how fast speed builds up. The number already there tells you the unit. Hundreds or thousands means pixels per second squared, so write 2,500. A small decimal or seconds means a time, so write 0.10. In Godot, search the script for an acceleration variable, same rule.</p>
     <p><strong>Step 2: jump.</strong> Add chapter 4's jump now, before levels exist to retest.</p>
@@ -230,8 +238,10 @@ const faqItems = [
       </table>
     </div>
     <p>Introduce teaches at zero risk. When a pit appears next, only danger changed. Skip the safe ride and players must learn and survive at once.</p>
+    <GuideFigure alt="Diagram of a teaching level in four steps: introduce, develop, twist, close" caption="One mechanic, four steps. The moving platform is safe first, dangerous second, different third, and tested last." width={1200} height={675}><PlatformerDiagram kind="teaching" lang="en" title="Diagram of a teaching level in four steps: introduce, develop, twist, close" /></GuideFigure>
     <h3 id="make-the-important-things-easy-to-see">Make the important things easy to see</h3>
     <p>Readability means telling solid, dangerous, and decoration apart at a glance. Solid ground gets a clear top edge. Hazards get a color and shape used nowhere else. Decoration stays dimmer in the background layer. A layer is one sheet of the picture stacked behind or in front of the gameplay sheet. Pick it when placing the object, or set its number, lower drawn further back. Test a screenshot shrunk to phone size. Fix contrast (brightness difference) wherever it takes effort.</p>
+    <GuideFigure src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/504230/ss_3140f6f87aa74c20e142c36d74691f930eda88d5.1920x1080.jpg?t=1714089525" alt="Celeste gameplay screenshot: a dark room with white spikes, blue blocks, and Madeline on the right" caption="Readability check: white spikes read as danger, pale blue blocks read as solid, and the dark background stays quiet. Shrink your screenshot to phone size and demand the same." width={1920} height={1080} credit="Image: Celeste, Maddy Makes Games and Extremely OK Games. Source: Steam." creditHref="https://store.steampowered.com/app/504230" />
     <h3 id="measure-the-level-in-jumps">Measure the level in jumps</h3>
     <p>Measure your jump first: beside a tile-marked wall for maximum height, across flat floor for maximum distance. Build gaps and ledges as fractions of those.</p>
     <div class="table-wrapper">
@@ -280,6 +290,7 @@ const faqItems = [
       </table>
     </div>
     <p>At 2 or 3 hours a week, aim at the prototype or one polished chapter 5 level and call that finished. Eight to 24 weeks is a real first game. Hundreds of hours describe complete multi-level games, a later project if you still want one.</p>
+    <GuideFigure alt="Chart of planning hour ranges by scope, from prototype to commercial game" caption="Planning ranges from this chapter, drawn to compare size. They are warnings, not averages: nobody has surveyed all developers." width={1200} height={675}><PlatformerDiagram kind="scope" lang="en" title="Chart of planning hour ranges by scope, from prototype to commercial game" /></GuideFigure>
     <h3 id="a-workable-5-hour-week">A workable 5 hour week</h3>
     <p>Two 2.5 hour sessions, or five of 1 hour. End each by writing the next task.</p>
     <div class="table-wrapper">
@@ -379,6 +390,7 @@ const faqItems = [
     </div>
     <p>A wishlist is a saved "I may buy this later" click: 100 might mean 10 to 20 week-one copies, 10,000 might mean 1,000 to 2,000. Rough ranges, no promise.</p>
     <p>Metroidvanias usually price higher, with a median near US$9.99, and their median earnings sit above the wider median. Odds stay low: about 1.1% reached 1,000 reviews in 2025, about 11 of every 1,000 games (How To Market A Game, 27 January 2026), and production costs more.</p>
+    <GuideFigure alt="Chart: about 2 of every 1,000 2D platformers released in 2025 reached 1,000 reviews, against 11 metroidvanias and 30 across all Steam" caption="The hit rate behind the verdict. Sources: How To Market A Game, 27 January 2026; median and price from Games-Stats, SteamPublisher, and Manalens, December 2026; releases from SteamDB, December 2026." width={1200} height={675}><PlatformerDiagram kind="metrics" lang="en" title="Chart: about 2 of every 1,000 2D platformers released in 2025 reached 1,000 reviews, against 11 metroidvanias and 30 across all Steam" /></GuideFigure>
     <h3 id="break-even-math-with-visible-assumptions">Break-even math with visible assumptions</h3>
     <p>Break-even: revenue covers your chosen cost. The example uses an adult rate to keep the method visible. Yours can be lower or zero.</p>
     <ul>
@@ -399,6 +411,7 @@ const faqItems = [
     <h2 id="publishing-in-stages-link-itch-io-demo-and-steam">10. Publishing in stages: link, itch.io, demo, and Steam</h2>
     <p>Start with a link, use itch.io to check whether strangers care, and open a Steam page early only if selling there, with updates, clips, and a demo (free playable sample).</p>
     <p>Age check before the money steps: under 18, selling and getting paid usually needs a parent or guardian. Some stores will not open a paid account for you alone. Free stages come first either way, so this does not block your first game.</p>
+    <GuideFigure alt="Diagram of publishing in four stages: link, itch.io, demo, Steam" caption="Publish in stages. Each stage answers one question before you spend money on the next." width={1200} height={675}><PlatformerDiagram kind="publishing" lang="en" title="Diagram of publishing in four stages: link, itch.io, demo, Steam" /></GuideFigure>
     <h3 id="stage-1-a-link-people-can-open">Stage 1: a link people can open</h3>
     <p>Send a build to five to ten people with one question: "Where did you stop playing?"</p>
     <h3 id="stage-2-itch-io-or-your-own-page">Stage 2: itch.io or your own page</h3>

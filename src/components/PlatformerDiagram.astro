@@ -1,0 +1,169 @@
+---
+interface Props {
+  kind: "jump" | "first-level" | "teaching" | "scope" | "metrics" | "publishing";
+  lang: "en" | "es";
+  title: string;
+}
+const { kind, lang, title } = Astro.props;
+const es = lang === "es";
+const t = {
+  coyote: es ? "coyote time: 0,10 s" : "coyote time: 0.10 s",
+  buffer: es ? "buffer: antes de caer" : "buffer: press before landing",
+  apex: es ? "arriba: mitad de gravedad" : "apex: half gravity",
+  tiles: es ? "3 casillas de alto" : "3 tiles high",
+  start: es ? "inicio plano" : "flat start",
+  steps: es ? "escalones" : "steps up",
+  gap: es ? "un hueco" : "one gap",
+  hazard: es ? "un peligro" : "one hazard",
+  checkpoint: es ? "punto de control" : "checkpoint",
+  goal: es ? "meta" : "goal",
+  intro: es ? "1. Presenta" : "1. Introduce",
+  introSub: es ? "fallar no cuesta" : "failure costs nothing",
+  develop: es ? "2. Practica" : "2. Develop",
+  developSub: es ? "peligro real" : "real danger",
+  twist: es ? "3. Gira" : "3. Twist",
+  twistSub: es ? "cambia el ritmo" : "timing changes",
+  close: es ? "4. Cierra" : "4. Close",
+  closeSub: es ? "prueba justa" : "fair test",
+  scopeTitle: es ? "Horas según el tamaño del proyecto" : "Hours by project scope",
+  prototype: es ? "Prototipo" : "Prototype",
+  slice: es ? "Muestra casi final" : "Vertical slice",
+  short: es ? "Juego corto" : "Short game",
+  commercial: es ? "Juego comercial" : "Commercial game",
+  hours: es ? "horas" : "hours",
+  metricsTitle: es ? "De cada 1.000 juegos de 2025, cuántos llegaron a 1.000 reseñas" : "Per 1,000 games released in 2025: reached 1,000 reviews",
+  platformer: es ? "Platformer 2D" : "2D platformer",
+  metroidvania: "Metroidvania",
+  allSteam: es ? "Todo Steam" : "All of Steam",
+  median: es ? "Mediana: US$177 a US$230 brutos" : "Median: US$177 to US$230 gross",
+  price: es ? "Precio mediano: US$4,99" : "Median price: US$4.99",
+  releases: es ? "2.166 lanzamientos con la etiqueta en 2025" : "2,166 tagged releases in 2025",
+  stages: es
+    ? [["Enlace", "5 a 10 personas"], ["itch.io", "¿importa a extraños?"], ["Demo", "movimiento principal"], ["Steam", "página y salida"]]
+    : [["Link", "5 to 10 people"], ["itch.io", "do strangers care?"], ["Demo", "the main move"], ["Steam", "page and launch"]],
+};
+const scopeRows = [
+  { label: t.prototype, min: 20, max: 60, color: "#6db3e8" },
+  { label: t.slice, min: 100, max: 250, color: "#7ee0b8" },
+  { label: t.short, min: 300, max: 700, color: "#f7d038" },
+  { label: t.commercial, min: 1000, max: 2500, color: "#ef5b7f" },
+];
+// Square-root scale so the prototype bar stays visible next to 2,500 hours.
+const scopeX = (v: number) => 330 + Math.sqrt(v / 2500) * 500;
+const metricRows = [
+  { label: t.platformer, value: 2, display: es ? "2" : "2", color: "#ef5b7f" },
+  { label: t.metroidvania, value: 11, display: "11", color: "#f7d038" },
+  { label: t.allSteam, value: 30, display: "30", color: "#6db3e8" },
+];
+---
+<svg viewBox="0 0 1200 675" role="img" aria-label={title} xmlns="http://www.w3.org/2000/svg">
+  <title>{title}</title>
+  <rect width="1200" height="675" fill="#191938" />
+  <rect width="1200" height="10" fill="#f7d038" />
+  {kind === "jump" && (
+    <g font-family="Arial, sans-serif">
+      <rect x="90" y="470" width="330" height="70" fill="#6db3e8" />
+      <rect x="790" y="470" width="330" height="70" fill="#6db3e8" />
+      <path d="M 390 470 Q 605 90 820 470" fill="none" stroke="#f7d038" stroke-width="8" stroke-dasharray="18 14" />
+      <rect x="565" y="150" width="52" height="52" fill="#ffffff" />
+      <line x1="470" y1="470" x2="470" y2="202" stroke="#c9c9e8" stroke-width="3" stroke-dasharray="8 8" />
+      <text x="90" y="110" font-size="40" font-weight="bold" fill="#ffffff">{t.coyote}</text>
+      <text x="90" y="165" font-size="34" fill="#c9c9e8">{t.buffer}</text>
+      <text x="650" y="120" font-size="38" font-weight="bold" fill="#f7d038">{t.apex}</text>
+      <text x="445" y="360" font-size="32" fill="#ffffff" transform="rotate(-90 445 360)">{t.tiles}</text>
+      <circle cx="420" cy="445" r="16" fill="#ef5b7f" />
+      <circle cx="790" cy="445" r="16" fill="#7ee0b8" />
+    </g>
+  )}
+  {kind === "first-level" && (
+    <g font-family="Arial, sans-serif" font-size="32" fill="#ffffff">
+      <rect x="60" y="500" width="220" height="60" fill="#6db3e8" />
+      <rect x="280" y="440" width="110" height="120" fill="#6db3e8" />
+      <rect x="390" y="380" width="110" height="180" fill="#6db3e8" />
+      <rect x="610" y="500" width="190" height="60" fill="#6db3e8" />
+      <path d="M 650 500 l 25 -55 l 25 55 l 25 -55 l 25 55" fill="none" stroke="#ef5b7f" stroke-width="10" />
+      <rect x="830" y="440" width="150" height="120" fill="#6db3e8" />
+      <rect x="895" y="350" width="12" height="90" fill="#ffffff" />
+      <path d="M 907 350 l 70 24 l -70 24" fill="#7ee0b8" />
+      <rect x="1030" y="500" width="120" height="60" fill="#6db3e8" />
+      <rect x="1070" y="390" width="55" height="110" fill="#f7d038" />
+      <rect x="120" y="440" width="44" height="44" fill="#ffffff" />
+      <text x="60" y="610">{t.start}</text>
+      <text x="270" y="330">{t.steps}</text>
+      <text x="500" y="610">{t.gap}</text>
+      <text x="610" y="400" fill="#ef5b7f">{t.hazard}</text>
+      <text x="790" y="310" fill="#7ee0b8">{t.checkpoint}</text>
+      <text x="1040" y="610" fill="#f7d038">{t.goal}</text>
+    </g>
+  )}
+  {kind === "teaching" && (
+    <g font-family="Arial, sans-serif">
+      {[0, 1, 2, 3].map((i) => (
+        <g>
+          <rect x={55 + i * 285} y="150" width="255" height="330" rx="16" fill="#23234d" stroke="#45457a" stroke-width="3" />
+          <rect x={85 + i * 285} y="420" width="195" height="34" fill="#6db3e8" />
+        </g>
+      ))}
+      <rect x="130" y="340" width="110" height="26" fill="#f7d038" />
+      <rect x="415" y="340" width="110" height="26" fill="#f7d038" />
+      <path d="M 400 454 l 22 -42 l 22 42 l 22 -42 l 22 42 l 22 -42 l 22 42" fill="none" stroke="#ef5b7f" stroke-width="8" />
+      <rect x="680" y="300" width="95" height="24" fill="#f7d038" />
+      <rect x="800" y="380" width="95" height="24" fill="#f7d038" />
+      <path d="M 955 454 l 22 -42 l 22 42 l 22 -42 l 22 42 l 22 -42 l 22 42" fill="none" stroke="#ef5b7f" stroke-width="8" />
+      <rect x="985" y="330" width="120" height="26" fill="#f7d038" />
+      <g font-size="36" font-weight="bold" fill="#ffffff">
+        <text x="70" y="100">{t.intro}</text>
+        <text x="355" y="100">{t.develop}</text>
+        <text x="640" y="100">{t.twist}</text>
+        <text x="925" y="100">{t.close}</text>
+      </g>
+      <g font-size="30" fill="#c9c9e8">
+        <text x="70" y="545">{t.introSub}</text>
+        <text x="355" y="545">{t.developSub}</text>
+        <text x="640" y="545">{t.twistSub}</text>
+        <text x="925" y="545">{t.closeSub}</text>
+      </g>
+    </g>
+  )}
+  {kind === "scope" && (
+    <g font-family="Arial, sans-serif">
+      <text x="70" y="95" font-size="42" font-weight="bold" fill="#ffffff">{t.scopeTitle}</text>
+      {scopeRows.map((row, i) => (
+        <g>
+          <text x="70" y={190 + i * 115} font-size="34" fill="#ffffff">{row.label}</text>
+          <rect x={scopeX(row.min)} y={205 + i * 115} width={Math.max(26, scopeX(row.max) - scopeX(row.min))} height="42" rx="8" fill={row.color} />
+          <text x={scopeX(row.max) + 18} y={238 + i * 115} font-size="32" fill="#c9c9e8">{es ? row.min.toLocaleString("es") : row.min.toLocaleString("en-US")} {es ? "a" : "to"} {es ? row.max.toLocaleString("es") : row.max.toLocaleString("en-US")}{row.max === 2500 ? "+" : ""} {t.hours}</text>
+        </g>
+      ))}
+    </g>
+  )}
+  {kind === "metrics" && (
+    <g font-family="Arial, sans-serif">
+      <text x="70" y="85" font-size="36" font-weight="bold" fill="#ffffff">{t.metricsTitle}</text>
+      {metricRows.map((row, i) => (
+        <g>
+          <text x="70" y={185 + i * 105} font-size="36" fill="#ffffff">{row.label}</text>
+          <rect x="390" y={150 + i * 105} width={Math.max(18, row.value * 20)} height="48" rx="8" fill={row.color} />
+          <text x={410 + row.value * 20} y={188 + i * 105} font-size="40" font-weight="bold" fill="#ffffff">{row.display}</text>
+        </g>
+      ))}
+      <rect x="70" y="500" width="1060" height="120" rx="16" fill="#23234d" stroke="#45457a" stroke-width="3" />
+      <text x="100" y="552" font-size="34" fill="#f7d038">{t.median} · {t.price}</text>
+      <text x="100" y="600" font-size="32" fill="#c9c9e8">{t.releases}</text>
+    </g>
+  )}
+  {kind === "publishing" && (
+    <g font-family="Arial, sans-serif">
+      {t.stages.map((stage, i) => (
+        <g>
+          <rect x={55 + i * 285} y="220" width="245" height="220" rx="18" fill="#23234d" stroke={i === 3 ? "#f7d038" : "#45457a"} stroke-width="4" />
+          <circle cx={105 + i * 285} cy="275" r="28" fill={["#6db3e8", "#7ee0b8", "#ef5b7f", "#f7d038"][i]} />
+          <text x={105 + i * 285} y="289" font-size="34" font-weight="bold" fill="#191938" text-anchor="middle">{i + 1}</text>
+          <text x={75 + i * 285} y="365" font-size="40" font-weight="bold" fill="#ffffff">{stage[0]}</text>
+          <text x={75 + i * 285} y="410" font-size="25" fill="#c9c9e8">{stage[1]}</text>
+          {i < 3 && <path d={`M ${305 + i * 285} 330 h 28 m -12 -12 l 14 12 l -14 12`} fill="none" stroke="#f7d038" stroke-width="7" />}
+        </g>
+      ))}
+    </g>
+  )}
+</svg>
