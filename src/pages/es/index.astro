@@ -41,8 +41,8 @@ const base = import.meta.env.BASE_URL;
     </p>
     <p>
       Las guías, herramientas, plantillas, el auditor de Steam y la guía de
-      carreras ya están en español. Las páginas de cada rol siguen en inglés
-      por ahora y están marcadas.
+      carreras ya están en español, con los 67 roles incluidos. Solo algunos
+      recursos externos enlazados siguen en inglés, y están marcados.
     </p>
     <div class="hero-search-wrapper">
       <button type="button" onclick="document.getElementById('searchTrigger')?.click()" class="hero-search-btn" aria-label="Buscar en Ready Dev Start">
@@ -91,7 +91,7 @@ const base = import.meta.env.BASE_URL;
       </div>
 
       <h2 style="margin-top:3rem;">67 roles, por disciplina</h2>
-      <p>Elige una disciplina para ver qué hace cada rol, qué aprender y qué poner en tu portafolio. Las páginas de cada rol siguen en inglés por ahora.</p>
+      <p>Elige una disciplina para ver qué hace cada rol, qué aprender y qué poner en tu portafolio. Cada rol tiene su guía en español.</p>
       <nav class="home-chips" aria-label="Disciplinas de la guía de carreras">
         {disciplines.map((d) => <a href={`${base}es/career-guide/roles/${d.slug}/`}>{d.label}</a>)}
       </nav>

@@ -59,9 +59,8 @@ const description = "Cómo ser programador de videojuegos: los roles de programa
     <div class="career-layout">
       <aside class="career-sidebar">
         <h2 class="card-heading">Roles de programación e ingeniería</h2>
-        <p style="font-size: 0.85rem;">Las guías de cada rol están en inglés por ahora.</p>
         {roles.map((r) => (
-          <a href={`${base}career-guide/roles/programming/${r.slug}/`} class="card" style="padding: 0.75rem; margin-bottom: 0.5rem; text-decoration: none; display: block;">
+          <a href={`${base}es/career-guide/roles/programming/${r.slug}/`} class="card" style="padding: 0.75rem; margin-bottom: 0.5rem; text-decoration: none; display: block;">
             <strong style="font-size: 0.9rem;">{r.name}</strong>{r.es && <span style="display:block; font-size:0.8rem; opacity:0.8;">{r.es}</span>}
           </a>
         ))}
@@ -73,10 +72,10 @@ const description = "Cómo ser programador de videojuegos: los roles de programa
       <div class="career-main">
         <div class="card-grid">
           {roles.map((role) => (
-            <a href={`${base}career-guide/roles/programming/${role.slug}/`} class="card" style="text-decoration:none;">
+            <a href={`${base}es/career-guide/roles/programming/${role.slug}/`} class="card" style="text-decoration:none;">
               <h2 class="card-heading">{role.name}</h2>
               <p>{role.description}</p>
-              <span class="btn btn-pink" style="font-size: 0.8rem; padding: 0.3rem 0.6rem; margin-top: 0.5rem; display: inline-block;">Ver rol (en inglés por ahora) &rarr;</span>
+              <span class="btn btn-pink" style="font-size: 0.8rem; padding: 0.3rem 0.6rem; margin-top: 0.5rem; display: inline-block;">Ver rol en español &rarr;</span>
             </a>
           ))}
         </div>
@@ -93,7 +92,7 @@ const description = "Cómo ser programador de videojuegos: los roles de programa
 
         <div class="card" style="margin-top: 1.5rem;">
           <h2 class="card-heading">Cursos y recursos</h2>
-          <p>Recursos externos, en inglés por ahora.</p>
+          <p>Recursos externos en inglés.</p>
           <ul>
             {courses.map((c) => (
               <li><a href={c.url} target="_blank" rel="noopener noreferrer">{c.name}</a></li>
