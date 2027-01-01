@@ -2,6 +2,7 @@
 import BaseLayout from "../../../layouts/BaseLayout.astro";
 import FaqSection from "../../../components/FaqSection.astro";
 import AuthorDate from "../../../components/AuthorDate.astro";
+import { steamAuditorDateModified } from "../../../data/steamAuditorDate";
 const base = import.meta.env.BASE_URL;
 // Mailchimp: Ready Dev Start audience (0b109cd9d5), embedded-form POST to
 // list-manage (no API key in client). Tags travel as numeric IDs in the
@@ -53,13 +54,13 @@ const faqItems = [
   title="Steam Page & Wishlist Auditor"
   description="Free Steam page checker by Indie Game Academy: wishlist-readiness score, genre percentile, top fixes, and a filterable dashboard of Steam page data."
   activeNav="tools"
-  dateModified="2026-12-27"
+  dateModified={steamAuditorDateModified}
   schemaType="SoftwareApplication"
   softwarePrice="0"
 >
   <section class="hero">
     <h1>Steam Page &amp; <span class="hero-accent">Wishlist Auditor</span></h1>
-    <AuthorDate dateModified="2026-12-27" lang="en" />
+    <AuthorDate dateModified={steamAuditorDateModified} lang="en" />
     <p>
       Paste a Steam URL or search a game. Games already in our database get
       their report instantly. New pages join the next batch: we refresh the

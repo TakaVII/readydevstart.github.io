@@ -138,9 +138,11 @@ const breadcrumbSchema = {
 };
 
 /* JSON-LD structured data for GEO & SEO */
+/* One entity across both sites: the same EducationalOrganization @id the
+   IGA site declares, so agents resolve RDS and IGA to a single publisher. */
 const organizationSchema = {
   "@context": "https://schema.org",
-  "@type": "Organization",
+  "@type": "EducationalOrganization",
   "@id": "https://indiegameacademy.com/#organization",
   name: "Indie Game Academy",
   url: "https://indiegameacademy.com/",
@@ -151,6 +153,8 @@ const organizationSchema = {
     "https://bsky.app/profile/indiegameacademy.com",
     "https://www.youtube.com/channel/UCbdYhWH4Sh71tqeAMNfzlVQ",
     "https://discord.gg/9FR7g72bxj",
+    "https://x.com/iga_academy",
+    "https://www.coursereport.com/schools/indie-game-academy",
   ],
   description: t.orgDescription,
 };
@@ -162,7 +166,7 @@ const websiteSchema = {
   name: "Ready Dev Start",
   url: "https://readydevstart.indiegameacademy.com/",
   description,
-  inLanguage: lang,
+  inLanguage: ["en", "es"],
   publisher: { "@id": "https://indiegameacademy.com/#organization" },
 };
 
@@ -173,7 +177,7 @@ const isSoftware = schemaType === "SoftwareApplication";
 const authorSchema = author
   ? { "@type": "Person", name: author }
   : {
-      "@type": "Organization",
+      "@type": "EducationalOrganization",
       "@id": "https://indiegameacademy.com/#organization",
       name: "Indie Game Academy",
       url: "https://indiegameacademy.com/",
@@ -188,7 +192,7 @@ const articleSchema = {
   inLanguage: lang,
   mainEntityOfPage: { "@type": "WebPage", "@id": canonicalURL.href },
   author: authorSchema,
-  publisher: { "@type": "Organization", "@id": "https://indiegameacademy.com/#organization", name: "Indie Game Academy", url: "https://indiegameacademy.com/" },
+  publisher: { "@type": "EducationalOrganization", "@id": "https://indiegameacademy.com/#organization", name: "Indie Game Academy", url: "https://indiegameacademy.com/" },
   ...(datePublished ? { datePublished } : {}),
   dateModified,
   isPartOf: { "@id": "https://readydevstart.indiegameacademy.com/#website" },
@@ -267,6 +271,7 @@ const webPageSchema = {
     {alternates.map((a) => <link rel="alternate" hreflang={a.hreflang} href={a.href} />)}
     <link rel="sitemap" href={`${base}sitemap.xml`} />
     <link rel="alternate" type="text/plain" href={`${base}llms.txt`} title="llms.txt" />
+    <link rel="alternate" type="text/plain" href={`${base}llms-full.txt`} title="llms-full.txt" />
 
     <!-- Fonts: preconnect + display=swap (was a CSS @import chain) -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />

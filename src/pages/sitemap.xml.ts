@@ -2,6 +2,7 @@ import type { APIRoute } from "astro";
 import { execFileSync } from "node:child_process";
 import { translatedPairs } from "../i18n";
 import { rolePagesEs } from "../data/rolePagesEs";
+import { steamAuditorDateModified } from "../data/steamAuditorDate";
 
 /*
  * Generated sitemap: every .astro page is listed automatically, so new pages
@@ -35,7 +36,13 @@ export const GET: APIRoute = ({ site }) => {
             { hreflang: "x-default", href: new URL(pair.en, site).href },
           ]
         : [];
-      return { loc: new URL(route, site).href, lastmod: lastModified(file), alternates };
+      /* Data pages: the snapshot date is the real last change, even when
+         only the data file moved in git. */
+      const gitDate = lastModified(file);
+      const lastmod = routePath.includes("/tools/steam-auditor/")
+        ? [gitDate, steamAuditorDateModified].filter(Boolean).sort().at(-1)
+        : gitDate;
+      return { loc: new URL(route, site).href, lastmod, alternates };
     });
 
   // Spanish role pages come from one dynamic route, so expand them from data.

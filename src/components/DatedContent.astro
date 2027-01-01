@@ -1,17 +1,30 @@
-<!-- Hides promos whose `data-until` day has ended (EST) and keeps the first remaining promo in each slot.
-     Runs in the browser, so dated promos expire on time even if the site is not rebuilt. -->
+<!-- Dated promos/cards expire on time even if the site is not rebuilt.
+     Only the variant in its window at build time is live DOM; later variants
+     ship inside <template data-dated-template="single"> (inert, so text
+     extractors read one variant, never duplicates) and this script swaps
+     them in when their window starts. Expired elements leave the DOM. -->
 <script is:inline>
   (function () {
     var now = Date.now();
-    document.querySelectorAll("[data-until]").forEach(function (el) {
-      var d = el.getAttribute("data-until");
-      if (d && now > new Date(d + "T23:59:59-05:00").getTime()) el.hidden = true;
+    var endOf = function (d) { return new Date(d + "T23:59:59-05:00").getTime(); };
+    var inWindow = function (el) {
+      var u = el.getAttribute("data-until"), a = el.getAttribute("data-after");
+      return (!u || now <= endOf(u)) && (!a || now > endOf(a));
+    };
+    document.querySelectorAll("[data-until], [data-after]").forEach(function (el) {
+      if (el.tagName !== "TEMPLATE" && !inWindow(el)) el.remove();
     });
-    document.querySelectorAll("[data-after]").forEach(function (el) {
-      var d = el.getAttribute("data-after"), u = el.getAttribute("data-until");
-      var started = now > new Date(d + "T23:59:59-05:00").getTime();
-      var ended = u && now > new Date(u + "T23:59:59-05:00").getTime();
-      el.hidden = !started || !!ended;
+    // Single-slot replacements (home card, IGA promo box): activate the
+    // first template whose window has started, only when the slot has no
+    // live dated element left. Ended templates are dropped.
+    document.querySelectorAll('template[data-dated-template="single"]').forEach(function (tpl) {
+      var u = tpl.getAttribute("data-until");
+      if (u && now > endOf(u)) { tpl.remove(); return; }
+      if (!inWindow(tpl)) return;
+      var parent = tpl.parentNode;
+      if (parent && parent.querySelector(":scope > [data-until]:not(template), :scope > [data-after]:not(template)")) return;
+      parent.insertBefore(tpl.content.cloneNode(true), tpl);
+      tpl.remove();
     });
     document.querySelectorAll(".iga-slot").forEach(function (slot) {
       var first = slot.querySelector(".iga-promo:not([hidden])");

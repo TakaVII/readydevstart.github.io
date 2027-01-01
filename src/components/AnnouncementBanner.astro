@@ -6,7 +6,7 @@
  * and for visitors who prefer reduced motion. Dated banners (`until` / `after`) hide themselves.
  * Content lives in src/data/banners.ts.
  */
-import { activeBanners } from '../data/banners';
+import { orderedBanners } from '../data/banners';
 import { localeFromPath, type Locale } from '../i18n';
 interface Props { lang?: Locale }
 const lang = Astro.props.lang ?? localeFromPath(Astro.url.pathname);
@@ -19,21 +19,22 @@ const ofWord = lang === 'es' ? 'de' : 'of';
 const learnMore = lang === 'es' ? 'Ver más' : 'Learn more';
 const base = import.meta.env.BASE_URL;
 const withBase = (u: string) => (u.startsWith('/') && !u.startsWith('//') ? `${base}${u.slice(1)}` : u);
-const banners = activeBanners.map((b) => ({ ...b, ...(lang === 'es' && b.es ? b.es : {}), imageUrl: b.imageUrl ? withBase(b.imageUrl) : '', badge: b.badge ? withBase(b.badge) : '', linkUrl: withBase(b.linkUrl) }));
+const localize = (b: (typeof orderedBanners)[number]) => ({ ...b, ...(lang === 'es' && b.es ? b.es : {}), imageUrl: b.imageUrl ? withBase(b.imageUrl) : '', badge: b.badge ? withBase(b.badge) : '', linkUrl: withBase(b.linkUrl) });
+const banners = orderedBanners.map(localize);
 const external = (u: string) => /^https?:/.test(u) && !u.includes('readydevstart');
 ---
 {banners.length > 0 && (
   <section class="rds-banners" aria-roledescription="carousel" aria-label={featuredLabel}>
     <div class="rds-banners__inner">
       <div class="rds-banners__track" tabindex="0">
-        {banners.map((b, i) => (
+        {banners.map((b, i) => {
+          const slide = (
           <a
             class:list={['rds-slide', { 'rds-slide--text': b.kind === 'text' }]}
             href={b.linkUrl}
             data-cta={b.id}
             data-until={b.until}
             data-after={b.after}
-            hidden={b.after ? true : undefined}
             aria-roledescription="slide"
             aria-label={b.title}
             {...(external(b.linkUrl) ? { target: '_blank', rel: 'noopener' } : {})}
@@ -41,8 +42,8 @@ const external = (u: string) => /^https?:/.test(u) && !u.includes('readydevstart
             {b.kind === 'text' ? (
               <>
                 <span class="rds-slide__copy">
-                  <span class="rds-slide__eyebrow">{b.eyebrow}</span>
-                  <span class="rds-slide__title">{b.title}</span>
+                  <span class="rds-slide__eyebrow">{b.eyebrow}{" "}</span>
+                  <span class="rds-slide__title">{b.title}{" "}</span>
                   <span class="rds-slide__cta">{b.cta || learnMore} →</span>
                 </span>
                 {b.badge && <img class="rds-slide__badge" src={b.badge} alt="" width="138" height="120" decoding="async" loading={i < 2 ? "eager" : "lazy"} />}
@@ -51,7 +52,11 @@ const external = (u: string) => /^https?:/.test(u) && !u.includes('readydevstart
               <img src={b.imageUrl} alt={b.altText || b.title} width="1200" height="340" decoding="async" loading={i < 2 ? "eager" : "lazy"} fetchpriority={i === 0 ? "high" : undefined} />
             )}
           </a>
-        ))}
+          );
+          return b.future ? (
+            <template data-dated-template="all" data-after={b.after} data-until={b.until}>{slide}</template>
+          ) : slide;
+        })}
       </div>
       <button type="button" class="rds-banners__nav rds-banners__nav--prev" aria-label={prevLabel} hidden>‹</button>
       <button type="button" class="rds-banners__nav rds-banners__nav--next" aria-label={nextLabel} hidden>›</button>
@@ -67,11 +72,20 @@ const external = (u: string) => /^https?:/.test(u) && !u.includes('readydevstart
     var track = root.querySelector('.rds-banners__track');
     var endOf = function (d) { return new Date(d + 'T23:59:59-05:00').getTime(); };
     var now = Date.now();
+    // Future slides ship in <template> so extractors read one variant only;
+    // activate the ones whose window has started, drop the rest.
+    root.querySelectorAll('template[data-dated-template]').forEach(function (tpl) {
+      var u = tpl.dataset.until, a = tpl.dataset.after;
+      if ((!u || now <= endOf(u)) && (!a || now > endOf(a))) {
+        tpl.parentNode.insertBefore(tpl.content.cloneNode(true), tpl);
+      }
+      tpl.remove();
+    });
     root.querySelectorAll('.rds-slide').forEach(function (s) {
       var u = s.dataset.until, a = s.dataset.after;
-      s.hidden = !!((u && now > endOf(u)) || (a && now <= endOf(a)));
+      if ((u && now > endOf(u)) || (a && now <= endOf(a))) s.remove();
     });
-    var slides = Array.prototype.filter.call(root.querySelectorAll('.rds-slide'), function (s) { return !s.hidden; });
+    var slides = Array.prototype.slice.call(root.querySelectorAll('.rds-slide'));
     if (!slides.length) { root.hidden = true; return; }
     var prev = root.querySelector('.rds-banners__nav--prev');
     var next = root.querySelector('.rds-banners__nav--next');

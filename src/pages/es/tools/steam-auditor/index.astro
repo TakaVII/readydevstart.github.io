@@ -2,6 +2,7 @@
 import BaseLayout from "../../../../layouts/BaseLayout.astro";
 import FaqSection from "../../../../components/FaqSection.astro";
 import AuthorDate from "../../../../components/AuthorDate.astro";
+import { steamAuditorDateModified } from "../../../../data/steamAuditorDate";
 const base = import.meta.env.BASE_URL;
 // Mailchimp: Ready Dev Start audience (0b109cd9d5), embedded-form POST to
 // list-manage (no API key in client). Tags travel as numeric IDs in the
@@ -54,13 +55,13 @@ const faqItems = [
   description="Revisa gratis tu página de Steam con Indie Game Academy: un puntaje de qué tan completa y clara está tu página para la lista de deseos de Steam (wishlists), percentil en tu género, mejoras prioritarias y panel de datos con filtros."
   activeNav="tools"
   lang="es"
-  dateModified="2026-12-27"
+  dateModified={steamAuditorDateModified}
   schemaType="SoftwareApplication"
   softwarePrice="0"
 >
   <section class="hero">
     <h1>Auditor de página y <span class="hero-accent">wishlists de Steam</span></h1>
-    <AuthorDate dateModified="2026-12-27" lang="es" />
+    <AuthorDate dateModified={steamAuditorDateModified} lang="es" />
     <p>
       Una wishlist es cuando alguien guarda tu juego en su lista de deseos de
       Steam para seguirlo y comprarlo después. Este auditor no cuenta esas
