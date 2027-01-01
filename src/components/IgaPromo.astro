@@ -1,8 +1,9 @@
 ---
 /**
  * Indie Game Academy promo box. Content comes from src/data/promos.ts.
- * Renders every promo that matches the page; the dated-content script in BaseLayout
- * hides expired ones and keeps only the first one left in each slot.
+ * Renders the first matching promo as live DOM and the rest inside
+ * <template> (inert, so text extractors read one variant); the dated-content
+ * script in BaseLayout swaps in the next one when the first expires.
  */
 import { promosFor, track } from "../data/promos";
 import RdsEmailForm from "./RdsEmailForm.astro";
@@ -15,7 +16,8 @@ const list = promosFor(Astro.url.pathname.replace(import.meta.env.BASE_URL, "/")
 ---
 {list.length > 0 && (
   <div class:list={["iga-slot", `iga-slot--${placement}`]}>
-    {list.map((p) => (
+    {list.map((p, i) => {
+      const box = (
       <aside class="iga-promo" data-until={p.until} aria-label={lang === "es" ? "De Indie Game Academy" : "From Indie Game Academy"}>
         <p class="iga-promo__eyebrow">{copy(p).eyebrow}</p>
         <p class="iga-promo__title">{copy(p).title}</p>
@@ -26,7 +28,11 @@ const list = promosFor(Astro.url.pathname.replace(import.meta.env.BASE_URL, "/")
           <a class="btn btn-gold iga-promo__cta" href={track(p.href, p.id, placement)} target="_blank" rel="noopener" data-cta={`${p.id}-${placement}`}>{copy(p).cta}</a>
         )}
       </aside>
-    ))}
+      );
+      return i === 0 ? box : (
+        <template data-dated-template="single" data-until={p.until}>{box}</template>
+      );
+    })}
   </div>
 )}
 

@@ -85,6 +85,12 @@ export const defaultBanners: Banner[] = [
 ];
 
 const endOf = (d: string) => new Date(`${d}T23:59:59-05:00`).getTime();
-/** Banners not expired at build time. Expired ones are also dropped in the browser. */
-export const activeBanners = defaultBanners.filter((b) => !b.until || endOf(b.until) > Date.now());
-// Banners with `after` stay in the list; the browser drops them until that day has ended.
+const now = Date.now();
+/** Every not-yet-expired banner in display order, flagged when its window
+    has not started, so a future slide keeps its carousel position. */
+/** Future banners ship inside <template> (inert, not rendered text) and the
+    carousel script activates them when their day comes: no rebuild needed
+    at the switch, and text extractors read one variant only. */
+export const orderedBanners = defaultBanners
+  .filter((b) => !b.until || endOf(b.until) > now)
+  .map((b) => ({ ...b, future: !!b.after && endOf(b.after) > now }));

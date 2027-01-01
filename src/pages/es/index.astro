@@ -22,8 +22,13 @@ const live = [
   { after: "2027-01-18", eyebrow: "Clases en vivo por internet", title: "Aprende en vivo con Indie Game Academy", text: "Cuando quieras profesores, fechas de entrega y un equipo, mira qué clases abren pronto.", cta: "Ver clases en vivo", href: track(iga.programs, "classes-evergreen", "home-es") },
 ];
 const endOf = (d: string) => new Date(`${d}T23:59:59-05:00`).getTime();
-const liveNow = live.filter((c) => !c.until || endOf(c.until) > Date.now());
-const waiting = (c: { after?: string }) => !!c.after && endOf(c.after) > Date.now();
+/* Only the variant in its window at build time is live DOM; later variants
+   ship in <template> (inert for text extractors) and DatedContent swaps
+   them in when their window starts, so no rebuild is needed at the switch. */
+const inWindow = (c: { until?: string; after?: string }) =>
+  (!c.until || endOf(c.until) > Date.now()) && (!c.after || endOf(c.after) <= Date.now());
+const liveCurrent = live.find(inWindow);
+const liveLater = liveCurrent ? live.slice(live.indexOf(liveCurrent) + 1) : [];
 const base = import.meta.env.BASE_URL;
 ---
 
@@ -115,15 +120,20 @@ const base = import.meta.env.BASE_URL;
         <h2 id="home-iga-title">Aprende en vivo con Indie Game Academy</h2>
         <p>Esta wiki la hace <a href={track(iga.home, "home", "home-intro-es")} target="_blank" rel="noopener" data-cta="home-iga-es">Indie Game Academy</a>, la escuela en línea de desarrollo de videojuegos con clases en vivo. Leer ayuda, pero tiene un límite: las clases en vivo agregan profesores, fechas de entrega y un equipo.</p>
         <div class="home-iga__grid">
-          {liveNow.map((c) => (
-            <a href={c.href} class="card home-iga__card home-iga__card--main" data-until={c.until} data-after={c.after} hidden={waiting(c)} target="_blank" rel="noopener" data-cta={`home-es-${c.title.slice(0, 7)}`}>
+          {[liveCurrent, ...liveLater].filter(Boolean).map((c, i) => {
+            const card = (
+            <a href={c.href} class="card home-iga__card home-iga__card--main" data-until={c.until} data-after={c.after} target="_blank" rel="noopener" data-cta={`home-es-${c.title.slice(0, 7)}`}>
               <p class="home-iga__eyebrow">{c.eyebrow}</p>
               <h3>{c.title}</h3>
               <p>{c.text}</p>
               {c.facts && <ul class="home-iga__facts">{c.facts.map((f) => <li>{f}</li>)}</ul>}
               <span class="btn btn-gold">{c.cta}</span>
             </a>
-          ))}
+            );
+            return i === 0 ? card : (
+              <template data-dated-template="single" data-until={c.until} data-after={c.after}>{card}</template>
+            );
+          })}
           <div class="card home-iga__card home-iga__card--email">
             <p class="home-iga__eyebrow">Correo mensual</p>
             <h3>Novedades de Ready Dev Start</h3>

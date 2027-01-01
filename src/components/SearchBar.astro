@@ -42,7 +42,9 @@ const items = (es ? searchItemsEs : searchItems).map(item => ({
   </button>
 </div>
 
-<!-- Global Search Modal Overlay -->
+<!-- Global Search Modal Overlay. Ships in <template> so the closed dialog's
+     labels never enter the page text agents extract; JS clones it on init. -->
+<template id="searchModalTemplate">
 <div id="searchModal" class="search-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-label={S.dialog}>
   <div class="search-modal-backdrop" id="searchBackdrop"></div>
   <div class="search-modal-card">
@@ -67,7 +69,7 @@ const items = (es ? searchItemsEs : searchItems).map(item => ({
     <!-- Category Filter Pills -->
     <div class="search-categories">
       <button class="cat-pill active" data-cat="ALL">{S.all}</button>
-      {S.cats.map((c) => <button class="cat-pill" data-cat={c}>{c}</button>)}
+      {S.cats.map((c) => <button class="cat-pill" data-cat={c}>{c}{' '}</button>)}
     </div>
 
     <!-- Results Container -->
@@ -83,6 +85,7 @@ const items = (es ? searchItemsEs : searchItems).map(item => ({
     </div>
   </div>
 </div>
+</template>
 
 <script is:inline define:vars={{ searchDataItems: items, emptyTitle: S.emptyTitle, emptySub: S.emptySub }}>
   (function() {
@@ -92,6 +95,8 @@ const items = (es ? searchItemsEs : searchItems).map(item => ({
     let filteredItems = searchDataItems;
 
     function init() {
+      var tpl = document.getElementById('searchModalTemplate');
+      if (tpl) { document.body.appendChild(tpl.content.cloneNode(true)); tpl.remove(); }
       modal = document.getElementById('searchModal');
       trigger = document.getElementById('searchTrigger');
       backdrop = document.getElementById('searchBackdrop');
@@ -359,7 +364,7 @@ const items = (es ? searchItemsEs : searchItems).map(item => ({
     display: flex;
     justify-content: center;
     align-items: flex-start;
-    padding-top: 5vh;
+    padding-top: max(5vh, 96px); /* clear the sticky header, which sits above the modal */
     opacity: 0;
     visibility: hidden;
     transition: opacity 0.2s ease, visibility 0.2s ease;
@@ -678,7 +683,7 @@ const items = (es ? searchItemsEs : searchItems).map(item => ({
     }
 
     .search-modal {
-      padding-top: 0;
+      padding-top: 64px;
     }
 
     .search-modal-card {
